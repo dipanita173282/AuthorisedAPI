@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OTPremultipleAuthorizationRecord.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.model.request</a> &gt; <span class="el_source">OTPremultipleAuthorizationRecord.java</span></div><h1>OTPremultipleAuthorizationRecord.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.model.request;
+public class OTPremultipleAuthorizationRecord {
+
+	private String submittedBy;
+	private String email;
+	private String submittedDate;
+	private String employeeId;
+	private String location;
+	private String workDate;
+	private String time;
+	private String comments;
+	private String workOrder;
+	private String woType;
+	private String indicator;
+	private long authorisationId;
+
+	public String getSubmittedBy() {
+<span class="fc" id="L23">		return submittedBy;</span>
+	}
+
+	public void setSubmittedBy(String submittedBy) {
+<span class="fc" id="L27">		this.submittedBy = submittedBy;</span>
+<span class="fc" id="L28">	}</span>
+
+	public String getEmail() {
+<span class="fc" id="L31">		return email;</span>
+	}
+
+	public void setEmail(String email) {
+<span class="fc" id="L35">		this.email = email;</span>
+<span class="fc" id="L36">	}</span>
+
+	public String getSubmittedDate() {
+<span class="fc" id="L39">		return submittedDate;</span>
+	}
+
+	public void setSubmittedDate(String submittedDate) {
+<span class="fc" id="L43">		this.submittedDate = submittedDate;</span>
+<span class="fc" id="L44">	}</span>
+
+	public String getEmployeeId() {
+<span class="fc" id="L47">		return employeeId;</span>
+	}
+
+	public void setEmployeeId(String employeeId) {
+<span class="fc" id="L51">		this.employeeId = employeeId;</span>
+<span class="fc" id="L52">	}</span>
+
+	public String getLocation() {
+<span class="fc" id="L55">		return location;</span>
+	}
+
+	public void setLocation(String location) {
+<span class="fc" id="L59">		this.location = location;</span>
+<span class="fc" id="L60">	}</span>
+
+	public String getWorkDate() {
+<span class="fc" id="L63">		return workDate;</span>
+	}
+
+	public void setWorkDate(String workDate) {
+<span class="fc" id="L67">		this.workDate = workDate;</span>
+<span class="fc" id="L68">	}</span>
+
+	public String getTime() {
+<span class="fc" id="L71">		return time;</span>
+	}
+
+	public void setTime(String time) {
+<span class="fc" id="L75">		this.time = time;</span>
+<span class="fc" id="L76">	}</span>
+
+	public String getComments() {
+<span class="fc" id="L79">		return comments;</span>
+	}
+
+	public void setComments(String comments) {
+<span class="fc" id="L83">		this.comments = comments;</span>
+<span class="fc" id="L84">	}</span>
+
+	public String getWorkOrder() {
+<span class="fc" id="L87">		return workOrder;</span>
+	}
+
+	public void setWorkOrder(String workOrder) {
+<span class="fc" id="L91">		this.workOrder = workOrder;</span>
+<span class="fc" id="L92">	}</span>
+
+	public String getWoType() {
+<span class="fc" id="L95">		return woType;</span>
+	}
+
+	public void setWoType(String woType) {
+<span class="fc" id="L99">		this.woType = woType;</span>
+<span class="fc" id="L100">	}</span>
+
+<span class="fc" id="L102">	public OTPremultipleAuthorizationRecord() {</span>
+<span class="fc" id="L103">	}</span>
+
+	public String getIndicator() {
+<span class="fc" id="L106">		return indicator;</span>
+	}
+
+	public void setIndicator(String indicator) {
+<span class="fc" id="L110">		this.indicator = indicator;</span>
+<span class="fc" id="L111">	}</span>
+
+	public long getAuthorisationId() {
+<span class="fc" id="L114">		return authorisationId;</span>
+	}
+
+	public void setAuthorisationId(long authorisationId) {
+<span class="fc" id="L118">		this.authorisationId = authorisationId;</span>
+<span class="fc" id="L119">	}</span>
+
+	public OTPremultipleAuthorizationRecord(String submittedBy, String email, String submittedDate, String employeeId,
+			String location, String workDate, String time, String comments, String workOrder, String woType,
+<span class="fc" id="L123">			String indicator, long authorisationId) {</span>
+<span class="fc" id="L124">		this.submittedBy = submittedBy;</span>
+<span class="fc" id="L125">		this.email = email;</span>
+<span class="fc" id="L126">		this.submittedDate = submittedDate;</span>
+<span class="fc" id="L127">		this.employeeId = employeeId;</span>
+<span class="fc" id="L128">		this.location = location;</span>
+<span class="fc" id="L129">		this.workDate = workDate;</span>
+<span class="fc" id="L130">		this.time = time;</span>
+<span class="fc" id="L131">		this.comments = comments;</span>
+<span class="fc" id="L132">		this.workOrder = workOrder;</span>
+<span class="fc" id="L133">		this.woType = woType;</span>
+<span class="fc" id="L134">		this.indicator = indicator;</span>
+<span class="fc" id="L135">		this.authorisationId = authorisationId;</span>
+<span class="fc" id="L136">	}</span>
+
+	@Override
+	public String toString() {
+<span class="fc" id="L140">		return &quot;OTPremultipleAuthorizationRecord [submittedBy=&quot; + submittedBy + &quot;, email=&quot; + email + &quot;, submittedDate=&quot;</span>
+				+ submittedDate + &quot;, employeeId=&quot; + employeeId + &quot;, location=&quot; + location + &quot;, workDate=&quot; + workDate
+				+ &quot;, time=&quot; + time + &quot;, comments=&quot; + comments + &quot;, workOrder=&quot; + workOrder + &quot;, woType=&quot; + woType
+				+ &quot;, indicator=&quot; + indicator + &quot;, authorisationId=&quot; + authorisationId + &quot;]&quot;;
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

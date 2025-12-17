@@ -1,0 +1,18 @@
+-------------------------------------------------------------------------------
+Test set: com.jcboe.otpreauthorization.model.response.UsrNameResponseTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 2, Errors: 1, Skipped: 0, Time elapsed: 0.026 s <<< FAILURE! - in com.jcboe.otpreauthorization.model.response.UsrNameResponseTest
+testJsonSerialization  Time elapsed: 0.016 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at com.jcboe.otpreauthorization.model.response.UsrNameResponseTest.testJsonSerialization(UsrNameResponseTest.java:108)
+
+testParameterizedConstructor  Time elapsed: 0.001 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <jdoe> but was: <John>
+	at com.jcboe.otpreauthorization.model.response.UsrNameResponseTest.testParameterizedConstructor(UsrNameResponseTest.java:24)
+
+testJsonDeserialization  Time elapsed: 0 s  <<< ERROR!
+com.fasterxml.jackson.databind.exc.MismatchedInputException: 
+No content to map due to end-of-input
+ at [Source: (String)""; line: 1, column: 0]
+	at com.jcboe.otpreauthorization.model.response.UsrNameResponseTest.testJsonDeserialization(UsrNameResponseTest.java:118)
+

@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CommonResponseDTO.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.model.response</a> &gt; <span class="el_source">CommonResponseDTO.java</span></div><h1>CommonResponseDTO.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.model.response;
+
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+
+@JsonPropertyOrder({ &quot;isSuccess&quot;, &quot;message&quot;, &quot;accessedOn&quot;, &quot;records&quot; })
+/**
+ * 
+ * 
+ * Date: 09-nov-2025 Class: CommonResponseDTO.java Purpose:model class use for
+ * various purpose
+ *
+ */
+public class CommonResponseDTO {
+
+	@JsonProperty(&quot;isSuccess&quot;)
+	private boolean success;
+	private String message;
+	private String accessedOn;
+	private List&lt;?&gt; records;
+	private List&lt;EmployeeIdAndName&gt; allEmployeeList;
+	List&lt;Location&gt; allLocationList;
+	List&lt;LookUpDetails&gt; allLookupList;
+	private String firstName;
+	private String lastName;
+	private String location;
+	private String selectedStatusAbbvr;
+	private String templateName;
+
+<span class="fc" id="L37">	public CommonResponseDTO() {</span>
+<span class="fc" id="L38">	}</span>
+
+	public CommonResponseDTO(boolean success, String message, String accessedOn, List&lt;?&gt; records,
+			List&lt;EmployeeIdAndName&gt; allEmployeeList, List&lt;Location&gt; allLocationList, List&lt;LookUpDetails&gt; allLookupList,
+<span class="fc" id="L42">			String firstName, String lastName, String location) {</span>
+<span class="fc" id="L43">		this.success = success;</span>
+<span class="fc" id="L44">		this.message = message;</span>
+<span class="fc" id="L45">		this.accessedOn = accessedOn;</span>
+<span class="fc" id="L46">		this.records = records;</span>
+<span class="fc" id="L47">		this.allEmployeeList = allEmployeeList;</span>
+<span class="fc" id="L48">		this.allLocationList = allLocationList;</span>
+<span class="fc" id="L49">		this.allLookupList = allLookupList;</span>
+<span class="fc" id="L50">		this.firstName = firstName;</span>
+<span class="fc" id="L51">		this.lastName = lastName;</span>
+<span class="fc" id="L52">		this.location = location;</span>
+<span class="fc" id="L53">	}</span>
+
+	public String getMessage() {
+<span class="fc" id="L56">		return message;</span>
+	}
+
+	public void setMessage(String message) {
+<span class="fc" id="L60">		this.message = message;</span>
+<span class="fc" id="L61">	}</span>
+
+	public String getAccessedOn() {
+<span class="fc" id="L64">		return accessedOn;</span>
+	}
+
+	public void setAccessedOn(String accessedOn) {
+<span class="fc" id="L68">		this.accessedOn = accessedOn;</span>
+<span class="fc" id="L69">	}</span>
+
+	public List&lt;?&gt; getRecords() {
+<span class="fc" id="L72">		return records;</span>
+	}
+
+	public void setRecords(List&lt;?&gt; records) {
+<span class="fc" id="L76">		this.records = records;</span>
+<span class="fc" id="L77">	}</span>
+
+	public boolean isSuccess() {
+<span class="fc" id="L80">		return success;</span>
+	}
+
+	public void setSuccess(boolean success) {
+<span class="fc" id="L84">		this.success = success;</span>
+<span class="fc" id="L85">	}</span>
+
+	public List&lt;Location&gt; getAllLocationList() {
+<span class="fc" id="L88">		return allLocationList;</span>
+	}
+
+	public void setAllLocationList(List&lt;Location&gt; allLocationList) {
+<span class="fc" id="L92">		this.allLocationList = allLocationList;</span>
+<span class="fc" id="L93">	}</span>
+
+	public String getFirstName() {
+<span class="fc" id="L96">		return firstName;</span>
+	}
+
+	public void setFirstName(String firstName) {
+<span class="fc" id="L100">		this.firstName = firstName;</span>
+<span class="fc" id="L101">	}</span>
+
+	public String getLastName() {
+<span class="fc" id="L104">		return lastName;</span>
+	}
+
+	public void setLastName(String lastName) {
+<span class="fc" id="L108">		this.lastName = lastName;</span>
+<span class="fc" id="L109">	}</span>
+
+	public String getLocation() {
+<span class="fc" id="L112">		return location;</span>
+	}
+
+	public void setLocation(String location) {
+<span class="fc" id="L116">		this.location = location;</span>
+<span class="fc" id="L117">	}</span>
+
+	public List&lt;LookUpDetails&gt; getAllLookupList() {
+<span class="fc" id="L120">		return allLookupList;</span>
+	}
+
+	public void setLookupList(List&lt;LookUpDetails&gt; allLookupList) {
+<span class="fc" id="L124">		this.allLookupList = allLookupList;</span>
+<span class="fc" id="L125">	}</span>
+
+	public String getSelectedStatusAbbvr() {
+<span class="fc" id="L128">		return selectedStatusAbbvr;</span>
+	}
+
+	public void setSelectedStatusAbbvr(String selectedStatusAbbvr) {
+<span class="fc" id="L132">		this.selectedStatusAbbvr = selectedStatusAbbvr;</span>
+<span class="fc" id="L133">	}</span>
+
+	public String getTemplateName() {
+<span class="fc" id="L136">		return templateName;</span>
+	}
+
+	public void setTemplateName(String templateName) {
+<span class="fc" id="L140">		this.templateName = templateName;</span>
+<span class="fc" id="L141">	}</span>
+
+	public void setAllLookupList(List&lt;LookUpDetails&gt; allLookupList) {
+<span class="fc" id="L144">		this.allLookupList = allLookupList;</span>
+<span class="fc" id="L145">	}</span>
+
+	public List&lt;EmployeeIdAndName&gt; getAllEmployeeList() {
+<span class="fc" id="L148">		return allEmployeeList;</span>
+	}
+
+	public void setAllEmployeeList(List&lt;EmployeeIdAndName&gt; allEmployeeList) {
+<span class="fc" id="L152">		this.allEmployeeList = allEmployeeList;</span>
+<span class="fc" id="L153">	}</span>
+
+	@Override
+	public String toString() {
+<span class="fc" id="L157">		return &quot;CommonResponseDTO [success=&quot; + success + &quot;, message=&quot; + message + &quot;, accessedOn=&quot; + accessedOn</span>
+				+ &quot;, records=&quot; + records + &quot;, allEmployeeList=&quot; + allEmployeeList + &quot;, allLocationList=&quot;
+				+ allLocationList + &quot;, allLookupList=&quot; + allLookupList + &quot;, firstName=&quot; + firstName + &quot;, lastName=&quot;
+				+ lastName + &quot;, location=&quot; + location + &quot;, selectedStatusAbbvr=&quot; + selectedStatusAbbvr
+				+ &quot;, templateName=&quot; + templateName + &quot;]&quot;;
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

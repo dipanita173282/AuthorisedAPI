@@ -1,0 +1,6 @@
+projectKey=com.jcboe:jcboe-ot-preauthorization-api
+serverUrl=http://192.168.10.9:9000
+serverVersion=9.6.1.59531
+dashboardUrl=http://192.168.10.9:9000/dashboard?id=com.jcboe%3Ajcboe-ot-preauthorization-api
+ceTaskId=AZqf-ZPqrOIz9Hk_9mQ-
+ceTaskUrl=http://192.168.10.9:9000/api/ce/task?id=AZqf-ZPqrOIz9Hk_9mQ-

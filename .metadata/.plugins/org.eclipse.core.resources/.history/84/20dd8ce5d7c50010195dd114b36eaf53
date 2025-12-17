@@ -1,0 +1,8 @@
+-------------------------------------------------------------------------------
+Test set: com.jcboe.otpreauthorization.controller.OTPreAuthorizationLoginControllerTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.038 s <<< FAILURE! - in com.jcboe.otpreauthorization.controller.OTPreAuthorizationLoginControllerTest
+testOTgetOTPreAuthorizationUserDetails  Time elapsed: 0.022 s  <<< ERROR!
+java.lang.ClassCastException: class com.jcboe.otpreauthorization.controller.OTPreAuthorizationLoginController cannot be cast to class com.jcboe.otpreauthorization.service.ILoginService (com.jcboe.otpreauthorization.controller.OTPreAuthorizationLoginController and com.jcboe.otpreauthorization.service.ILoginService are in unnamed module of loader 'app')
+	at com.jcboe.otpreauthorization.controller.OTPreAuthorizationLoginControllerTest.testOTgetOTPreAuthorizationUserDetails(OTPreAuthorizationLoginControllerTest.java:63)
+

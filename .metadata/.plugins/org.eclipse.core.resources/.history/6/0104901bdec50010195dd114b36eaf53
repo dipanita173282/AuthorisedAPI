@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LoginServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.service</a> &gt; <span class="el_source">LoginServiceImpl.java</span></div><h1>LoginServiceImpl.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.service;
+
+import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
+
+import com.jcboe.otpreauthorization.exception.OTPreAuthorizationException;
+import com.jcboe.otpreauthorization.model.request.OTPreAuthorizationLoginRequest;
+import com.jcboe.otpreauthorization.model.request.UserLoginRequest;
+import com.jcboe.otpreauthorization.model.response.CommonResponseDTO;
+import com.jcboe.otpreauthorization.model.response.UsrNameResponse;
+import com.jcboe.otpreauthorization.repo.LoginRepo;
+import com.jcboe.otpreauthorization.utilities.Constant;
+import com.jcboe.otpreauthorization.utilities.ConstantTimeSheetEntry;
+import com.jcboe.otpreauthorization.utilities.Utility;
+
+/**
+ * 
+ * Date: 26-May-2023 Class: TimeSheetEntryServiceImpl.java Purpose: use for time
+ * sheet entry all service operations
+ * 
+ */
+
+@Service
+public class LoginServiceImpl implements ILoginService {
+
+<span class="pc" id="L39">	private final Logger logger = LogManager.getLogger(LoginServiceImpl.class);</span>
+
+	private LoginRepo loginRepo;
+	private Utility utility;
+
+<span class="nc" id="L44">	public LoginServiceImpl() {</span>
+<span class="nc" id="L45">	}</span>
+
+	@Autowired
+<span class="fc" id="L48">	public LoginServiceImpl(LoginRepo userLoginRepo, Utility utility) {</span>
+<span class="fc" id="L49">		this.loginRepo = userLoginRepo;</span>
+<span class="fc" id="L50">		this.utility = utility;</span>
+<span class="fc" id="L51">	}</span>
+
+	@Override
+	public CommonResponseDTO otpreauthorizationLogin(OTPreAuthorizationLoginRequest loginRequest) {
+
+<span class="fc" id="L56">		logger.info(&quot;Request for OTPreAuthorizationLogin API: \n{} &quot;,</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">				utility.printJson(loginRequest) != null ? utility.printJson(loginRequest) : loginRequest.toString());</span>
+
+<span class="fc" id="L59">		List&lt;Integer&gt; otPreApprovalList = loginRepo.getOtimepreauthorizatioLoginDBCall(loginRequest);</span>
+
+<span class="fc bfc" id="L61" title="All 2 branches covered.">		if (!CollectionUtils.isEmpty(otPreApprovalList)) {</span>
+<span class="pc bpc" id="L62" title="1 of 4 branches missed.">			switch (otPreApprovalList.get(0)) {</span>
+			case 1:
+<span class="fc" id="L64">				logger.info(&quot;Login successful.&quot;);</span>
+<span class="fc" id="L65">				return new CommonResponseDTO(true, Constant.getMessageMap().get(Constant.OTPA_EES),</span>
+<span class="fc" id="L66">						utility.responseDate(LocalDateTime.now()), otPreApprovalList, null, null, null, null, null,</span>
+						null);
+			case -1:
+<span class="fc" id="L69">				logger.info(&quot;Login User not eligible for OT Pre Authorization..&quot;);</span>
+<span class="fc" id="L70">				return new CommonResponseDTO(false, Constant.getMessageMap().get(Constant.OTPA_UNG),</span>
+<span class="fc" id="L71">						utility.responseDate(LocalDateTime.now()), otPreApprovalList, null, null, null, null, null,</span>
+						null);
+
+			case -2:
+<span class="nc" id="L75">				logger.info(&quot;Invalid password.&quot;);</span>
+<span class="nc" id="L76">				return new CommonResponseDTO(false, Constant.getMessageMap().get(Constant.OTPA_INP),</span>
+<span class="nc" id="L77">						utility.responseDate(LocalDateTime.now()), otPreApprovalList, null, null, null, null, null,</span>
+						null);
+			default:
+<span class="fc" id="L80">				logger.info(&quot;Unable to login.&quot;);</span>
+<span class="fc" id="L81">				return new CommonResponseDTO(false, Constant.getMessageMap().get(Constant.OTPA_URG),</span>
+<span class="fc" id="L82">						utility.responseDate(LocalDateTime.now()), otPreApprovalList, null, null, null, null, null,</span>
+						null);
+			}
+
+		} else {
+<span class="fc" id="L87">			logger.info(&quot;Login successful.&quot;);</span>
+<span class="fc" id="L88">			return new CommonResponseDTO(false, Constant.getMessageMap().get(Constant.OTPA_EES),</span>
+<span class="fc" id="L89">					utility.responseDate(LocalDateTime.now()), new ArrayList&lt;&gt;(), null, null, null, null, null, null);</span>
+		}
+
+	}
+
+	@Override
+	public UsrNameResponse userDetailsName(UserLoginRequest usrRequest) {
+
+<span class="fc" id="L97">		logger.info(&quot;Response for GetUserDetails API: {} \n &quot;,</span>
+<span class="fc bfc" id="L98" title="All 2 branches covered.">				utility.printJson(usrRequest) != null ? utility.printJson(usrRequest) : usrRequest.toString());</span>
+
+		try {
+
+<span class="fc" id="L102">			UsrNameResponse userDetailsDbCallResp = loginRepo.getUserNameDbCall(usrRequest);</span>
+
+<span class="fc bfc" id="L104" title="All 4 branches covered.">			if (userDetailsDbCallResp != null &amp;&amp; userDetailsDbCallResp.getStatusCode() == 1) {</span>
+<span class="fc" id="L105">				userDetailsDbCallResp.setSuccess(true);</span>
+<span class="fc" id="L106">				userDetailsDbCallResp.setMessage(Constant.getMessageMap().get(Constant.OTPA_EEA));</span>
+<span class="fc" id="L107">				return userDetailsDbCallResp;</span>
+
+<span class="pc bpc" id="L109" title="1 of 4 branches missed.">			} else if (userDetailsDbCallResp != null &amp;&amp; userDetailsDbCallResp.getStatusCode() == -1) {</span>
+<span class="fc" id="L110">				userDetailsDbCallResp.setSuccess(false);</span>
+<span class="fc" id="L111">				userDetailsDbCallResp.setMessage(Constant.getMessageMap().get(Constant.OTPA_EFN));</span>
+<span class="fc" id="L112">				return userDetailsDbCallResp;</span>
+
+<span class="pc bpc" id="L114" title="3 of 4 branches missed.">			} else if (userDetailsDbCallResp != null &amp;&amp; userDetailsDbCallResp.getStatusCode() == -2) {</span>
+<span class="nc" id="L115">				userDetailsDbCallResp.setSuccess(false);</span>
+<span class="nc" id="L116">				userDetailsDbCallResp.setMessage(Constant.getMessageMap().get(Constant.OTPA_EFR));</span>
+<span class="nc" id="L117">				return userDetailsDbCallResp;</span>
+
+<span class="pc bpc" id="L119" title="3 of 4 branches missed.">			} else if (userDetailsDbCallResp != null &amp;&amp; userDetailsDbCallResp.getStatusCode() == -3) {</span>
+<span class="nc" id="L120">				userDetailsDbCallResp.setSuccess(false);</span>
+<span class="nc" id="L121">				userDetailsDbCallResp.setMessage(Constant.getMessageMap().get(Constant.OTPA_EFX));</span>
+<span class="nc" id="L122">				return userDetailsDbCallResp;</span>
+
+			} else {
+<span class="fc" id="L125">				logger.info(&quot;Unable to login because of login user does not exists.&quot;);</span>
+<span class="fc" id="L126">				UsrNameResponse failResponse = new UsrNameResponse();</span>
+<span class="fc" id="L127">				failResponse.setSuccess(false);</span>
+<span class="fc" id="L128">				failResponse.setMessage(Constant.getMessageMap().get(Constant.OTPA_EFR));</span>
+<span class="fc" id="L129">				return failResponse;</span>
+			}
+
+<span class="fc" id="L132">		} catch (SQLException e) {</span>
+<span class="fc" id="L133">			logger.error(&quot;Request for GetUserName: {}\n&quot;, utility.printJson(usrRequest));</span>
+<span class="fc" id="L134">			logger.error(&quot;Error while interacting with database: {} {} &quot;, e.getMessage(), e);</span>
+<span class="fc" id="L135">			throw new OTPreAuthorizationException(ConstantTimeSheetEntry.DATABASE_ERROR_MSG,</span>
+					ConstantTimeSheetEntry.DATABASE_ERROR_CODE);
+		}
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

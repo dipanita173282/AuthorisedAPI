@@ -1,0 +1,140 @@
+package com.jcboe.otpreauthorization.repo;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentMatchers;
+import org.mockito.InjectMocks;
+import org.mockito.Mockito;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.dao.DataAccessException;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+
+import com.jcboe.otpreauthorization.model.request.OTPreAuthorizationLoginRequest;
+import com.jcboe.otpreauthorization.model.request.UserLoginRequest;
+import com.jcboe.otpreauthorization.model.response.UsrNameResponse;
+import com.jcboe.otpreauthorization.utilities.Utility;
+
+@SpringBootTest
+class LoginRepoTest {
+
+	@MockBean
+	private NamedParameterJdbcTemplate jdbcTemplate;
+
+	@MockBean
+	private Utility utility;
+
+	@InjectMocks
+	private LoginRepo loginRepo;
+
+	@SuppressWarnings("unchecked")
+	@Test
+	void testGetOtimepreauthorizatioLoginDBCall() {
+		OTPreAuthorizationLoginRequest loginRequest = new OTPreAuthorizationLoginRequest();
+		loginRequest.setLoggedInEmpId("encryptedEmpId");
+		loginRequest.setLoggedInuserPassword("password");
+		loginRequest.setApplicationAbbvr("APP");
+
+		loginRepo = new LoginRepo(jdbcTemplate, utility);
+
+		Mockito.when(jdbcTemplate.query(Mockito.anyString(), Mockito.any(Map.class),
+				ArgumentMatchers.<org.springframework.jdbc.core.RowMapper<Integer>>any())).thenAnswer(invocation -> {
+
+					ResultSet rs = Mockito.mock(ResultSet.class);
+					Mockito.when(rs.getInt("StatusCode")).thenReturn(1);
+
+					List<Integer> list = new ArrayList<>();
+					list.add(1);
+					return list;
+				});
+
+		loginRepo.getOtimepreauthorizatioLoginDBCall(loginRequest);
+	}
+
+	@SuppressWarnings("unchecked")
+	@Test
+	void testGetOtimepreauthorizatioLoginDBCallDBExcp() {
+		OTPreAuthorizationLoginRequest loginRequest = new OTPreAuthorizationLoginRequest();
+		loginRequest.setLoggedInEmpId("encryptedEmpId");
+		loginRequest.setLoggedInuserPassword("password");
+		loginRequest.setApplicationAbbvr("APP");
+
+		loginRepo = new LoginRepo(jdbcTemplate, utility);
+
+		when(jdbcTemplate.query(any(String.class), any(Map.class), any(org.springframework.jdbc.core.RowMapper.class)))
+				.thenThrow(new DataAccessException("Mocked DataAccessException") {
+					private static final long serialVersionUID = 1L;
+				});
+
+		try {
+			loginRepo.getOtimepreauthorizatioLoginDBCall(loginRequest);
+		} catch (Exception e) {
+			// expected exception
+		}
+	}
+
+	@SuppressWarnings("unchecked")
+	@Test
+	void testGetUserNameDbCall() throws SQLException {
+		UserLoginRequest usrRequest = new UserLoginRequest();
+		usrRequest.setUserId("encryptedEmpId");
+		usrRequest.setUserPassword("password");
+
+		loginRepo = new LoginRepo(jdbcTemplate, utility);
+
+		Mockito.when(jdbcTemplate.query(Mockito.anyString(), Mockito.any(Map.class),
+				ArgumentMatchers.<org.springframework.jdbc.core.RowMapper<UsrNameResponse>>any()))
+				.thenAnswer(invocation -> {
+
+					ResultSet rs = Mockito.mock(ResultSet.class);
+					Mockito.when(rs.getString("EmployeeID")).thenReturn("1001");
+					Mockito.when(rs.getString("UserName")).thenReturn("JohnDoe");
+					Mockito.when(rs.getString("FirstName")).thenReturn("John");
+					Mockito.when(rs.getString("MiddleName")).thenReturn("M");
+					Mockito.when(rs.getString("LastName")).thenReturn("Doe");
+					Mockito.when(rs.getString("LocationID")).thenReturn("LOC1");
+					Mockito.when(rs.getString("Location")).thenReturn("Location 1");
+					Mockito.when(rs.getBoolean("IsPasswordRequired")).thenReturn(true);
+					Mockito.when(rs.getString("ApplicationAbbreviation")).thenReturn("APP");
+					Mockito.when(rs.getLong("StatusCode")).thenReturn(0L);
+
+					List<UsrNameResponse> list = new ArrayList<>();
+					list.add(new UsrNameResponse(rs.getString("EmployeeID"), rs.getString("UserName"),
+							rs.getString("FirstName"), rs.getString("MiddleName"), rs.getString("LastName"),
+							rs.getString("LocationID"), rs.getString("Location"), rs.getBoolean("IsPasswordRequired"),
+							rs.getString("ApplicationAbbreviation"), rs.getLong("StatusCode")));
+					return list;
+				});
+
+		loginRepo.getUserNameDbCall(usrRequest);
+	}
+
+	@SuppressWarnings("unchecked")
+	@Test
+	void testGetUserNameDbCallDBExcp() throws SQLException {
+		UserLoginRequest usrRequest = new UserLoginRequest();
+		usrRequest.setUserId("encryptedEmpId");
+		usrRequest.setUserPassword("password");
+
+		loginRepo = new LoginRepo(jdbcTemplate, utility);
+
+		when(jdbcTemplate.query(any(String.class), any(Map.class), any(org.springframework.jdbc.core.RowMapper.class)))
+				.thenThrow(new DataAccessException("Mocked DataAccessException") {
+					private static final long serialVersionUID = 1L;
+				});
+
+		try {
+			loginRepo.getUserNameDbCall(usrRequest);
+		} catch (SQLException e) {
+			// expected exception
+		}
+	}
+}

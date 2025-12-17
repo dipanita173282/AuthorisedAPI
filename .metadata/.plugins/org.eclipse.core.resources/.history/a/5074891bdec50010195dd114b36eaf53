@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserDetailDTO.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.model.request</a> &gt; <span class="el_source">UserDetailDTO.java</span></div><h1>UserDetailDTO.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.model.request;
+
+/**
+ * 
+ * 
+ * Date: 26-May-2023 Class: UserDetailDTO.java Purpose:UserDetailDTO model
+ *
+ */
+public class UserDetailDTO {
+
+	private int registeredUserID;
+	private int userID;
+	private String userType;
+	private int oneTimeCode;
+	private String registeredEmail;
+	private String userPassword;
+	private String otpSentOn;
+	private String registeredOn;
+	private boolean passwordReset;
+	private boolean isActive;
+	private int status;
+
+	private int employeeId;
+	private String locationId;
+	private String firstName;
+	private String lastName;
+	private String guide;
+	private String emailId;
+	private String middleName;
+	private int updatedBy;
+	private String updatedOn;
+	private String userName;
+
+	private String appRoleAbbreviation;
+	private String appRoleName;
+
+<span class="fc" id="L42">	public UserDetailDTO() {</span>
+<span class="fc" id="L43">	}</span>
+
+<span class="fc" id="L45">	public UserDetailDTO(String userName,String userPassword) {</span>
+<span class="fc" id="L46">		this.userName = userName;</span>
+<span class="fc" id="L47">		this.userPassword = userPassword;</span>
+<span class="fc" id="L48">	}</span>
+
+	public UserDetailDTO(int registeredUserID, int userID, String userType, int oneTimeCode, String registeredEmail,
+			String userPassword, String otpSentOn, String registeredOn, boolean passwordReset, boolean isActive,
+			int status, int employeeId, String locationId, String firstName, String lastName, String guide,
+			String emailId, String middleName, int updatedBy, String updatedOn, String appRoleAbbreviation,
+<span class="fc" id="L54">			String appRoleName) {</span>
+<span class="fc" id="L55">		this.registeredUserID = registeredUserID;</span>
+<span class="fc" id="L56">		this.userID = userID;</span>
+<span class="fc" id="L57">		this.userType = userType;</span>
+<span class="fc" id="L58">		this.oneTimeCode = oneTimeCode;</span>
+<span class="fc" id="L59">		this.registeredEmail = registeredEmail;</span>
+<span class="fc" id="L60">		this.userPassword = userPassword;</span>
+<span class="fc" id="L61">		this.otpSentOn = otpSentOn;</span>
+<span class="fc" id="L62">		this.registeredOn = registeredOn;</span>
+<span class="fc" id="L63">		this.passwordReset = passwordReset;</span>
+<span class="fc" id="L64">		this.isActive = isActive;</span>
+<span class="fc" id="L65">		this.status = status;</span>
+<span class="fc" id="L66">		this.employeeId = employeeId;</span>
+<span class="fc" id="L67">		this.locationId = locationId;</span>
+<span class="fc" id="L68">		this.firstName = firstName;</span>
+<span class="fc" id="L69">		this.lastName = lastName;</span>
+<span class="fc" id="L70">		this.guide = guide;</span>
+<span class="fc" id="L71">		this.emailId = emailId;</span>
+<span class="fc" id="L72">		this.middleName = middleName;</span>
+<span class="fc" id="L73">		this.updatedBy = updatedBy;</span>
+<span class="fc" id="L74">		this.updatedOn = updatedOn;</span>
+<span class="fc" id="L75">		this.appRoleAbbreviation = appRoleAbbreviation;</span>
+<span class="fc" id="L76">		this.appRoleName = appRoleName;</span>
+
+<span class="fc" id="L78">	}</span>
+
+	public int getRegisteredUserID() {
+<span class="fc" id="L81">		return registeredUserID;</span>
+	}
+
+	public void setRegisteredUserID(int registeredUserID) {
+<span class="fc" id="L85">		this.registeredUserID = registeredUserID;</span>
+<span class="fc" id="L86">	}</span>
+
+	public int getUserID() {
+<span class="fc" id="L89">		return userID;</span>
+	}
+
+	public void setUserID(int userID) {
+<span class="fc" id="L93">		this.userID = userID;</span>
+<span class="fc" id="L94">	}</span>
+
+	public String getUserType() {
+<span class="fc" id="L97">		return userType;</span>
+	}
+
+	public void setUserType(String userType) {
+<span class="fc" id="L101">		this.userType = userType;</span>
+<span class="fc" id="L102">	}</span>
+
+	public int getOneTimeCode() {
+<span class="fc" id="L105">		return oneTimeCode;</span>
+	}
+
+	public void setOneTimeCode(int oneTimeCode) {
+<span class="fc" id="L109">		this.oneTimeCode = oneTimeCode;</span>
+<span class="fc" id="L110">	}</span>
+
+	public String getRegisteredEmail() {
+<span class="fc" id="L113">		return registeredEmail;</span>
+	}
+
+	public void setRegisteredEmail(String registeredEmail) {
+<span class="fc" id="L117">		this.registeredEmail = registeredEmail;</span>
+<span class="fc" id="L118">	}</span>
+
+	public String getUserPassword() {
+<span class="fc" id="L121">		return userPassword;</span>
+	}
+
+	public void setUserPassword(String userPassword) {
+<span class="fc" id="L125">		this.userPassword = userPassword;</span>
+<span class="fc" id="L126">	}</span>
+
+	public String getOtpSentOn() {
+<span class="fc" id="L129">		return otpSentOn;</span>
+	}
+
+	public void setOtpSentOn(String otpSentOn) {
+<span class="fc" id="L133">		this.otpSentOn = otpSentOn;</span>
+<span class="fc" id="L134">	}</span>
+
+	public String getRegisteredOn() {
+<span class="fc" id="L137">		return registeredOn;</span>
+	}
+
+	public void setRegisteredOn(String registeredOn) {
+<span class="fc" id="L141">		this.registeredOn = registeredOn;</span>
+<span class="fc" id="L142">	}</span>
+
+	public boolean isPasswordReset() {
+<span class="fc" id="L145">		return passwordReset;</span>
+	}
+
+	public void setPasswordReset(boolean passwordReset) {
+<span class="fc" id="L149">		this.passwordReset = passwordReset;</span>
+<span class="fc" id="L150">	}</span>
+
+	public boolean isActive() {
+<span class="fc" id="L153">		return isActive;</span>
+	}
+
+	public void setActive(boolean isActive) {
+<span class="fc" id="L157">		this.isActive = isActive;</span>
+<span class="fc" id="L158">	}</span>
+
+	public int getStatus() {
+<span class="fc" id="L161">		return status;</span>
+	}
+
+	public void setStatus(int status) {
+<span class="fc" id="L165">		this.status = status;</span>
+<span class="fc" id="L166">	}</span>
+
+	public int getEmployeeId() {
+<span class="fc" id="L169">		return employeeId;</span>
+	}
+
+	public void setEmployeeId(int employeeId) {
+<span class="fc" id="L173">		this.employeeId = employeeId;</span>
+<span class="fc" id="L174">	}</span>
+
+	public String getLocationId() {
+<span class="fc" id="L177">		return locationId;</span>
+	}
+
+	public void setLocationId(String locationId) {
+<span class="fc" id="L181">		this.locationId = locationId;</span>
+<span class="fc" id="L182">	}</span>
+
+	public String getFirstName() {
+<span class="fc" id="L185">		return firstName;</span>
+	}
+
+	public void setFirstName(String firstName) {
+<span class="fc" id="L189">		this.firstName = firstName;</span>
+<span class="fc" id="L190">	}</span>
+
+	public String getLastName() {
+<span class="fc" id="L193">		return lastName;</span>
+	}
+
+	public void setLastName(String lastName) {
+<span class="fc" id="L197">		this.lastName = lastName;</span>
+<span class="fc" id="L198">	}</span>
+
+	public String getGuide() {
+<span class="fc" id="L201">		return guide;</span>
+	}
+
+	public void setGuide(String guide) {
+<span class="fc" id="L205">		this.guide = guide;</span>
+<span class="fc" id="L206">	}</span>
+
+	public String getEmailId() {
+<span class="fc" id="L209">		return emailId;</span>
+	}
+
+	public void setEmailId(String emailId) {
+<span class="fc" id="L213">		this.emailId = emailId;</span>
+<span class="fc" id="L214">	}</span>
+
+	public String getMiddleName() {
+<span class="fc" id="L217">		return middleName;</span>
+	}
+
+	public void setMiddleName(String middleName) {
+<span class="fc" id="L221">		this.middleName = middleName;</span>
+<span class="fc" id="L222">	}</span>
+
+	public int getUpdatedBy() {
+<span class="fc" id="L225">		return updatedBy;</span>
+	}
+
+	public void setUpdatedBy(int updatedBy) {
+<span class="fc" id="L229">		this.updatedBy = updatedBy;</span>
+<span class="fc" id="L230">	}</span>
+
+	public String getUpdatedOn() {
+<span class="fc" id="L233">		return updatedOn;</span>
+	}
+
+	public void setUpdatedOn(String updatedOn) {
+<span class="fc" id="L237">		this.updatedOn = updatedOn;</span>
+<span class="fc" id="L238">	}</span>
+
+	public String getUserName() {
+<span class="fc" id="L241">		return userName;</span>
+	}
+
+	public void setUserName(String userName) {
+<span class="fc" id="L245">		this.userName = userName;</span>
+<span class="fc" id="L246">	}</span>
+
+	public String getAppRoleAbbreviation() {
+<span class="fc" id="L249">		return appRoleAbbreviation;</span>
+	}
+
+	public void setAppRoleAbbreviation(String appRoleAbbreviation) {
+<span class="fc" id="L253">		this.appRoleAbbreviation = appRoleAbbreviation;</span>
+<span class="fc" id="L254">	}</span>
+
+	public String getAppRoleName() {
+<span class="fc" id="L257">		return appRoleName;</span>
+	}
+
+	public void setAppRoleName(String appRoleName) {
+<span class="fc" id="L261">		this.appRoleName = appRoleName;</span>
+<span class="fc" id="L262">	}</span>
+
+	@Override
+	public String toString() {
+<span class="fc" id="L266">		return &quot;UserDetailDTO [registeredUserID=&quot; + registeredUserID + &quot;, userID=&quot; + userID + &quot;, userType=&quot; + userType</span>
+				+ &quot;, oneTimeCode=&quot; + oneTimeCode + &quot;, registeredEmail=&quot; + registeredEmail + &quot;, userPassword=&quot;
+				+ userPassword + &quot;, otpSentOn=&quot; + otpSentOn + &quot;, registeredOn=&quot; + registeredOn + &quot;, passwordReset=&quot;
+				+ passwordReset + &quot;, isActive=&quot; + isActive + &quot;, status=&quot; + status + &quot;, employeeId=&quot; + employeeId
+				+ &quot;, locationId=&quot; + locationId + &quot;, firstName=&quot; + firstName + &quot;, lastName=&quot; + lastName + &quot;, guide=&quot;
+				+ guide + &quot;, emailId=&quot; + emailId + &quot;, middleName=&quot; + middleName + &quot;, updatedBy=&quot; + updatedBy
+				+ &quot;, updatedOn=&quot; + updatedOn + &quot;]&quot;;
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

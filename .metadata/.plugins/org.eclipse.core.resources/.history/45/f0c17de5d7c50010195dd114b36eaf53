@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MessageRepo.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.repo</a> &gt; <span class="el_source">MessageRepo.java</span></div><h1>MessageRepo.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.repo;
+
+import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+import com.jcboe.otpreauthorization.model.response.Message;
+
+/**
+ * 
+ * 
+ * Date: 09-Dec-2022 Class: MessageRepo.java Purpose: fetch message details
+ *
+ */
+@Repository
+public class MessageRepo {
+
+<span class="fc" id="L31">	private final Logger logger = LogManager.getLogger(MessageRepo.class);</span>
+	private NamedParameterJdbcTemplate jdbcTemplate;
+
+	@Autowired
+<span class="fc" id="L35">	public MessageRepo(final NamedParameterJdbcTemplate jdbcTemplate) {</span>
+<span class="fc" id="L36">		this.jdbcTemplate = jdbcTemplate;</span>
+<span class="fc" id="L37">	}</span>
+
+	/*
+	 * 
+	 * Date: 09-Dec-2022 Method: getMessages Purpose:getMessages fect messgae
+	 * details
+	 *
+	 */
+	public List&lt;Message&gt; getMessages(String apiRef) throws SQLException {
+
+<span class="fc" id="L47">		final String query = &quot;select * from \&quot;fncGetMessage\&quot;(:p_apiref)&quot;;</span>
+		try {
+<span class="fc" id="L49">			Map&lt;String, Object&gt; params = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L50">			params.put(&quot;p_apiref&quot;, apiRef);</span>
+
+<span class="fc" id="L52">			List&lt;Message&gt; messages = jdbcTemplate.query(query, params, (rs, rowNum) -&gt; new Message(</span>
+
+<span class="fc" id="L54">					rs.getInt(&quot;messageid&quot;), rs.getString(&quot;apiref&quot;), rs.getString(&quot;messageref&quot;),</span>
+<span class="fc" id="L55">					rs.getString(&quot;messagetext&quot;), rs.getString(&quot;messagetype&quot;)));</span>
+			
+<span class="fc" id="L57">			logger.info(&quot;Record(s) found-{}&quot;, messages.size());</span>
+
+<span class="fc" id="L59">			return messages;</span>
+<span class="fc" id="L60">		} catch (DataAccessException e) {</span>
+<span class="fc" id="L61">			throw new SQLException(e);</span>
+		}
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

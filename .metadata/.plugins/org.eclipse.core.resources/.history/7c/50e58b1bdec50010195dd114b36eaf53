@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LookUpDetails.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.model.response</a> &gt; <span class="el_source">LookUpDetails.java</span></div><h1>LookUpDetails.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.model.response;
+
+import java.io.Serializable;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+
+
+@JsonPropertyOrder({ &quot;lookuptablevalueID&quot;, &quot;lookuptype&quot;, &quot;lookupvalueID&quot;, &quot;lookupvalue&quot;, &quot;lookupabbreviation&quot;,
+		&quot;lookupdescription&quot;, &quot;applicationID&quot; })
+/**
+ * 
+ * 
+ * Date: 09-Dec-2022 Class: LookUpDetails.java Purpose: model class use for
+ * various purpose
+ *
+ */
+public class LookUpDetails implements Serializable {
+
+	private static final long serialVersionUID = -3382224471729996441L;
+	@JsonProperty(&quot;lookuptablevalueID&quot;)
+	private int lookuptablevalueId;
+	private String lookuptype;
+	@JsonProperty(&quot;lookupvalueID&quot;)
+	private int lookupvalueid;
+	private String lookupvalue;
+	private String lookupabbreviation;
+	private String lookupdescription;
+	@JsonIgnore
+	@JsonProperty(&quot;applicationID&quot;)
+	private int applicationid;
+	@JsonIgnore
+	private String programAbbvr;
+
+	private String activityType;
+
+	@JsonIgnore
+	private String defaultSelectItem;
+
+	public LookUpDetails(int lookuptablevalueId, String lookuptype, int lookupvalueid, String lookupvalue,
+			String lookupabbreviation, String lookupdescription, int applicationid, String activityType,
+<span class="fc" id="L48">			String defaultSelectItem) {</span>
+<span class="fc" id="L49">		this.lookuptablevalueId = lookuptablevalueId;</span>
+<span class="fc" id="L50">		this.lookuptype = lookuptype;</span>
+<span class="fc" id="L51">		this.lookupvalueid = lookupvalueid;</span>
+<span class="fc" id="L52">		this.lookupvalue = lookupvalue;</span>
+<span class="fc" id="L53">		this.lookupabbreviation = lookupabbreviation;</span>
+<span class="fc" id="L54">		this.lookupdescription = lookupdescription;</span>
+<span class="fc" id="L55">		this.applicationid = applicationid;</span>
+<span class="fc" id="L56">		this.activityType = activityType;</span>
+<span class="fc" id="L57">		this.defaultSelectItem = defaultSelectItem;</span>
+<span class="fc" id="L58">	}</span>
+
+<span class="fc" id="L60">	public LookUpDetails() {</span>
+<span class="fc" id="L61">	}</span>
+
+	public int getLookuptablevalueId() {
+<span class="fc" id="L64">		return lookuptablevalueId;</span>
+	}
+
+	public void setLookuptablevalueId(int lookuptablevalueId) {
+<span class="fc" id="L68">		this.lookuptablevalueId = lookuptablevalueId;</span>
+<span class="fc" id="L69">	}</span>
+
+	public String getLookuptype() {
+<span class="fc" id="L72">		return lookuptype;</span>
+	}
+
+	public void setLookuptype(String lookuptype) {
+<span class="fc" id="L76">		this.lookuptype = lookuptype;</span>
+<span class="fc" id="L77">	}</span>
+
+	public int getLookupvalueid() {
+<span class="fc" id="L80">		return lookupvalueid;</span>
+	}
+
+	public void setLookupvalueid(int lookupvalueid) {
+<span class="fc" id="L84">		this.lookupvalueid = lookupvalueid;</span>
+<span class="fc" id="L85">	}</span>
+
+	public String getLookupvalue() {
+<span class="fc" id="L88">		return lookupvalue;</span>
+	}
+
+	public void setLookupvalue(String lookupvalue) {
+<span class="fc" id="L92">		this.lookupvalue = lookupvalue;</span>
+<span class="fc" id="L93">	}</span>
+
+	public String getLookupabbreviation() {
+<span class="fc" id="L96">		return lookupabbreviation;</span>
+	}
+
+	public void setLookupabbreviation(String lookupabbreviation) {
+<span class="fc" id="L100">		this.lookupabbreviation = lookupabbreviation;</span>
+<span class="fc" id="L101">	}</span>
+
+	public String getLookupdescription() {
+<span class="fc" id="L104">		return lookupdescription;</span>
+	}
+
+	public void setLookupdescription(String lookupdescription) {
+<span class="fc" id="L108">		this.lookupdescription = lookupdescription;</span>
+<span class="fc" id="L109">	}</span>
+
+	public int getApplicationid() {
+<span class="fc" id="L112">		return applicationid;</span>
+	}
+
+	public void setApplicationid(int applicationid) {
+<span class="fc" id="L116">		this.applicationid = applicationid;</span>
+<span class="fc" id="L117">	}</span>
+
+	public String getProgramAbbvr() {
+<span class="fc" id="L120">		return programAbbvr;</span>
+	}
+
+	public void setProgramAbbvr(String programAbbvr) {
+<span class="fc" id="L124">		this.programAbbvr = programAbbvr;</span>
+<span class="fc" id="L125">	}</span>
+
+	public String getActivityType() {
+<span class="fc" id="L128">		return activityType;</span>
+	}
+
+	public void setActivityType(String activityType) {
+<span class="fc" id="L132">		this.activityType = activityType;</span>
+<span class="fc" id="L133">	}</span>
+
+	public String getDefaultSelectItem() {
+<span class="fc" id="L136">		return defaultSelectItem;</span>
+	}
+
+	public void setDefaultSelectItem(String defaultSelectItem) {
+<span class="fc" id="L140">		this.defaultSelectItem = defaultSelectItem;</span>
+<span class="fc" id="L141">	}</span>
+
+	@Override
+	public String toString() {
+<span class="fc" id="L145">		return &quot;LookUpDetails [lookuptablevalueId=&quot; + lookuptablevalueId + &quot;, lookuptype=&quot; + lookuptype</span>
+				+ &quot;, lookupvalueid=&quot; + lookupvalueid + &quot;, lookupvalue=&quot; + lookupvalue + &quot;, lookupabbreviation=&quot;
+				+ lookupabbreviation + &quot;, lookupdescription=&quot; + lookupdescription + &quot;, applicationid=&quot; + applicationid
+				+ &quot;, programAbbvr=&quot; + programAbbvr + &quot;, activityType=&quot; + activityType + &quot;, defaultSelectItem=&quot;
+				+ defaultSelectItem + &quot;]&quot;;
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

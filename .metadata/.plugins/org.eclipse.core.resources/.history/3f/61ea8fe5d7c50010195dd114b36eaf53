@@ -1,0 +1,40 @@
+-------------------------------------------------------------------------------
+Test set: com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest
+-------------------------------------------------------------------------------
+Tests run: 9, Failures: 0, Errors: 9, Skipped: 0, Time elapsed: 1.788 s <<< FAILURE! - in com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest
+testUpdateOverPreAuthorizationDataDBExcp  Time elapsed: 0.007 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest.testUpdateOverPreAuthorizationDataDBExcp(OTPreAuthorizationDataRepoTest.java:127)
+
+testGetStatuswiseDataRepoCall  Time elapsed: 0.007 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest.testGetStatuswiseDataRepoCall(OTPreAuthorizationDataRepoTest.java:199)
+
+testGetLocationListDetails  Time elapsed: 0.005 s  <<< ERROR!
+java.lang.IllegalArgumentException: Last unit does not have enough valid bits
+	at com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest.testGetLocationListDetails(OTPreAuthorizationDataRepoTest.java:178)
+
+testGetEmployeeDetailsDBExcp  Time elapsed: 0.007 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest.testGetEmployeeDetailsDBExcp(OTPreAuthorizationDataRepoTest.java:65)
+
+testGetEmployeeDetails  Time elapsed: 0.006 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest.testGetEmployeeDetails(OTPreAuthorizationDataRepoTest.java:54)
+
+testGetEmployeeBasicDetails  Time elapsed: 0.007 s  <<< ERROR!
+java.lang.IllegalArgumentException: Last unit does not have enough valid bits
+	at com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest.testGetEmployeeBasicDetails(OTPreAuthorizationDataRepoTest.java:145)
+
+testGetEmployeeBasicDetailsDBExcp  Time elapsed: 0.006 s  <<< ERROR!
+java.lang.IllegalArgumentException: Last unit does not have enough valid bits
+	at com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest.testGetEmployeeBasicDetailsDBExcp(OTPreAuthorizationDataRepoTest.java:156)
+
+testGetOTPreAuthorizationData  Time elapsed: 0.007 s  <<< ERROR!
+java.lang.IllegalArgumentException: Last unit does not have enough valid bits
+	at com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest.testGetOTPreAuthorizationData(OTPreAuthorizationDataRepoTest.java:98)
+
+testUpdateOverPreAuthorizationData  Time elapsed: 0.005 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest.testUpdateOverPreAuthorizationData(OTPreAuthorizationDataRepoTest.java:116)
+

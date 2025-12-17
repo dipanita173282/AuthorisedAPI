@@ -1,0 +1,5 @@
+package com.jcboe.otpreauthorization.service;
+
+public class ApplicationFormPdfReplacerImplTest {
+
+}

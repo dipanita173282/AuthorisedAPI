@@ -1,0 +1,12 @@
+-------------------------------------------------------------------------------
+Test set: com.jcboe.otpreauthorization.service.OTPreAuthorizationDataServiceImplTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 1, Errors: 1, Skipped: 0, Time elapsed: 0.091 s <<< FAILURE! - in com.jcboe.otpreauthorization.service.OTPreAuthorizationDataServiceImplTest
+testUpdateOTPreAuthorizationData_success  Time elapsed: 0.016 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "java.util.List.forEach(java.util.function.Consumer)" because the return value of "com.jcboe.otpreauthorization.model.request.OTPremultipleApproveRecord.getoTPremultipleApprove()" is null
+	at com.jcboe.otpreauthorization.service.OTPreAuthorizationDataServiceImplTest.testUpdateOTPreAuthorizationData_success(OTPreAuthorizationDataServiceImplTest.java:129)
+
+testGetOTPreAuthorizationData_success  Time elapsed: 0.009 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <Pending> but was: <>
+	at com.jcboe.otpreauthorization.service.OTPreAuthorizationDataServiceImplTest.testGetOTPreAuthorizationData_success(OTPreAuthorizationDataServiceImplTest.java:87)
+

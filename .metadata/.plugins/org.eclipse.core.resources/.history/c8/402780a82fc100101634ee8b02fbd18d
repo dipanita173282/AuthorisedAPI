@@ -1,0 +1,5 @@
+package com.jcboe.otpreauthorization.model.response;
+
+public class ExportDataOverTimePreAuth {
+
+}

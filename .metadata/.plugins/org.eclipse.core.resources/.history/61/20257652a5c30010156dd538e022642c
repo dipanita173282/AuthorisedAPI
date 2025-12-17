@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Utility.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.utilities</a> &gt; <span class="el_source">Utility.java</span></div><h1>Utility.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.utilities;
+
+import java.io.File;
+import java.io.IOException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
+import java.util.function.Predicate;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.dataformat.xml.XmlMapper;
+import com.google.gson.ExclusionStrategy;
+import com.google.gson.FieldAttributes;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.itextpdf.html2pdf.HtmlConverter;
+
+/*
+ * 
+ * Date: 06-Dec-2022
+ * Class: Utility.java
+ * Purpose: Utility class use for all application common methods.
+ *
+ */
+@Component
+public class Utility {
+<span class="fc" id="L41">	public Utility() {</span>
+		// default constructor
+<span class="fc" id="L43">	}</span>
+
+	@Value(&quot;${temp-file-path:}&quot;)
+	private String tempFilePath;
+
+	/*
+	 * 
+	 * Date: 06-Dec-2022 Method: stringToXmlFormat Purpose: stringToXmlFormat method
+	 * use for convert a list to xml format.
+	 *
+	 */
+	public String stringToXmlFormat(Object object) throws JsonProcessingException {
+
+<span class="nc" id="L56">		XmlMapper xmlMapper = new XmlMapper();</span>
+<span class="nc" id="L57">		return xmlMapper.writerWithDefaultPrettyPrinter().writeValueAsString(object);</span>
+
+	}
+
+	public String generateFolderCounter(String folderPath) {
+
+<span class="fc" id="L63">		String dateString = LocalDate.now().format(DateTimeFormatter.ofPattern(&quot;yyyyMMdd&quot;));</span>
+<span class="fc" id="L64">		String fileName = dateString;</span>
+<span class="fc" id="L65">		int counter = 1;</span>
+
+<span class="pc bpc" id="L67" title="1 of 2 branches missed.">		while (new File(folderPath, fileName).exists()) {</span>
+<span class="nc" id="L68">			fileName = dateString + &quot;_&quot; + counter;</span>
+<span class="nc" id="L69">			counter++;</span>
+		}
+<span class="fc" id="L71">		return fileName;</span>
+	}
+
+	/*
+	 * 
+	 * Date: 06-Dec-2022 Method: printJson Purpose: printJson method use for print
+	 * into a json data.
+	 *
+	 */
+	public String printJson(Object response) {
+<span class="fc" id="L81">		ExclusionStrategy strategy = new ExclusionStrategy() {</span>
+			@Override
+			public boolean shouldSkipField(FieldAttributes field) {
+<span class="nc" id="L84">				return false;</span>
+			}
+
+			@Override
+			public boolean shouldSkipClass(Class&lt;?&gt; clazz) {
+<span class="fc" id="L89">				return false;</span>
+			}
+		};
+
+<span class="fc" id="L93">		Gson gson = new GsonBuilder().addSerializationExclusionStrategy(strategy).setPrettyPrinting().create();</span>
+
+<span class="fc" id="L95">		return gson.toJson(response);</span>
+
+	}
+
+	/*
+	 * 
+	 * Date: 06-Dec-2022 Method: responseDate Purpose: responseDate method formatted
+	 * date.
+	 *
+	 */
+	public String responseDate(LocalDateTime now) {
+<span class="fc" id="L106">		DateTimeFormatter formatter = DateTimeFormatter.ofPattern(&quot;MM/dd/yyyy hh:mm a&quot;);</span>
+<span class="fc" id="L107">		return now.format(formatter);</span>
+
+	}
+	
+	public Date covertToDate(String date) {
+<span class="nc" id="L112">		SimpleDateFormat formatter = new SimpleDateFormat(&quot;MM/dd/yyyy&quot;);</span>
+<span class="nc" id="L113">		Date formattedDate = null;</span>
+		try {
+<span class="nc" id="L115">			formattedDate = formatter.parse(date);</span>
+<span class="nc" id="L116">		} catch (ParseException e) {</span>
+<span class="nc" id="L117">			e.printStackTrace();</span>
+<span class="nc" id="L118">		}</span>
+<span class="nc" id="L119">		return formattedDate;</span>
+	}
+
+	public String covertDateToString(LocalDateTime now, String pattern) {
+
+<span class="nc" id="L124">		DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);</span>
+
+<span class="nc" id="L126">		return now.format(formatter);</span>
+	}
+
+	/*
+	 * 
+	 * Date: 06-Dec-2022 Method: checkDateFormat Purpose: checkDateFormat method
+	 * check date format date.
+	 *
+	 */
+	public boolean checkDateFormat(String dateValue, String pattern) {
+<span class="fc" id="L136">		Date date = null;</span>
+
+		try {
+<span class="fc" id="L139">			SimpleDateFormat sdf = new SimpleDateFormat(pattern);</span>
+<span class="fc" id="L140">			date = sdf.parse(dateValue);</span>
+<span class="fc" id="L141">			return dateValue.equals(sdf.format(date));</span>
+<span class="fc" id="L142">		} catch (ParseException e) {</span>
+<span class="fc" id="L143">			return false;</span>
+		}
+	}
+
+	/*
+	 * 
+	 * Date: 06-Dec-2022 Method: generatePDF Purpose: generatePDF method generate a
+	 * pdf
+	 *
+	 */
+	public String generatePDF(String inputHtmlPath, String outputPdfPath) {
+
+		try {
+
+<span class="nc" id="L157">			File parent = new File(new File(outputPdfPath).getParent());</span>
+
+<span class="nc bnc" id="L159" title="All 2 branches missed.">			if (!parent.exists()) {</span>
+<span class="nc" id="L160">				parent.mkdirs();</span>
+			}
+<span class="nc" id="L162">			HtmlConverter.convertToPdf(new File(inputHtmlPath), new File(outputPdfPath));</span>
+<span class="nc" id="L163">			File pdfOriginalFile = new File(outputPdfPath);</span>
+<span class="nc" id="L164">			return pdfOriginalFile.getAbsolutePath();</span>
+<span class="nc" id="L165">		} catch (IOException e) {</span>
+<span class="nc" id="L166">			return null;</span>
+		}
+	}
+
+	/*
+	 * 
+	 * Date: 06-Dec-2022 Method: changeDateFormatPattern Purpose:
+	 * changeDateFormatPattern method checking the date format
+	 *
+	 */
+	public String changeDateFormatPattern(String startDateString, String inputPattern, String opPattern) {
+		try {
+<span class="fc" id="L178">			SimpleDateFormat sdf = new SimpleDateFormat(inputPattern);</span>
+<span class="fc" id="L179">			SimpleDateFormat sdf2 = new SimpleDateFormat(opPattern);</span>
+<span class="fc" id="L180">			return sdf2.format(sdf.parse(startDateString));</span>
+<span class="fc" id="L181">		} catch (ParseException e) {</span>
+<span class="fc" id="L182">			return startDateString;</span>
+		}
+	}
+
+	public &lt;T&gt; Predicate&lt;T&gt; distinctByKey(Function&lt;? super T, ?&gt; keyExtractor) {
+<span class="nc" id="L187">		Set&lt;Object&gt; seen = ConcurrentHashMap.newKeySet();</span>
+<span class="nc" id="L188">		return t -&gt; seen.add(keyExtractor.apply(t));</span>
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

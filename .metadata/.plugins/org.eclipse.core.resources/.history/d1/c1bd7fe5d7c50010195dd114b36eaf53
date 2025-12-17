@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OTPreAuthorizationDataServiceImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.service</a> &gt; <span class="el_source">OTPreAuthorizationDataServiceImpl.java</span></div><h1>OTPreAuthorizationDataServiceImpl.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.service;
+
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.apache.commons.collections4.CollectionUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.jcboe.otpreauthorization.model.request.OTPremultipleApproveRecord;
+import com.jcboe.otpreauthorization.model.request.PreAuthorizationRequest;
+import com.jcboe.otpreauthorization.model.response.ApplicationConfiguration;
+import com.jcboe.otpreauthorization.model.response.CommonResponseDTO;
+import com.jcboe.otpreauthorization.model.response.EmployeeIdAndName;
+import com.jcboe.otpreauthorization.model.response.Location;
+import com.jcboe.otpreauthorization.model.response.LookUpDetails;
+import com.jcboe.otpreauthorization.model.response.OTEmployeeBasicDetails;
+import com.jcboe.otpreauthorization.model.response.OTPreAuthorizationResponseData;
+import com.jcboe.otpreauthorization.model.response.PreAuthorizationOTUpdateResponse;
+import com.jcboe.otpreauthorization.repo.ApplicationConfigRepo;
+import com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepo;
+import com.jcboe.otpreauthorization.utilities.AES;
+import com.jcboe.otpreauthorization.utilities.Constant;
+import com.jcboe.otpreauthorization.utilities.Utility;
+
+@Service
+public class OTPreAuthorizationDataServiceImpl implements IOTPreAuthorizationDataService {
+
+<span class="fc" id="L39">	private static final Logger logger = LogManager.getLogger(OTPreAuthorizationDataServiceImpl.class);</span>
+
+	private final OTPreAuthorizationDataRepo overtimepreauthorizationDataRepo;
+	private final Utility utility;
+	private ApplicationConfigRepo applicationConfigRepo;
+
+	@Autowired
+	public OTPreAuthorizationDataServiceImpl(OTPreAuthorizationDataRepo overtimepreauthorizationDataRepo,
+<span class="fc" id="L47">			Utility utility, ApplicationConfigRepo applicationConfigRepo) {</span>
+<span class="fc" id="L48">		this.overtimepreauthorizationDataRepo = overtimepreauthorizationDataRepo;</span>
+<span class="fc" id="L49">		this.utility = utility;</span>
+<span class="fc" id="L50">		this.applicationConfigRepo = applicationConfigRepo;</span>
+<span class="fc" id="L51">	}</span>
+
+	@Override
+	public CommonResponseDTO getOTPreAuthorizationData(PreAuthorizationRequest preApprovalRequest) {
+<span class="fc" id="L55">		logger.info(&quot;Processing getOverTimePreApprovalData for request: {}&quot;, preApprovalRequest);</span>
+
+		try {
+<span class="fc" id="L58">			List&lt;EmployeeIdAndName&gt; employeeList = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L59">			List&lt;Location&gt; allLocationList = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L60">			List&lt;LookUpDetails&gt; allLookUpDetails = null;</span>
+<span class="fc" id="L61">			List&lt;OTEmployeeBasicDetails&gt; employeeBasicDetails = null;</span>
+
+<span class="fc" id="L63">			String selectedStatusType = getConfig(&quot;OTAUTH_DefaultStatusType&quot;);</span>
+<span class="fc" id="L64">			String templateNameOt = getConfig(&quot;OTAUTH_template_name&quot;);</span>
+
+<span class="pc bpc" id="L66" title="1 of 2 branches missed.">			if (preApprovalRequest.isPageLoad()) {</span>
+<span class="fc" id="L67">				preApprovalRequest.setStatus(selectedStatusType);</span>
+<span class="fc" id="L68">				preApprovalRequest.setTemplateName(templateNameOt);</span>
+			}
+<span class="fc" id="L70">			String selectedActType = &quot;&quot;;</span>
+
+<span class="fc bfc" id="L72" title="All 2 branches covered.">			if (preApprovalRequest.isGetEmplist()) {</span>
+<span class="fc" id="L73">				employeeList = overtimepreauthorizationDataRepo.getAllEmployeeForQuickTsPage(</span>
+<span class="fc" id="L74">						preApprovalRequest.getLoggedinEmpId(), &quot;&quot;, selectedActType, null, null);</span>
+
+			}
+
+<span class="fc bfc" id="L78" title="All 2 branches covered.">			if (preApprovalRequest.isGetLocationlist()) {</span>
+<span class="fc" id="L79">				allLocationList = overtimepreauthorizationDataRepo</span>
+<span class="fc" id="L80">						.getLocationListDetails(preApprovalRequest.getLoggedinEmpId());</span>
+
+<span class="pc bpc" id="L82" title="1 of 2 branches missed.">				if (CollectionUtils.size(allLocationList) &gt; 1) {</span>
+<span class="nc" id="L83">					Location locAll = new Location(0, &quot;All&quot;, &quot;All&quot;, false, &quot;&quot;, &quot;&quot;, &quot;&quot;);</span>
+<span class="nc" id="L84">					allLocationList.add(0, locAll);</span>
+				}
+			}
+
+<span class="fc bfc" id="L88" title="All 2 branches covered.">			if (preApprovalRequest.isLookupList()) {</span>
+<span class="fc" id="L89">				allLookUpDetails = overtimepreauthorizationDataRepo.getStatuswiseDataRepoCall(&quot;&quot;, &quot;&quot;);</span>
+			} else {
+<span class="fc" id="L91">				allLookUpDetails = new ArrayList&lt;&gt;();</span>
+			}
+
+<span class="fc" id="L94">			employeeBasicDetails = overtimepreauthorizationDataRepo</span>
+<span class="fc" id="L95">					.getEmployeeBasicDetails(preApprovalRequest.getEmpId(), preApprovalRequest.getLoggedinEmpId());</span>
+
+<span class="fc" id="L97">			List&lt;OTPreAuthorizationResponseData&gt; otPreAuthorizationData = overtimepreauthorizationDataRepo</span>
+<span class="fc" id="L98">					.getOTPreAuthorizationData(preApprovalRequest.getEmpId(), preApprovalRequest.getLoggedinEmpId(),</span>
+<span class="fc" id="L99">							preApprovalRequest.getStatus(), preApprovalRequest.getLocationId());</span>
+
+<span class="fc" id="L101">			String firstName = null;</span>
+<span class="fc" id="L102">			String lastName = null;</span>
+<span class="fc" id="L103">			String location = null;</span>
+
+<span class="fc bfc" id="L105" title="All 2 branches covered.">			if (CollectionUtils.isNotEmpty(employeeBasicDetails)) {</span>
+<span class="fc" id="L106">				OTEmployeeBasicDetails emp = employeeBasicDetails.get(0);</span>
+<span class="fc" id="L107">				firstName = emp.getFirstName();</span>
+<span class="fc" id="L108">				lastName = emp.getLastName();</span>
+<span class="fc" id="L109">				location = emp.getLocation();</span>
+			}
+
+<span class="pc bpc" id="L112" title="1 of 4 branches missed.">			if ((CollectionUtils.isNotEmpty(allLocationList) || !StringUtils.isEmpty(firstName)</span>
+<span class="pc bpc" id="L113" title="1 of 2 branches missed.">					|| CollectionUtils.isNotEmpty(otPreAuthorizationData))</span>
+<span class="pc bpc" id="L114" title="1 of 2 branches missed.">					&amp;&amp; &quot;PFA&quot;.equals(preApprovalRequest.getStatus())) {</span>
+
+<span class="nc" id="L116">				CommonResponseDTO commonResp = new CommonResponseDTO(true,</span>
+<span class="nc" id="L117">						Constant.getMessageMap().get(Constant.OTPA_RFS), &quot;&quot;, otPreAuthorizationData, employeeList,</span>
+						allLocationList, allLookUpDetails, firstName, lastName, location);
+<span class="nc" id="L119">				commonResp.setSelectedStatusAbbvr(selectedStatusType);</span>
+<span class="nc" id="L120">				commonResp.setTemplateName(templateNameOt);</span>
+<span class="nc" id="L121">				return commonResp;</span>
+
+<span class="pc bpc" id="L123" title="1 of 4 branches missed.">			} else if ((CollectionUtils.isNotEmpty(allLocationList) || !StringUtils.isEmpty(firstName)</span>
+<span class="pc bpc" id="L124" title="1 of 2 branches missed.">					|| CollectionUtils.isNotEmpty(otPreAuthorizationData))</span>
+<span class="pc bpc" id="L125" title="1 of 2 branches missed.">					&amp;&amp; !&quot;PFA&quot;.equals(preApprovalRequest.getStatus())) {</span>
+
+<span class="fc" id="L127">				CommonResponseDTO commonResp = new CommonResponseDTO(true,</span>
+<span class="fc" id="L128">						Constant.getMessageMap().get(Constant.OTPA_RFS), &quot;&quot;, otPreAuthorizationData, employeeList,</span>
+						allLocationList, allLookUpDetails, firstName, lastName, location);
+<span class="fc" id="L130">				commonResp.setSelectedStatusAbbvr(&quot;&quot;);</span>
+<span class="fc" id="L131">				commonResp.setTemplateName(templateNameOt);</span>
+<span class="fc" id="L132">				return commonResp;</span>
+
+<span class="pc bpc" id="L134" title="1 of 2 branches missed.">			} else if (&quot;-3&quot;.equals(location)) {</span>
+
+<span class="nc" id="L136">				return new CommonResponseDTO(false, Constant.getMessageMap().get(Constant.OTPA_EFX), &quot;&quot;,</span>
+						new ArrayList&lt;&gt;(), new ArrayList&lt;&gt;(), allLocationList, allLookUpDetails, firstName, lastName,
+						null);
+<span class="pc bpc" id="L139" title="1 of 2 branches missed.">			} else if (&quot;-4&quot;.equals(location)) {</span>
+
+<span class="nc" id="L141">				return new CommonResponseDTO(false, Constant.getMessageMap().get(Constant.OTPA_OPA), &quot;&quot;,</span>
+						new ArrayList&lt;&gt;(), new ArrayList&lt;&gt;(), allLocationList, allLookUpDetails, firstName, lastName,
+						null);
+			} else {
+<span class="fc" id="L145">				return new CommonResponseDTO(false, Constant.getMessageMap().get(Constant.OTPA_NRF), &quot;&quot;,</span>
+						new ArrayList&lt;&gt;(), new ArrayList&lt;&gt;(), allLocationList, allLookUpDetails, firstName, lastName,
+						location);
+			}
+
+<span class="fc" id="L150">		} catch (SQLException e) {</span>
+<span class="fc" id="L151">			logger.error(&quot;Database error while fetching OT pre-approval data: {}&quot;, e.getMessage(), e);</span>
+<span class="fc" id="L152">			return new CommonResponseDTO(false, &quot;Error occurred while processing request: &quot; + e.getMessage(), &quot;&quot;,</span>
+					new ArrayList&lt;&gt;(), null, null, null, null, null, null);
+		}
+	}
+
+	private String getConfig(String key) {
+<span class="fc" id="L158">		List&lt;ApplicationConfiguration&gt; list = applicationConfigRepo.getRegistrationConfigValuesByKey(key);</span>
+<span class="fc bfc" id="L159" title="All 2 branches covered.">		return list.isEmpty() ? &quot;&quot; : list.get(0).getConfigurationValue();</span>
+	}
+
+	@Override
+	public CommonResponseDTO updateOTPreAuthorizationData(OTPremultipleApproveRecord preApprovalReq) {
+		try {
+<span class="fc" id="L165">			String otPreApproveData = null;</span>
+<span class="fc" id="L166">			preApprovalReq.getoTPremultipleApprove().forEach(e -&gt; {</span>
+<span class="nc bnc" id="L167" title="All 2 branches missed.">				if (!StringUtils.isEmpty(e.getEmployeeId())) {</span>
+<span class="nc" id="L168">					e.setEmployeeId(AES.decryptToString(e.getEmployeeId(), Constant.SALT_AES));</span>
+<span class="nc" id="L169">					e.setSubmittedBy(AES.decryptToString(e.getSubmittedBy(), Constant.SALT_AES));</span>
+				} else {
+<span class="nc" id="L171">					e.setEmployeeId(&quot;0&quot;);</span>
+				}
+
+<span class="nc" id="L174">			});</span>
+
+<span class="fc" id="L176">			otPreApproveData = utility.stringToXmlFormat(preApprovalReq.getoTPremultipleApprove());</span>
+<span class="fc" id="L177">			otPreApproveData = otPreApproveData.replace(&quot;ArrayList&quot;, &quot;OTAuthorizationList&quot;).replace(&quot;item&quot;,</span>
+					&quot;Authorization&quot;);
+
+<span class="fc" id="L180">			List&lt;PreAuthorizationOTUpdateResponse&gt; otPreApprovalList = overtimepreauthorizationDataRepo</span>
+<span class="fc" id="L181">					.updateOverPreAuthorizationData(otPreApproveData);</span>
+<span class="pc bpc" id="L182" title="1 of 2 branches missed.">			if (CollectionUtils.isNotEmpty(otPreApprovalList)) {</span>
+
+<span class="nc" id="L184">				long addedCount = otPreApprovalList.stream().filter(r -&gt; &quot;1&quot;.equals(r.getStatus())).count();</span>
+<span class="nc" id="L185">				long deletedCount = otPreApprovalList.stream().filter(r -&gt; &quot;2&quot;.equals(r.getStatus())).count();</span>
+<span class="nc" id="L186">				long updatedCount = otPreApprovalList.stream().filter(r -&gt; &quot;3&quot;.equals(r.getStatus())).count();</span>
+
+<span class="nc" id="L188">				List&lt;String&gt; messages = new ArrayList&lt;&gt;();</span>
+
+<span class="nc bnc" id="L190" title="All 2 branches missed.">				if (addedCount &gt; 0) {</span>
+<span class="nc" id="L191">					messages.add(addedCount + &quot; &quot; + Constant.getMessageMap().get(Constant.OTPA_RAS));</span>
+				}
+<span class="nc bnc" id="L193" title="All 2 branches missed.">				if (updatedCount &gt; 0) {</span>
+<span class="nc" id="L194">					messages.add(updatedCount + &quot; &quot; + Constant.getMessageMap().get(Constant.OTPA_RUS));</span>
+				}
+<span class="nc bnc" id="L196" title="All 2 branches missed.">				if (deletedCount &gt; 0) {</span>
+<span class="nc" id="L197">					messages.add(deletedCount + &quot; &quot; + Constant.getMessageMap().get(Constant.OTPA_RDS));</span>
+				}
+
+<span class="nc" id="L200">				String finalMessage = String.join(&quot;&lt;br&gt;&quot;, messages);</span>
+
+<span class="nc" id="L202">				return new CommonResponseDTO(true, finalMessage, &quot;&quot;, otPreApprovalList, null, null, null, null, null,</span>
+						null);
+			} else {
+<span class="fc" id="L205">				return new CommonResponseDTO(false, Constant.getMessageMap().get(Constant.OTPA_RAN), &quot;&quot;, null, null,</span>
+						null, null, null, null, null);
+			}
+
+<span class="nc" id="L209">		} catch (JsonProcessingException e) {</span>
+<span class="nc" id="L210">			logger.error(&quot;Error while processing updateOverTimePreApprovalData API. Error details -{} {}&quot;,</span>
+<span class="nc" id="L211">					e.getMessage(), e);</span>
+<span class="nc" id="L212">			return null;</span>
+
+		}
+
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

@@ -1,0 +1,8 @@
+-------------------------------------------------------------------------------
+Test set: com.jcboe.otpreauthorization.service.ApplicationFormPdfReplacerTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.085 s <<< FAILURE! - in com.jcboe.otpreauthorization.service.ApplicationFormPdfReplacerTest
+testReplaceExportTSPayrollReportPlcHolder_success  Time elapsed: 0.071 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at com.jcboe.otpreauthorization.service.ApplicationFormPdfReplacerTest.testReplaceExportTSPayrollReportPlcHolder_success(ApplicationFormPdfReplacerImplTest.java:62)
+

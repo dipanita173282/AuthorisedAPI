@@ -1,0 +1,28 @@
+-------------------------------------------------------------------------------
+Test set: com.jcboe.otpreauthorization.repo.LoginRepoTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 6, Skipped: 0, Time elapsed: 0.018 s <<< FAILURE! - in com.jcboe.otpreauthorization.repo.LoginRepoTest
+testGetOtimepreauthorizatioLoginDBCall_Exception  Time elapsed: 0.004 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.LoginRepoTest.testGetOtimepreauthorizatioLoginDBCall_Exception(LoginRepoTest.java:87)
+
+testGetOtimepreauthorizatioLoginDBCall  Time elapsed: 0.004 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.LoginRepoTest.testGetOtimepreauthorizatioLoginDBCall(LoginRepoTest.java:51)
+
+testGetUserNameDbCall_Exception  Time elapsed: 0.003 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.LoginRepoTest.testGetUserNameDbCall_Exception(LoginRepoTest.java:134)
+
+testGetUserNameDbCallEncoded  Time elapsed: 0.003 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.LoginRepoTest.testGetUserNameDbCallEncoded(LoginRepoTest.java:115)
+
+testGetOtimepreauthorizatioLoginDBCallEncoded  Time elapsed: 0.001 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.LoginRepoTest.testGetOtimepreauthorizatioLoginDBCallEncoded(LoginRepoTest.java:68)
+
+testGetUserNameDbCall  Time elapsed: 0.002 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.LoginRepoTest.testGetUserNameDbCall(LoginRepoTest.java:98)
+

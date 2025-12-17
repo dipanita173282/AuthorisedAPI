@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LoginRepo.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.repo</a> &gt; <span class="el_source">LoginRepo.java</span></div><h1>LoginRepo.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.repo;
+
+import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Repository;
+import org.springframework.util.CollectionUtils;
+
+import com.jcboe.otpreauthorization.exception.OTPreAuthorizationException;
+import com.jcboe.otpreauthorization.model.request.OTPreAuthorizationLoginRequest;
+import com.jcboe.otpreauthorization.model.request.UserLoginRequest;
+import com.jcboe.otpreauthorization.model.response.UsrNameResponse;
+import com.jcboe.otpreauthorization.utilities.AESTimeSheetEntry;
+import com.jcboe.otpreauthorization.utilities.Constant;
+import com.jcboe.otpreauthorization.utilities.ConstantTimeSheetEntry;
+import com.jcboe.otpreauthorization.utilities.Utility;
+
+/*
+ * 
+ * Date: 25-May-2023
+ * Class: UserLoginRepo.java
+ * Purpose: time management entry data section all operation done from here
+ * 
+ * 
+ */
+
+@Repository
+public class LoginRepo {
+
+<span class="fc" id="L43">	private final Logger logger = LogManager.getLogger(LoginRepo.class);</span>
+
+	private NamedParameterJdbcTemplate jdbcTemplate;
+	private Utility utility;
+
+	@Autowired
+<span class="fc" id="L49">	public LoginRepo(final NamedParameterJdbcTemplate jdbcTemplate, Utility utility) {</span>
+<span class="fc" id="L50">		this.jdbcTemplate = jdbcTemplate;</span>
+<span class="fc" id="L51">		this.utility = utility;</span>
+<span class="fc" id="L52">	}</span>
+
+	public List&lt;Integer&gt; getOtimepreauthorizatioLoginDBCall(OTPreAuthorizationLoginRequest loginRequest) {
+<span class="nc" id="L55">		logger.info(&quot;Calling db function fncGetOverTimePreApprovalLogin with parameter(s): {}&quot;,</span>
+<span class="nc bnc" id="L56" title="All 2 branches missed.">				utility.printJson(loginRequest) != null ? utility.printJson(loginRequest) : loginRequest.toString());</span>
+<span class="nc" id="L57">		final String query = &quot;SELECT * FROM \&quot;fncGetOTPreAuthorizationLogin\&quot;(:p_logged_empid,:p_logged_user_password, :p_app_abbvr)&quot;;</span>
+
+<span class="nc" id="L59">		Map&lt;String, Object&gt; params = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L60">		long decryptedEmpId = 0;</span>
+
+<span class="nc bnc" id="L62" title="All 2 branches missed.">		if (StringUtils.isNotEmpty(loginRequest.getLoggedInEmpId())) {</span>
+<span class="nc" id="L63">			decryptedEmpId = Long.parseLong(</span>
+<span class="nc" id="L64">					AESTimeSheetEntry.decrypt(loginRequest.getLoggedInEmpId(), ConstantTimeSheetEntry.SALT_AES));</span>
+<span class="nc" id="L65">			params.put(&quot;p_logged_empid&quot;, decryptedEmpId);</span>
+		} else {
+<span class="nc" id="L67">			params.put(&quot;p_logged_empid&quot;, null);</span>
+		}
+
+<span class="nc" id="L70">		params.put(&quot;p_logged_user_password&quot;, loginRequest.getLoggedInuserPassword());</span>
+
+<span class="nc" id="L72">		params.put(&quot;p_app_abbvr&quot;, loginRequest.getApplicationAbbvr());</span>
+
+		try {
+<span class="nc" id="L75">			List&lt;Integer&gt; loginList = jdbcTemplate.query(query, params,</span>
+<span class="nc" id="L76">					(rs, rowNum) -&gt; Integer.valueOf(rs.getInt(&quot;StatusCode&quot;)));</span>
+
+<span class="nc" id="L78">			logger.info(&quot;Record(s) found-{}&quot;, loginList.size());</span>
+
+<span class="nc" id="L80">			return loginList;</span>
+<span class="nc" id="L81">		} catch (DataAccessException e) {</span>
+<span class="nc" id="L82">			logger.error(&quot;Exception occured while interacting with database:{} {} &quot;, e.getMessage(), e);</span>
+<span class="nc" id="L83">			throw new OTPreAuthorizationException(Constant.DATABASE_ERROR_MSG, Constant.DATABASE_ERROR_CODE);</span>
+		}
+
+	}
+
+	public UsrNameResponse getUserNameDbCall(UserLoginRequest usrRequest) throws SQLException {
+
+<span class="nc" id="L90">		logger.info(&quot;Response for FncGetUserName API: {} \n &quot;,</span>
+<span class="nc bnc" id="L91" title="All 2 branches missed.">				utility.printJson(usrRequest) != null ? utility.printJson(usrRequest) : usrRequest.toString());</span>
+
+<span class="nc" id="L93">		final String query = &quot;SELECT * FROM \&quot;FncGetUserDetilsOtPreAuthorization\&quot;(:p_user_id, :p_user_password)&quot;;</span>
+		try {
+
+<span class="nc" id="L96">			long decryptedEmpId = 0;</span>
+<span class="nc" id="L97">			Map&lt;String, Object&gt; params = new HashMap&lt;&gt;();</span>
+
+<span class="nc bnc" id="L99" title="All 2 branches missed.">			if (StringUtils.isNotEmpty(usrRequest.getUserId())) {</span>
+<span class="nc" id="L100">				decryptedEmpId = Long</span>
+<span class="nc" id="L101">						.parseLong(AESTimeSheetEntry.decrypt(usrRequest.getUserId(), ConstantTimeSheetEntry.SALT_AES));</span>
+			} else {
+<span class="nc" id="L103">				decryptedEmpId = 0;</span>
+			}
+
+<span class="nc" id="L106">			params.put(&quot;p_user_id&quot;, decryptedEmpId);</span>
+<span class="nc" id="L107">			params.put(&quot;p_user_password&quot;, usrRequest.getUserPassword());</span>
+
+<span class="nc" id="L109">			List&lt;UsrNameResponse&gt; userList = jdbcTemplate.query(query, params, (rs, rowNum) -&gt; new UsrNameResponse(</span>
+
+<span class="nc" id="L111">					rs.getString(&quot;EmployeeID&quot;),</span>
+
+<span class="nc" id="L113">					rs.getString(&quot;UserName&quot;),</span>
+
+<span class="nc" id="L115">					rs.getString(&quot;FirstName&quot;),</span>
+
+<span class="nc" id="L117">					rs.getString(&quot;MiddleName&quot;),</span>
+
+<span class="nc" id="L119">					rs.getString(&quot;LastName&quot;),</span>
+
+<span class="nc" id="L121">					rs.getString(&quot;LocationID&quot;),</span>
+
+<span class="nc" id="L123">					rs.getString(&quot;Location&quot;),</span>
+
+<span class="nc" id="L125">					rs.getBoolean(&quot;IsPasswordRequired&quot;),</span>
+
+<span class="nc" id="L127">					rs.getString(&quot;ApplicationAbbreviation&quot;),</span>
+
+<span class="nc" id="L129">					rs.getLong(&quot;StatusCode&quot;)</span>
+
+			));
+
+<span class="nc bnc" id="L133" title="All 2 branches missed.">			if (!CollectionUtils.isEmpty(userList)) {</span>
+
+<span class="nc" id="L135">				return userList.get(0);</span>
+
+			} else {
+<span class="nc" id="L138">				return null;</span>
+			}
+
+<span class="nc" id="L141">		} catch (DataAccessException | IllegalArgumentException e) {</span>
+<span class="nc" id="L142">			logger.error(&quot;Exception occured while interacting with database: {}{}&quot;, e.getMessage(), e);</span>
+<span class="nc" id="L143">			throw new SQLException(e);</span>
+		}
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

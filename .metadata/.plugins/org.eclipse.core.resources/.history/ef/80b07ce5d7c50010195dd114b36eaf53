@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UsrNameResponse.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.model.response</a> &gt; <span class="el_source">UsrNameResponse.java</span></div><h1>UsrNameResponse.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.model.response;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+public class UsrNameResponse {
+	@JsonProperty(&quot;isSuccess&quot;)
+	private boolean success;
+	private String message;
+	@JsonProperty(&quot;employeeID&quot;)
+	private String employeeId;
+	private String userName;
+	private String firstName;
+	private String middleName;
+	private String lastName;
+	@JsonProperty(&quot;locationID&quot;)
+	private String locationId;
+	private String location;
+	@JsonProperty(&quot;isPasswordRequired&quot;)
+	private boolean passwordRequired;
+	private String applicationAbbvr;
+	private long statusCode;
+
+<span class="fc" id="L28">	public UsrNameResponse() {</span>
+<span class="fc" id="L29">	}</span>
+
+	public UsrNameResponse(String employeeId, String userName, String firstName, String middleName, String lastName,
+<span class="fc" id="L32">			String locationId, String location, boolean isPasswordRequired, String applicationAbbvr, long statusCode) {</span>
+<span class="fc" id="L33">		this.employeeId = employeeId;</span>
+<span class="fc" id="L34">		this.userName = userName;</span>
+<span class="fc" id="L35">		this.firstName = firstName;</span>
+<span class="fc" id="L36">		this.middleName = middleName;</span>
+<span class="fc" id="L37">		this.lastName = lastName;</span>
+<span class="fc" id="L38">		this.locationId = locationId;</span>
+<span class="fc" id="L39">		this.location = location;</span>
+<span class="fc" id="L40">		this.passwordRequired = isPasswordRequired;</span>
+<span class="fc" id="L41">		this.applicationAbbvr = applicationAbbvr;</span>
+<span class="fc" id="L42">		this.statusCode = statusCode;</span>
+<span class="fc" id="L43">	}</span>
+
+	public boolean isSuccess() {
+<span class="fc" id="L46">		return success;</span>
+	}
+
+	public void setSuccess(boolean success) {
+<span class="fc" id="L50">		this.success = success;</span>
+<span class="fc" id="L51">	}</span>
+
+	public String getUserName() {
+<span class="fc" id="L54">		return userName;</span>
+	}
+
+	public void setUserName(String userName) {
+<span class="fc" id="L58">		this.userName = userName;</span>
+<span class="fc" id="L59">	}</span>
+
+	public String getFirstName() {
+<span class="fc" id="L62">		return firstName;</span>
+	}
+
+	public void setFirstName(String firstName) {
+<span class="fc" id="L66">		this.firstName = firstName;</span>
+<span class="fc" id="L67">	}</span>
+
+	public String getMiddleName() {
+<span class="fc" id="L70">		return middleName;</span>
+	}
+
+	public void setMiddleName(String middleName) {
+<span class="fc" id="L74">		this.middleName = middleName;</span>
+<span class="fc" id="L75">	}</span>
+
+	public String getLastName() {
+<span class="fc" id="L78">		return lastName;</span>
+	}
+
+	public void setLastName(String lastName) {
+<span class="fc" id="L82">		this.lastName = lastName;</span>
+<span class="fc" id="L83">	}</span>
+
+	public String getLocationId() {
+<span class="fc" id="L86">		return locationId;</span>
+	}
+
+	public void setLocationId(String locationId) {
+<span class="fc" id="L90">		this.locationId = locationId;</span>
+<span class="fc" id="L91">	}</span>
+
+	public String getLocation() {
+<span class="fc" id="L94">		return location;</span>
+	}
+
+	public void setLocation(String location) {
+<span class="fc" id="L98">		this.location = location;</span>
+<span class="fc" id="L99">	}</span>
+
+	public String getMessage() {
+<span class="fc" id="L102">		return message;</span>
+	}
+
+	public void setMessage(String message) {
+<span class="fc" id="L106">		this.message = message;</span>
+<span class="fc" id="L107">	}</span>
+
+	public boolean isPasswordRequired() {
+<span class="fc" id="L110">		return passwordRequired;</span>
+	}
+
+	public void setPasswordRequired(boolean passwordRequired) {
+<span class="fc" id="L114">		this.passwordRequired = passwordRequired;</span>
+<span class="fc" id="L115">	}</span>
+
+	public String getApplicationAbbvr() {
+<span class="fc" id="L118">		return applicationAbbvr;</span>
+	}
+
+	public void setApplicationAbbvr(String applicationAbbvr) {
+<span class="fc" id="L122">		this.applicationAbbvr = applicationAbbvr;</span>
+<span class="fc" id="L123">	}</span>
+
+	public long getStatusCode() {
+<span class="fc" id="L126">		return statusCode;</span>
+	}
+
+	public void setStatusCode(long statusCode) {
+<span class="fc" id="L130">		this.statusCode = statusCode;</span>
+<span class="fc" id="L131">	}</span>
+
+	public String getEmployeeId() {
+<span class="fc" id="L134">		return employeeId;</span>
+	}
+
+	public void setEmployeeId(String employeeId) {
+<span class="nc" id="L138">		this.employeeId = employeeId;</span>
+<span class="nc" id="L139">	}</span>
+
+	@Override
+	public String toString() {
+<span class="fc" id="L143">		return &quot;UsrNameResponse [success=&quot; + success + &quot;, message=&quot; + message + &quot;, employeeId=&quot; + employeeId</span>
+				+ &quot;, userName=&quot; + userName + &quot;, firstName=&quot; + firstName + &quot;, middleName=&quot; + middleName + &quot;, lastName=&quot;
+				+ lastName + &quot;, locationId=&quot; + locationId + &quot;, location=&quot; + location + &quot;, passwordRequired=&quot;
+				+ passwordRequired + &quot;, applicationAbbvr=&quot; + applicationAbbvr + &quot;, statusCode=&quot; + statusCode + &quot;]&quot;;
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

@@ -1,0 +1,54 @@
+package com.jcboe.otpreauthorization.service;
+
+import static org.mockito.Mockito.when;
+
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import com.jcboe.otpreauthorization.model.response.Message;
+import com.jcboe.otpreauthorization.repo.MessageRepo;
+import com.jcboe.otpreauthorization.utilities.Constant;
+
+@ExtendWith(MockitoExtension.class)
+class MessageServiceImplTest {
+
+	@Mock
+	private MessageRepo messageRepo;
+
+	@InjectMocks
+	private MessageServiceImpl messageService;
+
+	@BeforeEach
+	void resetConstant() {
+		Constant.setMessageMap(new LinkedHashMap<>());
+	}
+
+	void testGetMessage() throws SQLException {
+		new MessageServiceImpl();
+		messageService = new MessageServiceImpl(messageRepo);
+		List<Message> messgaes = new ArrayList<Message>();
+		Message msg = new Message(101, "TSE", "MNG", "Manage time sheet", "STR");
+		messgaes.add(msg);
+		when(messageRepo.getMessages(null)).thenReturn(messgaes);
+		messageService.getMessage(null);
+	}
+
+	@Test
+	void testGetMessageException() throws SQLException {
+		new MessageServiceImpl();
+		messageService = new MessageServiceImpl(messageRepo);
+
+		when(messageRepo.getMessages(null)).thenThrow(SQLException.class);
+		messageService.getMessage(null);
+	}
+
+}

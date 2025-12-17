@@ -1,0 +1,5 @@
+package com.jcboe.otpreauthorization.repo;
+
+public class OTPreAuthDownloadPrintRepoTest {
+
+}

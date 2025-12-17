@@ -1,0 +1,8 @@
+-------------------------------------------------------------------------------
+Test set: com.jcboe.otpreauthorization.model.request.UserLoginRequestTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.001 s <<< FAILURE! - in com.jcboe.otpreauthorization.model.request.UserLoginRequestTest
+testNoArgsConstructorAndSetters  Time elapsed: 0.001 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <HR> but was: <UserLoginRequest [userId=user123, userPassword=pass123]>
+	at com.jcboe.otpreauthorization.model.request.UserLoginRequestTest.testNoArgsConstructorAndSetters(UserLoginRequestTest.java:18)
+

@@ -1,0 +1,8 @@
+-------------------------------------------------------------------------------
+Test set: com.jcboe.otpreauthorization.model.request.OTPremultipleAuthorizationRecordTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.001 s <<< FAILURE! - in com.jcboe.otpreauthorization.model.request.OTPremultipleAuthorizationRecordTest
+testToString  Time elapsed: 0 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <OTPremultipleAuthorizationRecord [submittedBy=John Doe, email=john.doe@example.com, submittedDate=2025-11-06, employeeId=EMP123, location=New York, workDate=2025-11-05, time=09:00-17:00, comments=Worked on project X, workOrder=WO12345, woType=TypeA]> but was: <OTPremultipleAuthorizationRecord [submittedBy=John Doe, email=john.doe@example.com, submittedDate=2025-11-06, employeeId=EMP123, location=New York, workDate=2025-11-05, time=09:00-17:00, comments=Worked on project X, workOrder=WO12345, woType=TypeA, indicator=null, authorisationId=0]>
+	at com.jcboe.otpreauthorization.model.request.OTPremultipleAuthorizationRecordTest.testToString(OTPremultipleAuthorizationRecordTest.java:79)
+

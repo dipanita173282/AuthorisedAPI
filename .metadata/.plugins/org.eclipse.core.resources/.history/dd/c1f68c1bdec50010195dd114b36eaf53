@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserDetail.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.model.response</a> &gt; <span class="el_source">UserDetail.java</span></div><h1>UserDetail.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.model.response;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+/**
+ * 
+ * 
+ * Date: 09-Dec-2022 Class: UserDetail.java Purpose: model class use for various
+ * purpose
+ *
+ */
+public class UserDetail {
+
+	private long id;
+	@JsonProperty(&quot;userActivityID&quot;)
+	private long userActivityId;
+	@JsonProperty(&quot;employeeID&quot;)
+	private long employeeId;
+	private String employeeFirstName;
+	private String employeeMiddleName;
+	private String employeeLastName;
+	private String employeeName;
+	@JsonProperty(&quot;activityID&quot;)
+	private long activityId;
+	private long createdBy;
+	private long madeInactiveBy;
+	@JsonProperty(&quot;isActive&quot;)
+	private boolean active;
+	@JsonProperty(&quot;locationID&quot;)
+	private String locationId;
+	private String location;
+	private String effectiveDate;
+	private String endDate;
+	private String indicator;
+
+	@JsonProperty(&quot;isUserAssignable&quot;)
+	private boolean userAssignable;
+
+	private String userActLocIds;
+	private String userActLocations;
+	private String thresholdAmount;
+	private String thresholdHour;
+
+<span class="fc" id="L49">	public UserDetail() {</span>
+<span class="fc" id="L50">	}</span>
+
+	public UserDetail(long id, long userActivityId, long employeeId, String employeeFirstName,
+			String employeeMiddleName, String employeeLastName, String employeeName, long activityId, long createdBy,
+<span class="fc" id="L54">			long madeInactiveBy, boolean active, String locationId, String location) {</span>
+<span class="fc" id="L55">		this.id = id;</span>
+<span class="fc" id="L56">		this.userActivityId = userActivityId;</span>
+<span class="fc" id="L57">		this.employeeId = employeeId;</span>
+<span class="fc" id="L58">		this.employeeFirstName = employeeFirstName;</span>
+<span class="fc" id="L59">		this.employeeMiddleName = employeeMiddleName;</span>
+<span class="fc" id="L60">		this.employeeLastName = employeeLastName;</span>
+<span class="fc" id="L61">		this.employeeName = employeeName;</span>
+<span class="fc" id="L62">		this.activityId = activityId;</span>
+<span class="fc" id="L63">		this.createdBy = createdBy;</span>
+<span class="fc" id="L64">		this.madeInactiveBy = madeInactiveBy;</span>
+<span class="fc" id="L65">		this.active = active;</span>
+<span class="fc" id="L66">		this.locationId = locationId;</span>
+<span class="fc" id="L67">		this.location = location;</span>
+<span class="fc" id="L68">	}</span>
+
+	public UserDetail(long id, long userActivityId, long employeeId, String employeeName, long activityId,
+			boolean active, String locationId, String location, String effectiveDate, String endDate,
+			boolean userAssignable, String userActLocIds, String userActLocations, String thresholdAmount,
+<span class="fc" id="L73">			String thresholdHour) {</span>
+<span class="fc" id="L74">		this.id = id;</span>
+<span class="fc" id="L75">		this.userActivityId = userActivityId;</span>
+<span class="fc" id="L76">		this.employeeId = employeeId;</span>
+<span class="fc" id="L77">		this.employeeName = employeeName;</span>
+<span class="fc" id="L78">		this.activityId = activityId;</span>
+<span class="fc" id="L79">		this.active = active;</span>
+<span class="fc" id="L80">		this.locationId = locationId;</span>
+<span class="fc" id="L81">		this.location = location;</span>
+<span class="fc" id="L82">		this.effectiveDate = effectiveDate;</span>
+<span class="fc" id="L83">		this.endDate = endDate;</span>
+<span class="fc" id="L84">		this.userAssignable = userAssignable;</span>
+<span class="fc" id="L85">		this.userActLocIds = userActLocIds;</span>
+<span class="fc" id="L86">		this.userActLocations = userActLocations;</span>
+<span class="fc" id="L87">		this.thresholdAmount = thresholdAmount;</span>
+<span class="fc" id="L88">		this.thresholdHour = thresholdHour;</span>
+<span class="fc" id="L89">	}</span>
+
+	public long getId() {
+<span class="fc" id="L92">		return id;</span>
+	}
+
+	public void setId(long id) {
+<span class="fc" id="L96">		this.id = id;</span>
+<span class="fc" id="L97">	}</span>
+
+	public long getUserActivityId() {
+<span class="fc" id="L100">		return userActivityId;</span>
+	}
+
+	public void setUserActivityId(long userActivityId) {
+<span class="fc" id="L104">		this.userActivityId = userActivityId;</span>
+<span class="fc" id="L105">	}</span>
+
+	public long getEmployeeId() {
+<span class="fc" id="L108">		return employeeId;</span>
+	}
+
+	public void setEmployeeId(long employeeId) {
+<span class="fc" id="L112">		this.employeeId = employeeId;</span>
+<span class="fc" id="L113">	}</span>
+
+	public String getEmployeeFirstName() {
+<span class="fc" id="L116">		return employeeFirstName;</span>
+	}
+
+	public void setEmployeeFirstName(String employeeFirstName) {
+<span class="fc" id="L120">		this.employeeFirstName = employeeFirstName;</span>
+<span class="fc" id="L121">	}</span>
+
+	public String getEmployeeMiddleName() {
+<span class="fc" id="L124">		return employeeMiddleName;</span>
+	}
+
+	public void setEmployeeMiddleName(String employeeMiddleName) {
+<span class="fc" id="L128">		this.employeeMiddleName = employeeMiddleName;</span>
+<span class="fc" id="L129">	}</span>
+
+	public String getEmployeeLastName() {
+<span class="fc" id="L132">		return employeeLastName;</span>
+	}
+
+	public void setEmployeeLastName(String employeeLastName) {
+<span class="fc" id="L136">		this.employeeLastName = employeeLastName;</span>
+<span class="fc" id="L137">	}</span>
+
+	public String getEmployeeName() {
+<span class="fc" id="L140">		return employeeName;</span>
+	}
+
+	public void setEmployeeName(String employeeName) {
+<span class="fc" id="L144">		this.employeeName = employeeName;</span>
+<span class="fc" id="L145">	}</span>
+
+	public long getActivityId() {
+<span class="fc" id="L148">		return activityId;</span>
+	}
+
+	public void setActivityId(long activityId) {
+<span class="fc" id="L152">		this.activityId = activityId;</span>
+<span class="fc" id="L153">	}</span>
+
+	public long getCreatedBy() {
+<span class="fc" id="L156">		return createdBy;</span>
+	}
+
+	public void setCreatedBy(long createdBy) {
+<span class="fc" id="L160">		this.createdBy = createdBy;</span>
+<span class="fc" id="L161">	}</span>
+
+	public long getMadeInactiveBy() {
+<span class="fc" id="L164">		return madeInactiveBy;</span>
+	}
+
+	public void setMadeInactiveBy(long madeInactiveBy) {
+<span class="fc" id="L168">		this.madeInactiveBy = madeInactiveBy;</span>
+<span class="fc" id="L169">	}</span>
+
+	public boolean isActive() {
+<span class="fc" id="L172">		return active;</span>
+	}
+
+	public void setActive(boolean active) {
+<span class="fc" id="L176">		this.active = active;</span>
+<span class="fc" id="L177">	}</span>
+
+	public String getLocation() {
+<span class="fc" id="L180">		return location;</span>
+	}
+
+	public void setLocation(String location) {
+<span class="fc" id="L184">		this.location = location;</span>
+<span class="fc" id="L185">	}</span>
+
+	public String getLocationId() {
+<span class="fc" id="L188">		return locationId;</span>
+	}
+
+	public void setLocationId(String locationId) {
+<span class="fc" id="L192">		this.locationId = locationId;</span>
+<span class="fc" id="L193">	}</span>
+
+	public String getEffectiveDate() {
+<span class="fc" id="L196">		return effectiveDate;</span>
+	}
+
+	public void setEffectiveDate(String effectiveDate) {
+<span class="fc" id="L200">		this.effectiveDate = effectiveDate;</span>
+<span class="fc" id="L201">	}</span>
+
+	public String getEndDate() {
+<span class="fc" id="L204">		return endDate;</span>
+	}
+
+	public void setEndDate(String endDate) {
+<span class="fc" id="L208">		this.endDate = endDate;</span>
+<span class="fc" id="L209">	}</span>
+
+	public String getIndicator() {
+<span class="fc" id="L212">		return indicator;</span>
+	}
+
+	public void setIndicator(String indicator) {
+<span class="fc" id="L216">		this.indicator = indicator;</span>
+<span class="fc" id="L217">	}</span>
+
+	public boolean isUserAssignable() {
+<span class="fc" id="L220">		return userAssignable;</span>
+	}
+
+	public void setUserAssignable(boolean userAssignable) {
+<span class="fc" id="L224">		this.userAssignable = userAssignable;</span>
+<span class="fc" id="L225">	}</span>
+
+	public String getUserActLocIds() {
+<span class="fc" id="L228">		return userActLocIds;</span>
+	}
+
+	public void setUserActLocIds(String userActLocIds) {
+<span class="fc" id="L232">		this.userActLocIds = userActLocIds;</span>
+<span class="fc" id="L233">	}</span>
+
+	public String getUserActLocations() {
+<span class="fc" id="L236">		return userActLocations;</span>
+	}
+
+	public void setUserActLocations(String userActLocations) {
+<span class="fc" id="L240">		this.userActLocations = userActLocations;</span>
+<span class="fc" id="L241">	}</span>
+
+	public String getThresholdAmount() {
+<span class="fc" id="L244">		return thresholdAmount;</span>
+	}
+
+	public void setThresholdAmount(String thresholdAmount) {
+<span class="fc" id="L248">		this.thresholdAmount = thresholdAmount;</span>
+<span class="fc" id="L249">	}</span>
+
+	public String getThresholdHour() {
+<span class="fc" id="L252">		return thresholdHour;</span>
+	}
+
+	public void setThresholdHour(String thresholdHour) {
+<span class="fc" id="L256">		this.thresholdHour = thresholdHour;</span>
+<span class="fc" id="L257">	}</span>
+
+	@Override
+	public String toString() {
+<span class="fc" id="L261">		return &quot;UserDetail [id=&quot; + id + &quot;, userActivityId=&quot; + userActivityId + &quot;, employeeId=&quot; + employeeId</span>
+				+ &quot;, employeeFirstName=&quot; + employeeFirstName + &quot;, employeeMiddleName=&quot; + employeeMiddleName
+				+ &quot;, employeeLastName=&quot; + employeeLastName + &quot;, employeeName=&quot; + employeeName + &quot;, activityId=&quot;
+				+ activityId + &quot;, createdBy=&quot; + createdBy + &quot;, madeInactiveBy=&quot; + madeInactiveBy + &quot;, active=&quot; + active
+				+ &quot;, locationId=&quot; + locationId + &quot;, location=&quot; + location + &quot;, effectiveDate=&quot; + effectiveDate
+				+ &quot;, endDate=&quot; + endDate + &quot;, indicator=&quot; + indicator + &quot;, userAssignable=&quot; + userAssignable
+				+ &quot;, userActLocIds=&quot; + userActLocIds + &quot;, userActLocations=&quot; + userActLocations + &quot;, thresholdAmount=&quot;
+				+ thresholdAmount + &quot;, thresholdHour=&quot; + thresholdHour + &quot;]&quot;;
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

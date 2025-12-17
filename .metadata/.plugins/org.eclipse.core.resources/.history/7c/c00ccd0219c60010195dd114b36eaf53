@@ -1,0 +1,121 @@
+package com.jcboe.otpreauthorization.model.response;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+class LocationTest {
+
+    @Test
+    void testParameterizedConstructor() {
+        Location loc = new Location(
+                101,
+                "LOC01",
+                "New York",
+                true,
+                "CITY",
+                "admin",
+                "2024-01-01"
+        );
+
+        assertEquals(101, loc.getId());
+        assertEquals("LOC01", loc.getLocationId());
+        assertEquals("New York", loc.getLocationName());
+        assertTrue(loc.isActive());
+        assertEquals("CITY", loc.getLocationType());
+        assertEquals("admin", loc.getUpdatedBy());
+        assertEquals("2024-01-01", loc.getUpdatedOn());
+    }
+
+    @Test
+    void testDefaultConstructorAndSetters() {
+        Location loc = new Location();
+
+        loc.setId(202);
+        loc.setLocationId("LOC02");
+        loc.setLocationName("California");
+        loc.setActive(false);
+        loc.setLocationType("STATE");
+        loc.setUpdatedBy("system");
+        loc.setUpdatedOn("2024-02-01");
+
+        assertEquals(202, loc.getId());
+        assertEquals("LOC02", loc.getLocationId());
+        assertEquals("California", loc.getLocationName());
+        assertFalse(loc.isActive());
+        assertEquals("STATE", loc.getLocationType());
+        assertEquals("system", loc.getUpdatedBy());
+        assertEquals("2024-02-01", loc.getUpdatedOn());
+    }
+
+    @Test
+    void testToString() {
+        Location loc = new Location(
+                5,
+                "LOC10",
+                "Texas",
+                true,
+                "STATE",
+                "admin",
+                "2024-03-01"
+        );
+
+        String result = loc.toString();
+
+        assertTrue(result.contains("LOC10"));
+        assertTrue(result.contains("Texas"));
+        assertTrue(result.contains("admin"));
+        assertTrue(result.contains("2024-03-01"));
+        assertTrue(result.contains("true"));
+    }
+
+    @Test
+    void testJsonSerialization() throws Exception {
+        Location loc = new Location(
+                1,
+                "L001",
+                "Chicago",
+                true,
+                "CITY",
+                "user1",
+                "2024-04-01"
+        );
+
+        ObjectMapper mapper = new ObjectMapper();
+        String json = mapper.writeValueAsString(loc);
+
+        assertTrue(json.contains("\"id\":1"));
+        assertTrue(json.contains("\"locationID\":\"L001\""));
+        assertTrue(json.contains("\"location\":\"Chicago\"")); // @JsonProperty
+        assertTrue(json.contains("\"active\":true"));
+        assertTrue(json.contains("\"locationType\":\"CITY\""));
+        assertTrue(json.contains("\"updatedBy\":\"user1\""));
+        assertTrue(json.contains("\"updatedOn\":\"2024-04-01\""));
+    }
+
+    @Test
+    void testJsonDeserialization() throws Exception {
+        String json = "{"
+                + "\"id\":50,"
+                + "\"locationID\":\"L050\","
+                + "\"location\":\"Boston\","
+                + "\"active\":false,"
+                + "\"locationType\":\"CITY\","
+                + "\"updatedBy\":\"testuser\","
+                + "\"updatedOn\":\"2024-05-01\""
+                + "}";
+
+        ObjectMapper mapper = new ObjectMapper();
+        Location loc = mapper.readValue(json, Location.class);
+
+        assertEquals(50, loc.getId());
+        assertEquals("L050", loc.getLocationId());
+        assertEquals("Boston", loc.getLocationName()); // mapped via @JsonProperty("location")
+        assertFalse(loc.isActive());
+        assertEquals("CITY", loc.getLocationType());
+        assertEquals("testuser", loc.getUpdatedBy());
+        assertEquals("2024-05-01", loc.getUpdatedOn());
+    }
+}

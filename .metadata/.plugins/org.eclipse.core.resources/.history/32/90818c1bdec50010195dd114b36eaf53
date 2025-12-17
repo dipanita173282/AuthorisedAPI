@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OTPreAuthorizationResponseData.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.model.response</a> &gt; <span class="el_source">OTPreAuthorizationResponseData.java</span></div><h1>OTPreAuthorizationResponseData.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.model.response;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+public class OTPreAuthorizationResponseData {
+	private long id;
+	private long otPreAuthID;
+	private String employeeID;
+	private String workDate;
+	private String time;
+	private String location;
+	@JsonProperty(&quot;locationID&quot;)
+	private String locationId;
+	private String comments;
+	private String workOrder;
+	private String woType;
+	@JsonProperty(&quot;authorisationID&quot;)
+	private long authorisationId;
+	private String submittedByName;
+	private String submittedDate;
+	private String approvedBy;
+	private String approvedByName;
+	private String approvedOn;
+	private String submittedBy;
+	private String status;
+	private String statusValue;
+
+	public OTPreAuthorizationResponseData( long id,long otPreAuthID, String employeeID, String workDate, String time,
+			String location,String locationId, String comments, String workOrder, String woType, long authorisationId,
+			String submittedByName, String submittedDate, String approvedBy, String approvedByName, String approvedOn,
+<span class="fc" id="L35">			String submittedBy, String status, String statusValue) {</span>
+<span class="fc" id="L36">		this.id = id;</span>
+<span class="fc" id="L37">		this.otPreAuthID = otPreAuthID;</span>
+<span class="fc" id="L38">		this.employeeID = employeeID;</span>
+<span class="fc" id="L39">		this.workDate = workDate;</span>
+<span class="fc" id="L40">		this.time = time;</span>
+<span class="fc" id="L41">		this.location = location;</span>
+<span class="fc" id="L42">		this.locationId = locationId;</span>
+<span class="fc" id="L43">		this.comments = comments;</span>
+<span class="fc" id="L44">		this.workOrder = workOrder;</span>
+<span class="fc" id="L45">		this.woType = woType;</span>
+<span class="fc" id="L46">		this.authorisationId = authorisationId;</span>
+<span class="fc" id="L47">		this.submittedByName = submittedByName;</span>
+<span class="fc" id="L48">		this.submittedDate = submittedDate;</span>
+<span class="fc" id="L49">		this.approvedBy = approvedBy;</span>
+<span class="fc" id="L50">		this.approvedByName = approvedByName;</span>
+<span class="fc" id="L51">		this.approvedOn = approvedOn;</span>
+<span class="fc" id="L52">		this.submittedBy = submittedBy;</span>
+<span class="fc" id="L53">		this.status = status;</span>
+<span class="fc" id="L54">		this.statusValue = statusValue;</span>
+<span class="fc" id="L55">	}</span>
+	
+	public long getId() {
+<span class="fc" id="L58">		return id;</span>
+	}
+
+	public void setId(long id) {
+<span class="fc" id="L62">		this.id = id;</span>
+<span class="fc" id="L63">	}</span>
+
+
+	public long getOtPreAuthID() {
+<span class="fc" id="L67">		return otPreAuthID;</span>
+	}
+
+	public void setOtPreAuthID(long otPreAuthID) {
+<span class="fc" id="L71">		this.otPreAuthID = otPreAuthID;</span>
+<span class="fc" id="L72">	}</span>
+
+	public String getEmployeeID() {
+<span class="fc" id="L75">		return employeeID;</span>
+	}
+
+	public void setEmployeeID(String employeeID) {
+<span class="fc" id="L79">		this.employeeID = employeeID;</span>
+<span class="fc" id="L80">	}</span>
+
+	public String getWorkDate() {
+<span class="fc" id="L83">		return workDate;</span>
+	}
+
+	public void setWorkDate(String workDate) {
+<span class="fc" id="L87">		this.workDate = workDate;</span>
+<span class="fc" id="L88">	}</span>
+
+	public String getTime() {
+<span class="fc" id="L91">		return time;</span>
+	}
+
+	public void setTime(String time) {
+<span class="fc" id="L95">		this.time = time;</span>
+<span class="fc" id="L96">	}</span>
+
+	public String getLocation() {
+<span class="fc" id="L99">		return location;</span>
+	}
+
+	public void setLocation(String location) {
+<span class="fc" id="L103">		this.location = location;</span>
+<span class="fc" id="L104">	}</span>
+
+	public String getComments() {
+<span class="fc" id="L107">		return comments;</span>
+	}
+
+	public void setComments(String comments) {
+<span class="fc" id="L111">		this.comments = comments;</span>
+<span class="fc" id="L112">	}</span>
+
+	public String getWorkOrder() {
+<span class="fc" id="L115">		return workOrder;</span>
+	}
+
+	public void setWorkOrder(String workOrder) {
+<span class="fc" id="L119">		this.workOrder = workOrder;</span>
+<span class="fc" id="L120">	}</span>
+
+	public String getSubmittedByName() {
+<span class="fc" id="L123">		return submittedByName;</span>
+	}
+
+	public void setSubmittedByName(String submittedByName) {
+<span class="fc" id="L127">		this.submittedByName = submittedByName;</span>
+<span class="fc" id="L128">	}</span>
+
+	public String getSubmittedDate() {
+<span class="fc" id="L131">		return submittedDate;</span>
+	}
+
+	public void setSubmittedDate(String submittedDate) {
+<span class="fc" id="L135">		this.submittedDate = submittedDate;</span>
+<span class="fc" id="L136">	}</span>
+
+	public String getApprovedBy() {
+<span class="fc" id="L139">		return approvedBy;</span>
+	}
+
+	public void setApprovedBy(String approvedBy) {
+<span class="fc" id="L143">		this.approvedBy = approvedBy;</span>
+<span class="fc" id="L144">	}</span>
+
+	public String getApprovedByName() {
+<span class="fc" id="L147">		return approvedByName;</span>
+	}
+
+	public void setApprovedByName(String approvedByName) {
+<span class="fc" id="L151">		this.approvedByName = approvedByName;</span>
+<span class="fc" id="L152">	}</span>
+
+	public String getApprovedOn() {
+<span class="fc" id="L155">		return approvedOn;</span>
+	}
+
+	public void setApprovedOn(String approvedOn) {
+<span class="fc" id="L159">		this.approvedOn = approvedOn;</span>
+<span class="fc" id="L160">	}</span>
+
+	public String getSubmittedBy() {
+<span class="fc" id="L163">		return submittedBy;</span>
+	}
+
+	public void setSubmittedBy(String submittedBy) {
+<span class="fc" id="L167">		this.submittedBy = submittedBy;</span>
+<span class="fc" id="L168">	}</span>
+
+	public String getStatus() {
+<span class="fc" id="L171">		return status;</span>
+	}
+
+	public void setStatus(String status) {
+<span class="fc" id="L175">		this.status = status;</span>
+<span class="fc" id="L176">	}</span>
+
+	public String getStatusValue() {
+<span class="fc" id="L179">		return statusValue;</span>
+	}
+
+	public void setStatusValue(String statusValue) {
+<span class="fc" id="L183">		this.statusValue = statusValue;</span>
+<span class="fc" id="L184">	}</span>
+	public long getAuthorisationId() {
+<span class="fc" id="L186">		return authorisationId;</span>
+	}
+
+	public void setAuthorisationId(long authorisationId) {
+<span class="fc" id="L190">		this.authorisationId = authorisationId;</span>
+<span class="fc" id="L191">	}</span>
+	
+	public String getLocationId() {
+<span class="fc" id="L194">		return locationId;</span>
+	}
+
+	public void setLocationId(String locationId) {
+<span class="fc" id="L198">		this.locationId = locationId;</span>
+<span class="fc" id="L199">	}</span>
+
+	public String getWoType() {
+<span class="fc" id="L202">		return woType;</span>
+	}
+
+	public void setWoType(String woType) {
+<span class="fc" id="L206">		this.woType = woType;</span>
+<span class="fc" id="L207">	}</span>
+
+
+	@Override
+	public String toString() {
+<span class="fc" id="L212">		return &quot;OTPreAuthorizationResponseData [id=&quot; + id + &quot;, otPreAuthID=&quot; + otPreAuthID + &quot;, employeeID=&quot;</span>
+				+ employeeID + &quot;, workDate=&quot; + workDate + &quot;, time=&quot; + time + &quot;, location=&quot; + location + &quot;, locationId=&quot;
+				+ locationId + &quot;, comments=&quot; + comments + &quot;, workOrder=&quot; + workOrder + &quot;, woType=&quot; + woType
+				+ &quot;, authorisationId=&quot; + authorisationId + &quot;, submittedByName=&quot; + submittedByName + &quot;, submittedDate=&quot;
+				+ submittedDate + &quot;, approvedBy=&quot; + approvedBy + &quot;, approvedByName=&quot; + approvedByName + &quot;, approvedOn=&quot;
+				+ approvedOn + &quot;, submittedBy=&quot; + submittedBy + &quot;, status=&quot; + status + &quot;, statusValue=&quot; + statusValue
+				+ &quot;]&quot;;
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

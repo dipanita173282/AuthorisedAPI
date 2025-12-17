@@ -1,0 +1,12 @@
+-------------------------------------------------------------------------------
+Test set: com.jcboe.otpreauthorization.utilities.AESTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 0.005 s <<< FAILURE! - in com.jcboe.otpreauthorization.utilities.AESTest
+testEncrypt_nullPlainText  Time elapsed: 0 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "String.getBytes()" because "plainText" is null
+	at com.jcboe.otpreauthorization.utilities.AESTest.testEncrypt_nullPlainText(AESTest.java:45)
+
+testDecrypt_nullInput  Time elapsed: 0 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "String.getBytes(java.nio.charset.Charset)" because "src" is null
+	at com.jcboe.otpreauthorization.utilities.AESTest.testDecrypt_nullInput(AESTest.java:51)
+

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>JCBOEApplicationDTO.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.model.response</a> &gt; <span class="el_source">JCBOEApplicationDTO.java</span></div><h1>JCBOEApplicationDTO.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.model.response;
+
+/**
+ * 
+ * 
+ * Date: 09-Dec-2022 Class: JCBOEApplicationDTO.java Purpose: model class use
+ * for various purpose
+ *
+ */
+public class JCBOEApplicationDTO {
+
+	private int applicationId;
+	private String applicationName;
+	private String applicationUrl;
+	private String applicationAbbvr;
+	private String applicationLocalUrl;
+
+<span class="fc" id="L23">	public JCBOEApplicationDTO() {</span>
+<span class="fc" id="L24">	}</span>
+
+	public JCBOEApplicationDTO(int applicationId, String applicationName, String applicationUrl,
+<span class="fc" id="L27">			String applicationAbbvr, String applicationLocalUrl) {</span>
+<span class="fc" id="L28">		this.applicationId = applicationId;</span>
+<span class="fc" id="L29">		this.applicationName = applicationName;</span>
+<span class="fc" id="L30">		this.applicationUrl = applicationUrl;</span>
+<span class="fc" id="L31">		this.applicationAbbvr = applicationAbbvr;</span>
+<span class="fc" id="L32">		this.applicationLocalUrl = applicationLocalUrl;</span>
+<span class="fc" id="L33">	}</span>
+
+	public int getApplicationId() {
+<span class="fc" id="L36">		return applicationId;</span>
+	}
+
+	public void setApplicationId(int applicationId) {
+<span class="fc" id="L40">		this.applicationId = applicationId;</span>
+<span class="fc" id="L41">	}</span>
+
+	public String getApplicationName() {
+<span class="fc" id="L44">		return applicationName;</span>
+	}
+
+	public void setApplicationName(String applicationName) {
+<span class="fc" id="L48">		this.applicationName = applicationName;</span>
+<span class="fc" id="L49">	}</span>
+
+	public String getApplicationUrl() {
+<span class="fc" id="L52">		return applicationUrl;</span>
+	}
+
+	public void setApplicationUrl(String applicationUrl) {
+<span class="fc" id="L56">		this.applicationUrl = applicationUrl;</span>
+<span class="fc" id="L57">	}</span>
+
+	public String getApplicationAbbvr() {
+<span class="fc" id="L60">		return applicationAbbvr;</span>
+	}
+
+	public void setApplicationAbbvr(String applicationAbbvr) {
+<span class="fc" id="L64">		this.applicationAbbvr = applicationAbbvr;</span>
+<span class="fc" id="L65">	}</span>
+
+	public String getApplicationLocalUrl() {
+<span class="fc" id="L68">		return applicationLocalUrl;</span>
+	}
+
+	public void setApplicationLocalUrl(String applicationLocalUrl) {
+<span class="fc" id="L72">		this.applicationLocalUrl = applicationLocalUrl;</span>
+<span class="fc" id="L73">	}</span>
+
+	@Override
+	public String toString() {
+<span class="fc" id="L77">		return &quot;JCBOEApplicationDTO [applicationId=&quot; + applicationId + &quot;, applicationName=&quot; + applicationName</span>
+				+ &quot;, applicationUrl=&quot; + applicationUrl + &quot;, applicationAbbvr=&quot; + applicationAbbvr
+				+ &quot;, applicationLocalUrl=&quot; + applicationLocalUrl + &quot;]&quot;;
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

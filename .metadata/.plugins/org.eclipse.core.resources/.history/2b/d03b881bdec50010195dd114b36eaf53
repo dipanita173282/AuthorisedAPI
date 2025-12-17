@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OTPreAuthPrintContentReq.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.model.request</a> &gt; <span class="el_source">OTPreAuthPrintContentReq.java</span></div><h1>OTPreAuthPrintContentReq.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.model.request;
+
+/**
+ * Date: 08-Nov-2025
+ * Class: OTPreAuthPrintContentReq.java
+ * Purpose: Request parameter class for fncDownloadOTPreAuthorizationReport
+ */
+public class OTPreAuthPrintContentReq {
+
+    private String employeeId;     // p_employee_id
+    private String locationId;   // p_locationId
+    private String fromDate;     // p_fromdate
+    private String toDate;       // p_todate
+    private String status;       // p_status
+    private String templateName; // additional field
+
+<span class="fc" id="L22">    public OTPreAuthPrintContentReq() {</span>
+<span class="fc" id="L23">    }</span>
+
+<span class="fc" id="L25">    public OTPreAuthPrintContentReq(String employeeId, String locationId, String fromDate, String toDate, String status, String templateName) {</span>
+<span class="fc" id="L26">        this.employeeId = employeeId;</span>
+<span class="fc" id="L27">        this.locationId = locationId;</span>
+<span class="fc" id="L28">        this.fromDate = fromDate;</span>
+<span class="fc" id="L29">        this.toDate = toDate;</span>
+<span class="fc" id="L30">        this.status = status;</span>
+<span class="fc" id="L31">        this.templateName = templateName;</span>
+<span class="fc" id="L32">    }</span>
+
+    public String getEmployeeId() {
+<span class="fc" id="L35">        return employeeId;</span>
+    }
+
+    public void setEmployeeId(String employeeId) {
+<span class="fc" id="L39">        this.employeeId = employeeId;</span>
+<span class="fc" id="L40">    }</span>
+
+    public String getLocationId() {
+<span class="fc" id="L43">        return locationId;</span>
+    }
+
+    public void setLocationId(String locationId) {
+<span class="fc" id="L47">        this.locationId = locationId;</span>
+<span class="fc" id="L48">    }</span>
+
+    public String getFromDate() {
+<span class="fc" id="L51">        return fromDate;</span>
+    }
+
+    public void setFromDate(String fromDate) {
+<span class="fc" id="L55">        this.fromDate = fromDate;</span>
+<span class="fc" id="L56">    }</span>
+
+    public String getToDate() {
+<span class="fc" id="L59">        return toDate;</span>
+    }
+
+    public void setToDate(String toDate) {
+<span class="fc" id="L63">        this.toDate = toDate;</span>
+<span class="fc" id="L64">    }</span>
+
+    public String getStatus() {
+<span class="fc" id="L67">        return status;</span>
+    }
+
+    public void setStatus(String status) {
+<span class="fc" id="L71">        this.status = status;</span>
+<span class="fc" id="L72">    }</span>
+
+    public String getTemplateName() {
+<span class="fc" id="L75">        return templateName;</span>
+    }
+
+    public void setTemplateName(String templateName) {
+<span class="fc" id="L79">        this.templateName = templateName;</span>
+<span class="fc" id="L80">    }</span>
+
+    @Override
+    public String toString() {
+<span class="fc" id="L84">        return &quot;OTPreAuthPrintContentReq [employeeId=&quot; + employeeId </span>
+                + &quot;, locationId=&quot; + locationId 
+                + &quot;, fromDate=&quot; + fromDate 
+                + &quot;, toDate=&quot; + toDate 
+                + &quot;, status=&quot; + status 
+                + &quot;, templateName=&quot; + templateName + &quot;]&quot;;
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

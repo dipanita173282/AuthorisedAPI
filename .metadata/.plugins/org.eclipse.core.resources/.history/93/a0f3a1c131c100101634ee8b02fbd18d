@@ -1,0 +1,117 @@
+package com.jcboe.otpreauthorization.repo;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.*;
+
+import java.sql.SQLException;
+import java.util.Arrays;
+import java.util.List;
+
+import com.jcboe.otpreauthorization.model.response.*;
+import com.jcboe.otpreauthorization.utilities.AES;
+import com.jcboe.otpreauthorization.utilities.Constant;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.*;
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+
+class OTPreAuthorizationDataRepoTest {
+
+    @Mock
+    private NamedParameterJdbcTemplate jdbcTemplate;
+
+    @InjectMocks
+    private OTPreAuthorizationDataRepo repo;
+
+
+    @SuppressWarnings("unchecked")
+	@Test
+    void testGetEmployeeDetails() throws SQLException {
+        EmployeeIdAndName emp1 = new EmployeeIdAndName(1, 1001L, "John Doe", "LOC1", "Location 1");
+        when(jdbcTemplate.query(anyString(), anyMap(), any(RowMapper.class)))
+                .thenReturn(Arrays.asList(emp1));
+
+        List<EmployeeIdAndName> result = repo.getEmployeeDetails(true);
+
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        assertEquals("John Doe", result.get(0).getEmployeeName());
+    }
+
+    @SuppressWarnings("unchecked")
+	@Test
+    void testGetOTPreAuthorizationData() throws SQLException {
+        OTPreAuthorizationResponseData data = new OTPreAuthorizationResponseData(
+                1, 1, "1001", "2025-11-14", "08:00-12:00", "Location 1", "LOC1", "Worked extra",
+                "WO123", "TypeA", 101L, "Alice", "2025-11-14", "Bob", "Bob", "2025-11-14", "Alice", "Approved", "A"
+        );
+
+        when(jdbcTemplate.query(anyString(), anyMap(), any(RowMapper.class)))
+                .thenReturn(Arrays.asList(data));
+
+        List<OTPreAuthorizationResponseData> result = repo.getOTPreAuthorizationData("encID", "encLoggedInID", "Approved", "LOC1");
+
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        assertEquals("1001", result.get(0).getEmployeeID());
+    }
+
+    @SuppressWarnings("unchecked")
+	@Test
+    void testGetLocationListDetails() throws SQLException {
+        Location loc = new Location(1, "LOC1", "Location 1", true, "TypeA", "123", "2025-11-14");
+        when(jdbcTemplate.query(anyString(), anyMap(), any(RowMapper.class)))
+                .thenReturn(Arrays.asList(loc));
+
+        List<Location> result = repo.getLocationListDetails("encLoggedInID");
+
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        assertEquals("Location 1", result.get(0).getLocationType());
+    }
+
+    @SuppressWarnings("unchecked")
+	@Test
+    void testGetStatuswiseDataRepoCall() throws SQLException {
+        LookUpDetails lookup = new LookUpDetails(1, "TypeA", 101, "ValueA", "Abbr", "Desc", 34, null, null);
+        when(jdbcTemplate.query(anyString(), anyMap(), any(RowMapper.class)))
+                .thenReturn(Arrays.asList(lookup));
+
+        List<LookUpDetails> result = repo.getStatuswiseDataRepoCall("TypeA", "Abbr");
+
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        assertEquals("ValueA", result.get(0).getLookupvalue());
+    }
+
+    @SuppressWarnings("unchecked")
+	@Test
+    void testUpdateOverPreAuthorizationData() {
+        PreAuthorizationOTUpdateResponse resp = new PreAuthorizationOTUpdateResponse(1L, 101L, "Approved");
+        when(jdbcTemplate.query(anyString(), anyMap(), any(RowMapper.class)))
+                .thenReturn(Arrays.asList(resp));
+
+        List<PreAuthorizationOTUpdateResponse> result = repo.updateOverPreAuthorizationData("<xml></xml>");
+
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        assertEquals("Approved", result.get(0).getStatus());
+    }
+
+    @SuppressWarnings("unchecked")
+	@Test
+    void testGetEmployeeBasicDetails() throws SQLException {
+        OTEmployeeBasicDetails emp = new OTEmployeeBasicDetails("John", "Doe", "LOC1");
+        when(jdbcTemplate.query(anyString(), anyMap(), any(RowMapper.class)))
+                .thenReturn(Arrays.asList(emp));
+
+        List<OTEmployeeBasicDetails> result = repo.getEmployeeBasicDetails("encEmpId", "encLoggedInID");
+
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        assertEquals("John", result.get(0).getFirstName());
+    }
+}

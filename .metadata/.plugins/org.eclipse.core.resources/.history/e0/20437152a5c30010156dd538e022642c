@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OTPreAuthDownloadPrintRepo.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.repo</a> &gt; <span class="el_source">OTPreAuthDownloadPrintRepo.java</span></div><h1>OTPreAuthDownloadPrintRepo.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.repo;
+
+import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+import com.jcboe.otpreauthorization.model.request.OTPreAuthPrintContentReq;
+import com.jcboe.otpreauthorization.model.request.TimeMgmtConfig;
+import com.jcboe.otpreauthorization.model.response.ExportDataOverTimePreAuth;
+import com.jcboe.otpreauthorization.utilities.AES;
+import com.jcboe.otpreauthorization.utilities.Constant;
+import com.jcboe.otpreauthorization.utilities.Utility;
+/*
+ * 
+ * Date: 25-May-2023
+ * Class: OTPreAuthDownloadPrintRepo.java
+ * Purpose: get data for print
+ * 
+ * 
+ */
+
+@Repository
+public class OTPreAuthDownloadPrintRepo {
+<span class="fc" id="L38">	private final Logger logger = LogManager.getLogger(OTPreAuthDownloadPrintRepo.class);</span>
+
+	private NamedParameterJdbcTemplate jdbcTemplate;
+
+	@Autowired
+<span class="fc" id="L43">	public OTPreAuthDownloadPrintRepo(final NamedParameterJdbcTemplate jdbcTemplate, Utility utility) {</span>
+<span class="fc" id="L44">		this.jdbcTemplate = jdbcTemplate;</span>
+<span class="fc" id="L45">	}</span>
+
+	public List&lt;TimeMgmtConfig&gt; getMgmtConfigValuesByKey(String configkeys) throws SQLException {
+<span class="nc" id="L48">		logger.info(&quot;Calling db function fncTimeMgmtConfigValuesByKey with parameter(s): configkeys{}&quot;, configkeys);</span>
+<span class="nc" id="L49">		final String query = &quot;SELECT * FROM \&quot;fncTimeMgmtConfigValuesByKey\&quot;(:p_regkey)&quot;;</span>
+
+<span class="nc" id="L51">		Map&lt;String, Object&gt; params = new HashMap&lt;&gt;();</span>
+
+<span class="nc" id="L53">		params.put(&quot;p_regkey&quot;, configkeys);</span>
+
+		try {
+<span class="nc" id="L56">			List&lt;TimeMgmtConfig&gt; configList = jdbcTemplate.query(query, params,</span>
+<span class="nc" id="L57">					(rs, rowNum) -&gt; new TimeMgmtConfig(rs.getInt(&quot;configurationId&quot;),</span>
+
+<span class="nc" id="L59">							StringUtils.defaultString(rs.getString(&quot;configurationkey&quot;)),</span>
+
+<span class="nc" id="L61">							StringUtils.defaultString(rs.getString(&quot;configurationvalue&quot;)),</span>
+
+<span class="nc" id="L63">							rs.getBoolean(&quot;isactive&quot;),</span>
+
+<span class="nc" id="L65">							rs.getString(&quot;description&quot;)</span>
+
+					));
+
+<span class="nc" id="L69">			logger.info(&quot;Response received from the database.&quot;);</span>
+
+<span class="nc" id="L71">			return configList;</span>
+<span class="nc" id="L72">		} catch (DataAccessException e) {</span>
+<span class="nc" id="L73">			logger.error(&quot;Exception occured while interacting with database: {}{}&quot;, e.getMessage(), e);</span>
+<span class="nc" id="L74">			throw new SQLException(e);</span>
+		}
+	}
+
+	public List&lt;ExportDataOverTimePreAuth&gt; getOverTimePreAuthReport(OTPreAuthPrintContentReq req) throws SQLException {
+
+<span class="nc" id="L80">		final String query = &quot;SELECT * FROM public.\&quot;fncDownloadOTPreAuthorizationReport\&quot;(:p_employee_id, :p_locationId, :p_fromdate, :p_todate, :p_status)&quot;;</span>
+
+		try {
+<span class="nc" id="L83">			Map&lt;String, Object&gt; params = new HashMap&lt;&gt;();</span>
+
+<span class="nc" id="L85">			params.put(&quot;p_employee_id&quot;,</span>
+<span class="nc bnc" id="L86" title="All 4 branches missed.">					(req.getEmployeeId() != null &amp;&amp; !req.getEmployeeId().trim().isEmpty())</span>
+<span class="nc" id="L87">							? AES.decrypt(req.getEmployeeId(), Constant.SALT_AES)</span>
+<span class="nc" id="L88">							: null);</span>
+
+<span class="nc" id="L90">			params.put(&quot;p_locationId&quot;, req.getLocationId());</span>
+<span class="nc" id="L91">			params.put(&quot;p_fromdate&quot;, req.getFromDate());</span>
+<span class="nc" id="L92">			params.put(&quot;p_todate&quot;, req.getToDate());</span>
+<span class="nc" id="L93">			params.put(&quot;p_status&quot;, req.getStatus());</span>
+
+<span class="nc" id="L95">			logger.info(&quot;Template Name sent to DB: {}&quot;, req.getTemplateName());</span>
+<span class="nc" id="L96">			List&lt;ExportDataOverTimePreAuth&gt; dbRecords = jdbcTemplate.query(query, params,</span>
+<span class="nc" id="L97">					(rs, rowNum) -&gt; new ExportDataOverTimePreAuth(</span>
+
+<span class="nc" id="L99">							rs.getLong(&quot;employee_id&quot;),</span>
+
+<span class="nc" id="L101">							StringUtils.defaultString(StringUtils.strip(rs.getString(&quot;employee_name&quot;))),</span>
+
+<span class="nc" id="L103">							StringUtils.defaultString(StringUtils.strip(rs.getString(&quot;location_id&quot;))),</span>
+
+<span class="nc" id="L105">							StringUtils.defaultString(StringUtils.strip(rs.getString(&quot;location&quot;))),</span>
+
+<span class="nc" id="L107">							StringUtils.defaultString(StringUtils.strip(rs.getString(&quot;work_date&quot;))),</span>
+
+<span class="nc" id="L109">							StringUtils.defaultString(StringUtils.strip(rs.getString(&quot;work_time&quot;))),</span>
+
+<span class="nc" id="L111">							StringUtils.defaultString(StringUtils.strip(rs.getString(&quot;work_order&quot;))),</span>
+
+<span class="nc" id="L113">							StringUtils.defaultString(StringUtils.strip(rs.getString(&quot;work_order_type&quot;))),</span>
+
+<span class="nc" id="L115">							StringUtils.defaultString(StringUtils.strip(rs.getString(&quot;comments&quot;))),</span>
+
+<span class="nc" id="L117">							StringUtils.defaultString(StringUtils.strip(rs.getString(&quot;status&quot;))),</span>
+
+<span class="nc" id="L119">							StringUtils.defaultString(StringUtils.strip(rs.getString(&quot;status_value&quot;))),</span>
+
+<span class="nc" id="L121">							StringUtils.defaultString(StringUtils.strip(rs.getString(&quot;submitted_by_name&quot;))),</span>
+
+<span class="nc" id="L123">							StringUtils.defaultString(StringUtils.strip(rs.getString(&quot;submitted_date&quot;))),</span>
+
+<span class="nc" id="L125">							StringUtils.defaultString(StringUtils.strip(rs.getString(&quot;approved_by_name&quot;))),</span>
+
+<span class="nc" id="L127">							StringUtils.defaultString(StringUtils.strip(rs.getString(&quot;approved_on&quot;))),</span>
+
+<span class="nc" id="L129">							rs.getDouble(&quot;emp_total_work&quot;),</span>
+
+<span class="nc" id="L131">							rs.getDouble(&quot;loc_total_work&quot;),</span>
+
+<span class="nc" id="L133">							rs.getDouble(&quot;all_total_work&quot;),</span>
+
+<span class="nc" id="L135">							rs.getLong(&quot;location_counter&quot;),</span>
+
+<span class="nc" id="L137">							rs.getLong(&quot;emp_total_counter&quot;)));</span>
+
+<span class="nc" id="L139">			logger.info(&quot;Response received from the database, total records: {}&quot;, dbRecords.size());</span>
+<span class="nc" id="L140">			return dbRecords;</span>
+
+<span class="nc" id="L142">		} catch (DataAccessException e) {</span>
+<span class="nc" id="L143">			logger.error(&quot;Exception occurred while interacting with database: {}&quot;, e.getMessage(), e);</span>
+<span class="nc" id="L144">			throw new SQLException(e);</span>
+		}
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

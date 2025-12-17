@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Constant.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.utilities</a> &gt; <span class="el_source">Constant.java</span></div><h1>Constant.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.utilities;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/*
+ * 
+ * Date: 10-11-2025
+ * Class: Constant.java
+ * Purpose: Constant class use for any constant value set.
+ *
+ */
+public class Constant {
+	private Constant() {
+
+	}
+
+	public static final String SALT_AES = &quot;WhsyhWoVw3nVNx3G&quot;;
+	public static final String SALT_AES_FOR_IMPERSONATE = &quot;141adasoftware00&quot;;
+
+	public static final String ZIP_ENCRYPTION_PSWRD = &quot;Plikster$Faptzel&quot;;
+
+	public static final String DATABASE_ERROR_CODE = &quot;Database Error&quot;;
+	public static final String DATABASE_ERROR_MSG = &quot;Oops. It seems that the Server is Down&quot;;
+	public static final String DATA_NOT_FOUND_MSG = &quot;We could not locate relevant data&quot;;
+	public static final String INTERNAL_ERROR_CODE = &quot;Internal Server Error&quot;;
+	public static final String INTERNAL_ERROR_MSG = &quot;API execution error&quot;;
+	public static final String DATABASE_ERROR = &quot;Exception occured while interacting with database: &quot;;
+	public static final String LOCATION_ID = &quot;LocationID&quot;;
+	public static final String STATUS = &quot;STATUS&quot;;
+	public static final String UPDATED_BY = &quot;UpdatedBy&quot;;
+	public static final String CREATED_BY = &quot;createdBy&quot;;
+	public static final String CREATED_BY_CAPS = &quot;CreatedBy&quot;;
+	public static final String EMPLOYEE_ID = &quot;employeeID&quot;;
+	public static final String EMPLOYEE_ID_CAPS = &quot;EmployeeID&quot;;
+	public static final String P_CREATED_BY = &quot;p_createdby&quot;;
+	public static final String P_EMPL_ID = &quot;p_empid&quot;;
+	public static final String IS_ACTIVE = &quot;p_isactive&quot;;
+	public static final String P_EMPLOYEE_ID = &quot;p_employeeid&quot;;
+	public static final String P_INDICATOR = &quot;p_indicator&quot;;
+	public static final String ACTIVITY_CODE = &quot;ActivityCode&quot;;
+	public static final String ACTIVITY_NAME = &quot;ActivityName&quot;;
+	public static final String POSTED_BY = &quot;PostedBy&quot;;
+	public static final String REVERTED_BY = &quot;RevertedBy&quot;;
+	public static final String APPROVED_BY = &quot;ApprovedBy&quot;;
+	public static final String REJECTED_BY = &quot;RejectedBy&quot;;
+	public static final String DEPT_CODE = &quot;DeptCode&quot;;
+	public static final String DEPT_NAME = &quot;DeptName&quot;;
+	public static final String LINE_BREAK = &quot;&lt;br/&gt;&quot;;
+<span class="fc" id="L55">	public static Map&lt;String, String&gt; MESSAGE_MAP = new LinkedHashMap&lt;String, String&gt;();// NOSONAR</span>
+	public static final String OTPA_REF = &quot;OTPA&quot;;
+	public static final String TIME_MGMT_ROLE_REF = &quot;RLR&quot;;
+
+	public static final String OTPA_RFS = &quot;RFS&quot;;
+	public static final String OTPA_NRF = &quot;NRF&quot;;
+	public static final String OTPA_RAS = &quot;RAS&quot;;
+	public static final String OTPA_RAN = &quot;RAN&quot;;
+	public static final String OTPA_RDS = &quot;RDS&quot;;
+	public static final String OTPA_RUS = &quot;RUS&quot;;
+	
+	public static final String OTPA_EEA = &quot;EEA&quot;;
+	public static final String OTPA_EES = &quot;EES&quot;;
+	public static final String OTPA_UNG = &quot;UNG&quot;;
+	public static final String OTPA_URG = &quot;URG&quot;;
+	public static final String OTPA_EFN = &quot;EFN&quot;;
+	public static final String OTPA_EFR = &quot;EFR&quot;;
+	public static final String OTPA_INP = &quot;INP&quot;;
+	public static final String OTPA_EFX = &quot;EFX&quot;;
+	public static final String OTPA_OPA = &quot;OPA&quot;;
+
+
+	public static final String PRINT_API_REF = &quot;OTPR&quot;;
+
+	public static final String OTPR_PCF = &quot;PCF&quot;;
+	public static final String OTPR_NCF = &quot;NCF&quot;;
+
+	public static final String DATE_FORMAT = &quot;MM/dd/yyyy&quot;;
+
+	public static final String AUTHENTICATION_REQUIRED = &quot;TIMEMGMTAuthentication&quot;;
+	public static final String EMAIL_HOST = &quot;TIMEMGMTEmailHost&quot;;
+	public static final String EMAIL_PORT = &quot;TIMEMGMTEmailPort&quot;;
+	public static final String SENDER_MAIL = &quot;TIMEMGMTSenderMail&quot;;
+	public static final String SENDER_MAIL_PASSWORD = &quot;TIMEMGMTSenderMailPassword&quot;;
+	public static final String MAIL_TEMPLATE_PATH = &quot;TIMEMGMTMailTemplatePath&quot;;
+	public static final String APPROVAL_MAIL_SUBJECT = &quot;APRVMailSubject&quot;;
+	public static final String APPROVAL_MAIL_TEMPLATE = &quot;APRVMailTemplate&quot;;
+	public static final String SUBMITFAPPROVAL_MAIL_SUBJECT = &quot;SFAMailSubject&quot;;
+	public static final String SUBMITFAPPROVAL_MAIL_TEMPLATE = &quot;SFAMailTemplate&quot;;
+	public static final String DNY_MAIL_TEMPLATE = &quot;DYMailTemplate&quot;;
+	public static final String DNY_MAIL_SUBJECT = &quot;DYMailSubject&quot;;
+	public static final String MAIL_SEND_INDICATOR = &quot;MailSendIndicator&quot;;
+	public static final String APP_FORM_TEMPLATE = &quot;TSAppFormTemplate&quot;;
+	public static final String TS_F_PATH = &quot;TSFPath&quot;;
+	public static final String REVIEW_MAIL_SUBJECT = &quot;RVWMailSubject&quot;;
+	public static final String REVIEW_MAIL_TEMPLATE = &quot;RVWMailTemplate&quot;;
+	public static final String TSR_MAIL_TEMPLATE = &quot;TSRMailTemplate&quot;;
+	public static final String TSR_MAIL_SUBJECT = &quot;TSRMailSubject&quot;;
+	public static final String SPR_MAIL_TEMPLATE = &quot;SPRMailTemplate&quot;;
+	public static final String SPR_MAIL_SUBJECT = &quot;SPRMailSubject&quot;;
+	public static final String SUBMIT_MAIL_SUBJECT = &quot;SBMMailSubject&quot;;
+	public static final String SUBMIT_MAIL_TEMPLATE = &quot;SBMMailTemplate&quot;;
+	public static final String EPD_MAIL_SUBJECT = &quot;EPDMailSubject&quot;;
+	public static final String EPD_MAIL_TEMPLATE = &quot;EPDMailTemplate&quot;;
+	public static final String DL_MAIL_SUBJECT = &quot;DLMailSubject&quot;;
+	public static final String DL_MAIL_TEMPLATE = &quot;DLMailTemplate&quot;;
+	public static final String APPROVER2_MAIL_TEMPLATE = &quot;SBM1MailTemplate&quot;;
+	public static final String APPROVER2_MAIL_SUBJECT = &quot;SBM1MailSubject&quot;;
+
+	public static final String MAIL_CONFIG_KEYS = &quot;TIMEMGMTMailTemplatePath,TIMEMGMTEmailHost,TIMEMGMTEmailPort,TIMEMGMTSenderMail,&quot;
+			+ &quot;TIMEMGMTAuthentication,TIMEMGMTSenderMailPassword,RVWMailTemplate,RVWMailSubject,APRVMailTemplate,APRVMailSubject,&quot;
+			+ &quot;DYMailTemplate,DYMailSubject,MailSendIndicator,SFAMailTemplate,SFAMailSubject,TSRMailTemplate,TSRMailSubject,SPRMailTemplate,&quot;
+			+ &quot;SPRMailSubject,SBMMailSubject,SBMMailTemplate,EPDMailSubject,EPDMailTemplate,DLMailSubject,DLMailTemplate,SBM1MailTemplate,SBM1MailSubject&quot;;
+
+	public static final String LINE_BREAK_FRONT = &quot;\n&quot;;
+
+	public static Map&lt;String, String&gt; getMessageMap() {
+<span class="fc" id="L122">		return MESSAGE_MAP;</span>
+	}
+
+	public static void setMessageMap(Map&lt;String, String&gt; messageMap) {
+<span class="fc" id="L126">		MESSAGE_MAP = messageMap;</span>
+<span class="fc" id="L127">	}</span>
+
+	public static final String DIST_HOLI_FILE_UPLOAD_API_REF = &quot;DHA&quot;;
+
+	public static final String DHA_UUF = &quot;UUF&quot;;
+	public static final String DHA_TYM = &quot;TYM&quot;;
+	public static final String DHA_FUS = &quot;FUS&quot;;
+
+	public static final String HOLIDAY_DETAIL_API_REF = &quot;HAR&quot;;
+
+	public static final String HAR_RCF = &quot;RCF&quot;;
+	public static final String HAR_NRF = &quot;NRF&quot;;
+
+	public static final String HOLIDAY_LOC_API_REF = &quot;HCR&quot;;
+
+	public static final String HCR_RCF = &quot;RCF&quot;;
+	public static final String HCR_NRF = &quot;NRF&quot;;
+
+	public static final String HOLIDAY_UPDATE_API_REF = &quot;HUD&quot;;
+
+	public static final String HUD_INS = &quot;INS&quot;;
+	public static final String HUD_UPS = &quot;UPS&quot;;
+	public static final String HUD_DLS = &quot;DLS&quot;;
+	public static final String HUD_UNR = &quot;UNR&quot;;
+	public static final String HUD_DFE = &quot;DFE&quot;;
+	public static final String HUD_IHD = &quot;IHD&quot;;
+	public static final String HUD_AMT = &quot;AMT&quot;;
+	public static final String HUD_HMM = &quot;HMM&quot;;
+	public static final String HUD_HGZ = &quot;HGZ&quot;;
+	public static final String HUD_AMF = &quot;AMF&quot;;
+	public static final String HUD_IVI = &quot;IVI&quot;;
+	public static final String HUD_RAE = &quot;RAE&quot;;
+
+	public static final String DHA_UTI = &quot;UTI&quot;;
+	public static final String DHA_TMD = &quot;TMD&quot;;
+
+	public static final String HUD_HDM = &quot;HDM&quot;;
+	public static final String HUD_HNM = &quot;HNM&quot;;
+	public static final String HUD_HTM = &quot;HTM&quot;;
+
+	public static final String DHA_TNF = &quot;TNF&quot;;
+	public static final String DHA_HDM = &quot;HDM&quot;;
+	public static final String DHA_HNM = &quot;HNM&quot;;
+	public static final String DHA_HTM = &quot;HTM&quot;;
+	public static final String DHA_IDF = &quot;IDF&quot;;
+
+	public static final String TIM_EIMR = &quot;EIMR&quot;;
+	public static final String TIM_INVC = &quot;INVC&quot;;
+	public static final String TIM_EINE = &quot;EINE&quot;;
+	public static final String TIM_INVD = &quot;INVD&quot;;
+	public static final String TIM_INVL = &quot;INVL&quot;;
+	public static final String TIM_INVA = &quot;INVA&quot;;
+	public static final String TIM_CML = &quot;CML&quot;;
+	public static final String TIM_DTC = &quot;DTC&quot;;
+	public static final String LINE_BREAK_THREE = &quot;&lt;br/&gt;&lt;br/&gt;&lt;br/&gt;&quot;;
+	public static final String LINE_BREAK_TWO = &quot;&lt;br/&gt;&lt;br/&gt;&quot;;
+
+	public static final String DHA_ILI = &quot;ILI&quot;;
+	public static final String DHA_ILO = &quot;ILO&quot;;
+	public static final String DHA_RUS = &quot;RUS&quot;;
+	public static final String DHA_NRI = &quot;NRI&quot;;
+
+	public static final String DHA_UID = &quot;UID&quot;;
+	public static final String DHA_RIN = &quot;RIN&quot;;
+	public static final String DHA_INVC = &quot;INVC&quot;;
+
+	public static final String HOLIDAY_CSV_HEADER_NAMES = &quot;HolidayDate,HolidayName,HolidayType,LocationID,Location,SchoolYear,HolidayActive&quot;;
+
+	public static final String TIM_UUR = &quot;UUR&quot;;
+	public static final String TIM_TCD = &quot;TCD&quot;;
+	public static final String TIM_ITC = &quot;ITC&quot;;
+	public static final String TIM_AML = &quot;AML&quot;;
+	public static final String TIM_OIM = &quot;OIM&quot;;
+	public static final String TIM_ABD = &quot;ABD&quot;;
+	public static final String TIM_ADL = &quot;ADL&quot;;
+
+	public static final String TIM_RIM = &quot;RIM&quot;;
+	public static final String TIM_AMD = &quot;AMD&quot;;
+	public static final String TIM_HLC = &quot;HLC&quot;;
+	public static final String TIM_THA = &quot;THA&quot;;
+
+	public static final String TIM_UNC = &quot;UNC&quot;;
+	public static final String TIM_UAC = &quot;UAC&quot;;
+	public static final String TIM_UIS = &quot;UIS&quot;;
+	public static final String TIM_UUS = &quot;UUS&quot;;
+	public static final String TIM_UDS = &quot;UDS&quot;;
+	public static final String TIM_URF = &quot;URF&quot;;
+	public static final String TIM_URNF = &quot;URNF&quot;;
+
+	public static final String TIM_NFL = &quot;NFL&quot;;
+	public static final String TIM_UNIM = &quot;UNIM&quot;;
+	public static final String TIM_CNF = &quot;CNF&quot;;
+	public static final String TIM_LCHF = &quot;LCHF&quot;;
+	public static final String TIM_SPW = &quot;SPW&quot;;
+	public static final String TIM_RPP = &quot;RPP&quot;;
+	public static final String TIM_NCR = &quot;NCR&quot;;
+	public static final String TIM_LNV = &quot;LNV&quot;;
+	public static final String TIM_FNV = &quot;FNV&quot;;
+	public static final String TIM_UNA = &quot;UNA&quot;;
+	public static final String EAR_ABD = &quot;ABD&quot;;
+	public static final String EAR_NTR = &quot;NTR&quot;;
+	public static final String EAR_TCR = &quot;TCR&quot;;
+	public static final String TIM_WDL = &quot;WDL&quot;;
+	public static final String TIM_APRN = &quot;APRN&quot;;
+	public static final String TIM_CDE = &quot;CDE&quot;;
+
+	public static final String TIME_MGMT_IMPERSONATION_API_REF = &quot;IPS&quot;;
+	public static final String IPS_RFS = &quot;RFS&quot;;
+	public static final String IPS_RNF = &quot;RNF&quot;;
+	public static final String IPS_EMR = &quot;EMR&quot;;
+	public static final String IPS_EMN = &quot;EMN&quot;;
+	public static final String TIM_ETBB = &quot;ETBB&quot;;
+	public static final String TIM_PSI = &quot;PSI&quot;;
+	public static final String TIM_PDCN = &quot;PDCN&quot;;
+	public static final String TIM_ATU = &quot;ATU&quot;;
+	public static final String TIM_ATD = &quot;ATD&quot;;
+	public static final String TIM_TSPN = &quot;TSPN&quot;;
+	public static final String TIM_TSDN = &quot;TSDN&quot;;
+	public static final String TIM_PIS = &quot;PIS&quot;;
+	public static final String TIM_PDA = &quot;PDA&quot;;
+	public static final String TIM_HLDS = &quot;HLDS&quot;;
+	public static final String TIM_HLDR = &quot;HLDR&quot;;
+	public static final String TIM_TSCS = &quot;TSCS&quot;;
+	public static final String TIM_HLDRR = &quot;HLDRR&quot;;
+	public static final String ACT_RATE_ACT_REF = &quot;RATE&quot;;
+	public static final String RATE_RCF = &quot;RCF&quot;;
+	public static final String RATE_NRF = &quot;NRF&quot;;
+
+	public static final String UPD_ACT_RATE_REF = &quot;UDR&quot;;
+
+	public static final String UDR_RIS = &quot;RIS&quot;;
+	public static final String UDR_RDS = &quot;RDS&quot;;
+	public static final String UDR_IVD = &quot;IVD&quot;;
+	public static final String UDR_IRI = &quot;IRI&quot;;
+	public static final String UDR_SRE = &quot;SRE&quot;;
+	public static final String UDR_IAI = &quot;IAI&quot;;
+	public static final String UDR_IIN = &quot;IIN&quot;;
+	public static final String UDR_UNO = &quot;UNO&quot;;
+	public static final String UDR_CDR = &quot;CDR&quot;;
+	public static final String UDR_MDR = &quot;MDR&quot;;
+	public static final String TIM_RCC = &quot;RCC&quot;;
+	public static final String TIM_RCCC = &quot;RCCC&quot;;
+	public static final String RECAL_RATE_REF = &quot;RCR&quot;;
+	public static final String RCR_RUS = &quot;RUS&quot;;
+	public static final String RCR_UNR = &quot;UNR&quot;;
+
+	public static final String URF_API_REF = &quot;URF&quot;;
+	public static final String URF_EIM = &quot;EIM&quot;;
+	public static final String URF_AIM = &quot;AIM&quot;;
+	public static final String URF_RFS = &quot;RFS&quot;;
+	public static final String URF_RNF = &quot;RNF&quot;;
+	public static final String URF_RUS = &quot;RUS&quot;;
+	public static final String URF_UNR = &quot;UNR&quot;;
+	public static final String URF_RIS = &quot;RIS&quot;;
+	public static final String URF_RAE = &quot;RAE&quot;;
+
+	public static final String UAR_UAM = &quot;UAM&quot;;
+	public static final String UAR_UAU = &quot;UAU&quot;;
+	public static final String UAR_IEI = &quot;UAU&quot;;
+	public static final String UAR_INI = &quot;UAU&quot;;
+	public static final String UAR_RIA = &quot;RIA&quot;;
+	public static final String UAR_RIUA = &quot;RIUA&quot;;
+	public static final String UAR_NRIA = &quot;NRIA&quot;;
+	public static final String UAR_NUIA = &quot;NUIA&quot;;
+	public static final String UAR_FTC = &quot;FTC&quot;;
+	public static final String TIM_TNE = &quot;TNE&quot;;
+
+	public static final String MANUAL_ENTRY_API_REF = &quot;MAR&quot;;
+	public static final String MAR_UND = &quot;UND&quot;;
+	public static final String MAR_RIS = &quot;RIS&quot;;
+	public static final String MAR_RDS = &quot;RDS&quot;;
+	public static final String MAR_IVD = &quot;IVD&quot;;
+	public static final String TIM_WUM = &quot;WUM&quot;;
+	public static final String TIM_RCN = &quot;RCN&quot;;
+	public static final String TIM_RCI = &quot;RCI&quot;;
+	public static final String TIM_HDL = &quot;HDL&quot;;
+	public static final String TIM_DWC = &quot;DWC&quot;;
+	public static final String TIM_DSA = &quot;DSA&quot;;
+	public static final String TIM_DWA = &quot;DWA&quot;;
+	public static final String MAR_RAS = &quot;RAS&quot;;
+	public static final String MAR_RFS = &quot;RFS&quot;;
+	public static final String MAR_NRF = &quot;RNF&quot;;
+	public static final String DELETE_MUL_TS_API_REF = &quot;DMR&quot;;
+	public static final String DMR_RDS = &quot;RDS&quot;;
+
+	public static final String ACTIVITY_UNION_API_REF = &quot;ACU&quot;;
+	public static final String ACU_UND = &quot;UND&quot;;
+	public static final String ACU_RIS = &quot;RIS&quot;;
+	public static final String ACU_RUS = &quot;RUS&quot;;
+	public static final String ACU_RFS = &quot;RFS&quot;;
+	public static final String ACU_RNF = &quot;RNF&quot;;
+	public static final String TIM_RTS = &quot;RTS&quot;;
+	public static final String TIM_SNA = &quot;SNA&quot;;
+	public static final String TIM_DVS = &quot;DVS&quot;;
+	public static final String TIM_DVE = &quot;DVE&quot;;
+	public static final String TIM_ULS = &quot;ULS&quot;;
+	public static final String TIM_ULE = &quot;ULE&quot;;
+	public static final String TIM_LIS = &quot;LIS&quot;;
+	public static final String TIM_LIE = &quot;LIE&quot;;
+	public static final String TIM_LIV = &quot;LIV&quot;;
+	public static final String TIM_RTC = &quot;RTC&quot;;
+	public static final String TIM_THC = &quot;THC&quot;;
+	public static final String TIM_EOC = &quot;EOC&quot;;
+	public static final String TIM_CNA = &quot;CNA&quot;;
+	public static final String TIM_PDL = &quot;PDL&quot;;
+	public static final String TIM_CGL = &quot;CGL&quot;;
+	public static final String TIM_A2M = &quot;A2M&quot;;
+	public static final String UAR_UAAP = &quot;UAAP&quot;;
+
+	public static final String GET_USR_ACT_LOC_API_REF = &quot;GUR&quot;;
+	public static final String GUR_RCF = &quot;RCF&quot;;
+	public static final String GUR_NRF = &quot;NRF&quot;;
+	public static final String GUR_RUS = &quot;RUS&quot;;
+	public static final String GUR_UTU = &quot;UTU&quot;;
+	public static final String GUR_RAP = &quot;RAP&quot;;
+	public static final String GUR_USA = &quot;USA&quot;;
+	public static final String GUR_NRU = &quot;NRU&quot;;
+
+	public static final String USR_ACT_LOC_API_REF = &quot;ULR&quot;;
+	public static final String ULR_RUS = &quot;RUS&quot;;
+	public static final String ULR_AFM = &quot;AFM&quot;;
+	public static final String ULR_RAE = &quot;RAE&quot;;
+	public static final String ULR_UPR = &quot;UPR&quot;;
+	public static final String URF_NRS = &quot;NRS&quot;;
+	public static final String CHECK_DWNL_PD_API_REF = &quot;CPR&quot;;
+	public static final String CPR_TIM = &quot;TIM&quot;;
+	public static final String CPR_RAP = &quot;RAP&quot;;
+	public static final String CPR_RNP = &quot;RNP&quot;;
+	public static final String PDH_PD_API_REF = &quot;PDH&quot;;
+	public static final String PDH_TIM = &quot;NRF&quot;;
+	public static final String APPROVAL_CHAIN_API_REF = &quot;ACR&quot;;
+	public static final String ACR_RNF = &quot;RNF&quot;;
+	public static final String ACR_RFS = &quot;RFS&quot;;
+
+	public static final String UALH_ACT_LOC_API_REF = &quot;UALH&quot;;
+	public static final String UALH_RFS = &quot;RFS&quot;;
+	public static final String UALH_RAE = &quot;RAE&quot;;
+	public static final String UALH_NRF = &quot;NRF&quot;;
+
+	public static final String UATH_ACT_LOC_API_REF = &quot;UATH&quot;;
+	public static final String UATH_RFS = &quot;RCF&quot;;
+	public static final String UATH_NRF = &quot;NRF&quot;;
+	public static final String PDH_ARN = &quot;ARN&quot;;
+	public static final String PDH_UND = &quot;UND&quot;;
+	public static final String EXPORT_DISCARD_API_REF = &quot;EDR&quot;; // Export section discard records
+	public static final String EDR_RSD = &quot;RSD&quot;;
+	public static final String EDR_NRD = &quot;NRD&quot;;
+	public static final String TIM_UND = &quot;UND&quot;;
+
+	public static final String TIM_MIS = &quot;MIS&quot;;
+	public static final String TIM_MUS = &quot;MUS&quot;;
+	public static final String TIM_MDS = &quot;MDS&quot;;
+	public static final String TIM_MDA = &quot;MDA&quot;;
+	public static final String TIM_MDE = &quot;MDE&quot;;
+	public static final String TIM_MEE = &quot;MEE&quot;;
+	public static final String TIM_MAT = &quot;MAT&quot;;
+	public static final String TIM_MUT = &quot;MUT&quot;;
+	public static final String TIM_MMI = &quot;MMI&quot;;
+
+	public static final String TIM_MCF = &quot;MCF&quot;;
+	public static final String TIM_MNF = &quot;MNF&quot;;
+	public static final String TIM_MCDI = &quot;MCDI&quot;;
+	public static final String TIM_MUDT = &quot;MUDT&quot;;
+
+	public static final String GUR_ACF = &quot;ACF&quot;;
+	public static final String GUR_ANF = &quot;ANF&quot;;
+
+	public static final String UAR_RIUL = &quot;RIUL&quot;;
+	public static final String TIM_ETHA = &quot;ETHA&quot;;
+	public static final String TIM_ETC = &quot;ETC&quot;;
+	public static final String TIM_ETE = &quot;ETE&quot;;
+	public static final String TIM_CTE = &quot;CTE&quot;;
+	public static final String TIM_UAM = &quot;UAM&quot;;
+	public static final String TIM_ETO = &quot;ETO&quot;;
+	public static final String EXPORT_ACTIVITY_API_REF = &quot;EAC&quot;;
+	public static final String EAC_AES = &quot;AES&quot;;
+	public static final String EAC_ACN = &quot;ACN&quot;;
+	public static final String ULR_ETS = &quot;ETS&quot;;
+	public static final String ULR_EFG = &quot;EFG&quot;;
+	public static final String TIM_UAMC = &quot;UAMC&quot;;
+	public static final String ULR_CDR = &quot;CDR&quot;;
+	public static final String ULR_MAR = &quot;MAR&quot;;
+	public static final String TIM_THAH = &quot;THAH&quot;;
+	public static final String TIM_BRL = &quot;BRL&quot;;
+	public static final String TIM_THHC = &quot;THHC&quot;;
+	public static final String TIM_THAV = &quot;THAV&quot;;
+	public static final String TIM_UKN = &quot;UKN&quot;;
+	public static final String TIM_UKS = &quot;UKS&quot;;
+	public static final String TIM_UKI = &quot;UKI&quot;;
+	public static final String TIM_UKND = &quot;UKND&quot;;
+	public static final String TIM_UKSN = &quot;UKSN&quot;;
+	public static final String TIM_UKSE = &quot;UKSE&quot;;
+	public static final String TIM_UKDI = &quot;UKDI&quot;;
+	public static final String TIM_UKDP = &quot;UKDP&quot;;
+	public static final String TIM_UKDN = &quot;UKDN&quot;;
+	public static final String TIM_TSAMT = &quot;TSAMT&quot;;
+
+	public static final String TIM_OT_ONPR = &quot;ONPR&quot;;
+	public static final String TIM_PRJ = &quot;PRJ&quot;;
+	public static final String TIM_NPP = &quot;NPP&quot;;
+	public static final String TIM_PLM = &quot;PLM&quot;;
+	public static final String TIM_NOC = &quot;NOC&quot;;
+
+	public static final String TIM_OT_ONPRS = &quot;ONPRS&quot;;
+	public static final String TIM_PRJS = &quot;PRJS&quot;;
+	public static final String TIM_NPPS = &quot;NPPS&quot;;
+	public static final String TIM_PLMS = &quot;PLMS&quot;;
+	public static final String TIM_NOCS = &quot;NOCS&quot;;
+
+	public static final String TIM_NPA = &quot;NPA&quot;;
+	public static final String TIM_NRPA = &quot;NRPA&quot;;
+	public static final String TIM_NPR = &quot;NPR&quot;;
+
+	public static final String SERCH_TEMP_ACT_DATA_API_REF = &quot;SCR&quot;;
+	public static final String SCR_RFA = &quot;RFA&quot;;
+	public static final String SCR_NRF = &quot;NRF&quot;;
+
+	public static final String UPDATE_TEMP_ACT_DATA_API_REF = &quot;UAD&quot;;
+	public static final String UAD_RUS = &quot;RUS&quot;;
+	public static final String UAD_UUR = &quot;UUR&quot;;
+	public static final String UAD_ACP = &quot;ACP&quot;;
+	public static final String UAD_FAC = &quot;FAC&quot;;
+	public static final String UAD_AVT = &quot;AVT&quot;;
+	public static final String UAD_ACTV = &quot;ACTV&quot;;
+
+	public static final String GENERATE_ACT_SQL_API_REF = &quot;GASF&quot;;
+	public static final String GASF_UGS = &quot;UGS&quot;;
+	public static final String GASF_SGS = &quot;SGS&quot;;
+	public static final String GASF_NSG = &quot;NSG&quot;;
+
+	public static final String TEMP_ACT_TABLE_DATA_API_REF = &quot;GTA&quot;;
+	public static final String GTA_RFS = &quot;RFS&quot;;
+	public static final String GTA_UNR = &quot;NRF&quot;;
+	public static final String GTA_APR = &quot;APR&quot;;
+	public static final String GTA_ADS = &quot;ADS&quot;;
+	public static final String GTA_UDN = &quot;UDN&quot;;
+
+	public static final String ACT_CODE_MARGE_DATA_API_REF = &quot;ACM&quot;;
+	public static final String ACM_RMS = &quot;RMS&quot;;
+	public static final String ACM_UMR = &quot;UMR&quot;;
+
+	public static final String ACT_CODE_MARGE_HISTORY_DATA_API_REF = &quot;ACH&quot;;
+	public static final String ACH_RFS = &quot;RFS&quot;;
+	public static final String ACH_NRF = &quot;NRF&quot;;
+
+	public static final String USER_ACT_CODE_MARGE_DATA_API_REF = &quot;UAH&quot;;
+	public static final String UAH_RFS = &quot;RFS&quot;;
+	public static final String UAH_NRF = &quot;NRF&quot;;
+
+	public static final String PRE_ACT_DATA_API_REF = &quot;PRE&quot;;
+	public static final String PRE_RFS = &quot;RFS&quot;;
+	public static final String PRE_UNR = &quot;NRF&quot;;
+
+	public static final String GAPA_ACT_DATA_API_REF = &quot;GAPA&quot;;
+	public static final String GAPA_APR = &quot;RFS&quot;;
+	public static final String GAPA_UNR = &quot;NRF&quot;;
+
+	public static final String UAP_ACT_DATA_API_REF = &quot;UAP&quot;;
+	public static final String UAP_RFS = &quot;RFS&quot;;
+	public static final String UAP_UNR = &quot;NRF&quot;;
+
+	public static final String UAP_WMS = &quot;WMS&quot;;
+	public static final String UAP_EMS = &quot;EMS&quot;;
+
+	public static final String TIM_QSC = &quot;QSC&quot;;
+	public static final String TIM_QBR = &quot;QBR&quot;;
+	public static final String TIM_QVC = &quot;QVC&quot;;
+	public static final String TIM_QEC = &quot;QEC&quot;;
+
+	public static final String ACTIVITY_TMPLT = &quot;ACTIVITY_TMPLT&quot;;
+	public static final String ACTIVITY_VS_LOC_TMPLT = &quot;ACTIVITY_VS_LOC_TMPLT&quot;;
+	public static final String ACTIVITY_RATE = &quot;ACTIVITY_RATE&quot;;
+	public static final String USR_ACTIVITY_VS_LOC_TMPLT = &quot;USR_ACT_VS_LOC_TMPLT&quot;;
+
+	public static final String ACT_IMPREPORT_API = &quot;ActImpReportApi &quot;;
+	public static final String ACT_IMPTOKEN_API = &quot;ActImpTokenApi&quot;;
+
+	public static final String GENERATE_TOKEN_USERNAME = &quot;GENERATE_TOKEN_USERNAME&quot;;
+	public static final String GENERATE_TOKEN_PASSWORD = &quot;GENERATE_TOKEN_PASSWORD&quot;;
+
+	public static final String ACT_CSV_PATH = &quot;ACT_CSV_PATH&quot;;
+	public static final String ACT_DATA_IND = &quot;ACT_DATA_IND&quot;;
+	public static final String ACT_DATA_AC = &quot;AC&quot;;
+	public static final String ACT_DATA_AP = &quot;AP&quot;;
+	public static final String ACT_DATA_IMPORT_DELIMETER = &quot;ACT_DATA_IMPORT_DELIMETER&quot;;
+	public static final String API_ERROR_CODE = &quot;API Error&quot;;
+	public static final String API_ERROR_MSG = &quot;API Execution Error&quot;;
+	public static final String QUICK_TS_PGLOAD_REF = &quot;QTR&quot;;
+	public static final String QTR_RFS = &quot;RFS&quot;;
+	public static final String QUICK_TS_PGDATA_REF = &quot;QTS&quot;;
+	public static final String QTS_RFS = &quot;RFS&quot;;
+	
+	public static final String USER_ACT_INIT_INSERT_API_REF = &quot;ILC&quot;;
+	public static final String ILC_NCR = &quot;NCR&quot;;
+	public static final String ILC_RCC = &quot;RCC&quot;;
+	public static final String ILC_NRF = &quot;NRF&quot;;
+	
+	public static final String QTSE_DEFAULTPROGRAMABBVR = &quot;QTSE_DefaultProgramAbbvr&quot;;
+
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

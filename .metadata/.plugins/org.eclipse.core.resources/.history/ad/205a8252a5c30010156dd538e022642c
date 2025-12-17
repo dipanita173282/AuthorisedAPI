@@ -1,0 +1,12 @@
+-------------------------------------------------------------------------------
+Test set: com.jcboe.otpreauthorization.model.request.PreApprovalRequestTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.001 s <<< FAILURE! - in com.jcboe.otpreauthorization.model.request.PreApprovalRequestTest
+testAllArgsConstructor  Time elapsed: 0 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <EMP001> but was: <null>
+	at com.jcboe.otpreauthorization.model.request.PreApprovalRequestTest.testAllArgsConstructor(PreApprovalRequestTest.java:34)
+
+testNoArgsConstructorAndSetters  Time elapsed: 0 s  <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <PreApprovalRequest [loggedinEmpId=EMP001, empId=EMP002, locationId=LOC01, isGetEmplist=true, isGetLocationlist=false, fromdate=2025-11-01, todate=2025-11-05, statusList=true, status=APPROVED, pageLoad=false]> but was: <PreAuthorizationRequest [loggedinEmpId=EMP001, empId=EMP002, locationId=LOC01, isGetEmplist=true, isGetLocationlist=false, lookupList=false, pageLoad=false, status=null, templateName=null]>
+	at com.jcboe.otpreauthorization.model.request.PreApprovalRequestTest.testNoArgsConstructorAndSetters(PreApprovalRequestTest.java:26)
+

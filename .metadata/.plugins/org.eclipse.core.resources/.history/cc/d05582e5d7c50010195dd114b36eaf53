@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UtilityTimeSheetEntry.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.utilities</a> &gt; <span class="el_source">UtilityTimeSheetEntry.java</span></div><h1>UtilityTimeSheetEntry.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.utilities;
+
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
+import java.util.Map;
+
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.stereotype.Component;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.dataformat.xml.XmlMapper;
+import com.google.gson.ExclusionStrategy;
+import com.google.gson.FieldAttributes;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.jcboe.otpreauthorization.model.request.UserDetailDTO;
+import com.jcboe.otpreauthorization.model.response.EmployeeInfo;
+import com.jcboe.otpreauthorization.model.response.EmployeeNameResponse;
+
+/*
+ * 
+ * Date: 26-May-2023
+ * Class: Utility.java
+ * Purpose: Utility class use for all application common methods.
+ *
+ */
+
+@Component
+<span class="fc" id="L37">public class UtilityTimeSheetEntry {</span>
+
+	/*
+	 * 
+	 * Date: 26-May-2023 Method: printJson Purpose: printJson method use for print
+	 * into a json data.
+	 *
+	 */
+	public String printJson(Object response) {
+<span class="nc" id="L46">		ExclusionStrategy strategy = new ExclusionStrategy() {</span>
+			@Override
+			public boolean shouldSkipField(FieldAttributes field) {
+<span class="nc" id="L49">				return false;</span>
+			}
+
+			@Override
+			public boolean shouldSkipClass(Class&lt;?&gt; clazz) {
+<span class="nc" id="L54">				return false;</span>
+			}
+		};
+
+<span class="nc" id="L58">		Gson gson = new GsonBuilder().addSerializationExclusionStrategy(strategy).setPrettyPrinting().create();</span>
+
+<span class="nc" id="L60">		return gson.toJson(response);</span>
+
+	}
+
+	/*
+	 * 
+	 * Date: 26-May-2023 Method: stringToXmlFormat Purpose: stringToXmlFormat method
+	 * use for convert a list to xml format.
+	 *
+	 */
+
+	public String stringToXmlFormat(Object object) throws JsonProcessingException {
+
+<span class="nc" id="L73">		XmlMapper xmlMapper = new XmlMapper();</span>
+<span class="nc" id="L74">		return xmlMapper.writerWithDefaultPrettyPrinter().writeValueAsString(object);</span>
+
+	}
+
+	/*
+	 * 
+	 * Date: 26-May-2023 Method: replaceSubject Purpose: replaceSubject method
+	 * replace the value of a html content.
+	 *
+	 */
+
+	public String replaceSubject(String subject, UserDetailDTO userDetailsDbCallResp) {
+<span class="nc bnc" id="L86" title="All 2 branches missed.">		if (!StringUtils.isEmpty(userDetailsDbCallResp.getFirstName())</span>
+<span class="nc bnc" id="L87" title="All 2 branches missed.">				&amp;&amp; !StringUtils.isEmpty(userDetailsDbCallResp.getLastName())) {</span>
+
+<span class="nc" id="L89">			return StringUtils.replaceEach(subject, new String[] { &quot;{EMP_FIRST_NAME}&quot;, &quot;{EMP_LAST_NAME}&quot; },</span>
+<span class="nc" id="L90">					new String[] { StringUtils.defaultString(userDetailsDbCallResp.getFirstName()),</span>
+<span class="nc" id="L91">							StringUtils.defaultString(userDetailsDbCallResp.getLastName()) });</span>
+		} else {
+<span class="nc" id="L93">			return &quot;&quot;;</span>
+		}
+	}
+
+	/*
+	 * 
+	 * Date: 26-May-2023 Method: templateReplacers Purpose: templateReplacers method
+	 * replace the value of a html content.
+	 *
+	 */
+
+	public Map&lt;String, String&gt; templateReplacers(Map&lt;String, String&gt; replacers, UserDetailDTO userDetailsDbCallResp,
+			String link, String appName) {
+
+<span class="nc" id="L107">		replacers.put(&quot;{EMP_ID}&quot;, StringUtils.defaultString(String.valueOf(userDetailsDbCallResp.getEmployeeId())));</span>
+<span class="nc" id="L108">		replacers.put(&quot;{EMP_FIRST_NAME}&quot;, StringUtils.defaultString(userDetailsDbCallResp.getFirstName()));</span>
+<span class="nc" id="L109">		replacers.put(&quot;{EMP_LAST_NAME}&quot;, StringUtils.defaultString(userDetailsDbCallResp.getLastName()));</span>
+
+<span class="nc" id="L111">		replacers.put(&quot;{APPLICATION_NAME}&quot;, StringUtils.defaultString(String.valueOf(appName)));</span>
+<span class="nc" id="L112">		replacers.put(&quot;{APPLICATION_HYPER_LINK}&quot;, StringUtils.defaultString(link));</span>
+
+<span class="nc" id="L114">		return replacers;</span>
+	}
+
+	/*
+	 * 
+	 * Date: 01-July-2023 Method: responseDate Purpose: responseDate method use for
+	 * fetch the date time for API.
+	 *
+	 */
+	public String responseDate(LocalDateTime now) {
+<span class="nc" id="L124">		DateTimeFormatter formatter = DateTimeFormatter.ofPattern(&quot;MM/dd/yyyy hh:mm a&quot;);</span>
+<span class="nc" id="L125">		return now.format(formatter);</span>
+
+	}
+	/*
+	 * 
+	 * Date: 01-July-2023 Method: getStringFromDate Purpose: getStringFromDate
+	 * method use for get the date.
+	 *
+	 */
+	public String getStringFromDate(Date validUntilDt) {
+<span class="nc" id="L135">		DateFormat dateFormat = new SimpleDateFormat(&quot;MM/dd/yyyy hh:mm a&quot;);</span>
+<span class="nc" id="L136">		return dateFormat.format(validUntilDt);</span>
+
+	}
+
+	/*
+	 * 
+	 * Date: 01-July-2023 Method: replaceSubjectForUserOtp Purpose:
+	 * replaceSubjectForUserOtp method use for replace subject in the place holders
+	 * of Employee.
+	 *
+	 */
+	public String replaceSubjectForUserOtp(String subject, int otp, EmployeeNameResponse empInfo, String linkName,
+			String link, String appName) {
+<span class="nc" id="L149">		return StringUtils.replaceEach(subject,</span>
+				new String[] { &quot;{ONE_TIME_CODE}&quot;, &quot;{STUDENT_FIRST_NAME}&quot;, &quot;{STUDENT_LAST_NAME}&quot;, &quot;{STUDENT_LOCATION}&quot;,
+						&quot;{STUDENT_ACCESS_DATE}&quot;, &quot;{APPLICATION_LINK}&quot;, &quot;{APPLICATION_HYPER_LINK}&quot;,
+						&quot;{APPLICATION_FORGOT_LINK}&quot;, &quot;{APPLICATION_FORGOT_HYPER_LINK}&quot;, &quot;{APPLICATION_NAME}&quot;,
+						&quot;{EMPLOYEE_ID}&quot;, &quot;{EMPLOYEE_FIRST_NAME}&quot;, &quot;{EMPLOYEE_LAST_NAME}&quot; },
+<span class="nc" id="L154">				new String[] { StringUtils.defaultString(Integer.toString(otp)),</span>
+<span class="nc" id="L155">						StringUtils.defaultString(empInfo.getFirstName()),</span>
+<span class="nc" id="L156">						StringUtils.defaultString(empInfo.getLastName()),</span>
+<span class="nc" id="L157">						StringUtils.defaultString(empInfo.getLocationId()),</span>
+<span class="nc" id="L158">						StringUtils.defaultString(empInfo.getAccessedOn()), StringUtils.defaultString(linkName),</span>
+<span class="nc" id="L159">						StringUtils.defaultString(link), StringUtils.defaultString(linkName),</span>
+<span class="nc" id="L160">						StringUtils.defaultString(link), StringUtils.defaultString(appName),</span>
+<span class="nc" id="L161">						StringUtils.defaultString(AESTimeSheetEntry.decrypt(empInfo.getEmployeeIdEncrypted(),</span>
+								ConstantTimeSheetEntry.SALT_AES)),
+<span class="nc" id="L163">						StringUtils.defaultString(empInfo.getFirstName()),</span>
+<span class="nc" id="L164">						StringUtils.defaultString(empInfo.getLastName()) });</span>
+	}
+
+	/*
+	 * 
+	 * Date: 01-July-2023 Method: replaceSubjectForUserOtp Purpose:
+	 * replaceSubjectForUserOtp method use for replace the templates place holders
+	 * of Employee.
+	 *
+	 */
+	public Map&lt;String, String&gt; templateReplacersForUserOtp(Map&lt;String, String&gt; replacers, int otp,
+			EmployeeNameResponse empInfo, String linkName, String link, String appName, String validUtil) {
+
+<span class="nc" id="L177">		replacers.put(&quot;{ONE_TIME_CODE}&quot;, StringUtils.defaultString(Integer.toString(otp)));</span>
+
+<span class="nc" id="L179">		replacers.put(&quot;{VALID_UNTIL}&quot;, StringUtils.defaultString(validUtil));</span>
+
+<span class="nc" id="L181">		replacers.put(&quot;{APPLICATION_LINK}&quot;, StringUtils.defaultString(linkName));</span>
+<span class="nc" id="L182">		replacers.put(&quot;{APPLICATION_HYPER_LINK}&quot;, StringUtils.defaultString(link));</span>
+
+<span class="nc" id="L184">		replacers.put(&quot;{APPLICATION_FORGOT_LINK}&quot;, StringUtils.defaultString(linkName));</span>
+<span class="nc" id="L185">		replacers.put(&quot;{APPLICATION_FORGOT_HYPER_LINK}&quot;, StringUtils.defaultString(link));</span>
+
+<span class="nc" id="L187">		replacers.put(&quot;{APPLICATION_NAME}&quot;, StringUtils.defaultString(appName));</span>
+<span class="nc" id="L188">		replacers.put(&quot;{EMPLOYEE_ID}&quot;, StringUtils.defaultString(</span>
+<span class="nc" id="L189">				AESTimeSheetEntry.decrypt(empInfo.getEmployeeIdEncrypted(), ConstantTimeSheetEntry.SALT_AES)));</span>
+<span class="nc" id="L190">		replacers.put(&quot;{EMPLOYEE_FIRST_NAME}&quot;, StringUtils.defaultString(empInfo.getFirstName()));</span>
+<span class="nc" id="L191">		replacers.put(&quot;{EMPLOYEE_LAST_NAME}&quot;, StringUtils.defaultString(empInfo.getLastName()));</span>
+
+<span class="nc" id="L193">		return replacers;</span>
+	}
+
+	public String replaceSubject(String subject, int otp, EmployeeInfo empInfo) {
+		try {
+<span class="nc" id="L198">			return StringUtils.replaceEach(subject,</span>
+					new String[] { &quot;{ONE_TIME_CODE}&quot;, &quot;{EMPLOYEE_ID}&quot;, &quot;{EMPLOYEE_FIRST_NAME}&quot;,
+							&quot;{EMPLOYEE_LAST_NAME}&quot; },
+<span class="nc" id="L201">					new String[] { StringUtils.defaultString(Integer.toString(otp)),</span>
+<span class="nc" id="L202">							StringUtils.defaultString(empInfo.getEmployeeId()),</span>
+<span class="nc" id="L203">							StringUtils.defaultString(empInfo.getFirstName()),</span>
+<span class="nc" id="L204">							StringUtils.defaultString(empInfo.getLastName()), });</span>
+
+<span class="nc" id="L206">		} catch (RuntimeException e) {</span>
+<span class="nc" id="L207">			return &quot;&quot;;</span>
+
+		}
+	}
+
+	public Map&lt;String, String&gt; templateReplacers(Map&lt;String, String&gt; replacers, int otp, EmployeeInfo empInfo,
+			String linkName, String link, String appName, String validUtil, String generatedPassword) {
+
+<span class="nc" id="L215">		replacers.put(&quot;{ONE_TIME_CODE}&quot;, StringUtils.defaultString(Integer.toString(otp)));</span>
+
+<span class="nc" id="L217">		replacers.put(&quot;{EMPLOYEE_LOCATION}&quot;, StringUtils.defaultString(empInfo.getLocationId()));</span>
+
+<span class="nc" id="L219">		replacers.put(&quot;{VALID_UNTIL}&quot;, StringUtils.defaultString(validUtil));</span>
+
+<span class="nc" id="L221">		replacers.put(&quot;{APPLICATION_LINK}&quot;, StringUtils.defaultString(linkName));</span>
+<span class="nc" id="L222">		replacers.put(&quot;{APPLICATION_HYPER_LINK}&quot;, StringUtils.defaultString(link));</span>
+
+<span class="nc" id="L224">		replacers.put(&quot;{APPLICATION_FORGOT_LINK}&quot;, StringUtils.defaultString(linkName));</span>
+<span class="nc" id="L225">		replacers.put(&quot;{APPLICATION_FORGOT_HYPER_LINK}&quot;, StringUtils.defaultString(link));</span>
+
+<span class="nc" id="L227">		replacers.put(&quot;{APPLICATION_NAME}&quot;, StringUtils.defaultString(appName));</span>
+<span class="nc" id="L228">		replacers.put(&quot;{EMPLOYEE_ID}&quot;, StringUtils.defaultString(empInfo.getEmployeeId()));</span>
+<span class="nc" id="L229">		replacers.put(&quot;{EMPLOYEE_FIRST_NAME}&quot;, StringUtils.defaultString(empInfo.getFirstName()));</span>
+<span class="nc" id="L230">		replacers.put(&quot;{EMPLOYEE_LAST_NAME}&quot;, StringUtils.defaultString(empInfo.getLastName()));</span>
+<span class="nc" id="L231">		replacers.put(&quot;{GENERATED_PASSWORD}&quot;, StringUtils.defaultString(generatedPassword));</span>
+
+<span class="nc" id="L233">		return replacers;</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

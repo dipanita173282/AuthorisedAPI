@@ -1,0 +1,10 @@
+-------------------------------------------------------------------------------
+Test set: com.jcboe.otpreauthorization.repo.MessageRepoTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 2.425 s <<< FAILURE! - in com.jcboe.otpreauthorization.repo.MessageRepoTest
+testgetMessagesExcp  Time elapsed: 0.006 s  <<< ERROR!
+java.sql.SQLException: com.jcboe.otpreauthorization.repo.MessageRepoTest$1
+	at com.jcboe.otpreauthorization.repo.MessageRepoTest.testgetMessagesExcp(MessageRepoTest.java:65)
+Caused by: com.jcboe.otpreauthorization.repo.MessageRepoTest$1
+	at com.jcboe.otpreauthorization.repo.MessageRepoTest.testgetMessagesExcp(MessageRepoTest.java:65)
+

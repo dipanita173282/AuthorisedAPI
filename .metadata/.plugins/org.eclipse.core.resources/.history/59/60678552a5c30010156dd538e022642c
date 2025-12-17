@@ -1,0 +1,36 @@
+-------------------------------------------------------------------------------
+Test set: com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 8, Skipped: 0, Time elapsed: 0.028 s <<< FAILURE! - in com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest
+testGetStatuswiseDataRepoCall  Time elapsed: 0 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest.testGetStatuswiseDataRepoCall(OTPreAuthorizationDataRepoTest.java:91)
+
+testGetLocationListDetails  Time elapsed: 0 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest.testGetLocationListDetails(OTPreAuthorizationDataRepoTest.java:76)
+
+testGetEmployeeDetails  Time elapsed: 0 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest.testGetEmployeeDetails(OTPreAuthorizationDataRepoTest.java:46)
+
+testGetEmployeeBasicDetails  Time elapsed: 0.006 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest.testGetEmployeeBasicDetails(OTPreAuthorizationDataRepoTest.java:106)
+
+testGetEmployeeDetails_Exception  Time elapsed: 0.002 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest.testGetEmployeeDetails_Exception(OTPreAuthorizationDataRepoTest.java:136)
+
+testGetOTPreAuthorizationData  Time elapsed: 0.008 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest.testGetOTPreAuthorizationData(OTPreAuthorizationDataRepoTest.java:61)
+
+testUpdateOverPreAuthorizationData  Time elapsed: 0.005 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest.testUpdateOverPreAuthorizationData(OTPreAuthorizationDataRepoTest.java:121)
+
+testUpdateOverPreAuthorizationData_Exception  Time elapsed: 0.002 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate.query(String, java.util.Map, org.springframework.jdbc.core.RowMapper)" because "this.jdbcTemplate" is null
+	at com.jcboe.otpreauthorization.repo.OTPreAuthorizationDataRepoTest.testUpdateOverPreAuthorizationData_Exception(OTPreAuthorizationDataRepoTest.java:151)
+

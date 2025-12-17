@@ -1,0 +1,8 @@
+empId=employeeNumber
+workHour=units
+unitFactor=unitFactor
+rateFactor=rateFactor
+workDate=date
+activityName=description
+account=accountNumber
+earnCode=definitionCode

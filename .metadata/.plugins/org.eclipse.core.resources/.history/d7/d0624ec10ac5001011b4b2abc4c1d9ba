@@ -1,0 +1,26 @@
+spring.datasource.url=jdbc:postgresql://192.168.10.156/QC_timemgmt_4.11
+spring.datasource.username=postgres
+spring.datasource.password=ada095!
+
+spring.datasource.hikari.minimumIdle=1
+spring.datasource.hikari.maximumPoolSize=50
+spring.datasource.hikari.idleTimeout=30000
+
+spring.jmx.enabled=false
+
+webSecurity.role=ADMIN
+webSecurity.username=admin
+webSecurity.password=admin
+
+spring.servlet.multipart.max-file-size=-1
+spring.servlet.multipart.max-request-size=-1
+max-upload-file-size=5MB
+
+cache-evict.interval.form-text=0 0/10 * * * ?
+# only clear cache if the value is Y
+cache-clear-indicator=Y
+
+server.port=8065
+api.version=1.0
+
+temp-file-path=E:/temp

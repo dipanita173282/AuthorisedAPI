@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OTPreAuthorizationLoginController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.controller</a> &gt; <span class="el_source">OTPreAuthorizationLoginController.java</span></div><h1>OTPreAuthorizationLoginController.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.jcboe.otpreauthorization.model.request.OTPreAuthorizationLoginRequest;
+import com.jcboe.otpreauthorization.model.request.UserLoginRequest;
+import com.jcboe.otpreauthorization.model.response.CommonResponseDTO;
+import com.jcboe.otpreauthorization.model.response.UsrNameResponse;
+import com.jcboe.otpreauthorization.service.ILoginService;
+import com.jcboe.otpreauthorization.service.IMessageService;
+import com.jcboe.otpreauthorization.utilities.Constant;
+
+/*
+ * 
+ * Date: 25-May-2023
+ * Class: TimeSheetEntryController.java
+ * Purpose: time management entry application Manage TimeSheetLogin, LoginLinkVerification,
+ *  SubmittedTimeSheetEntry API's are used in this class
+ *
+ */
+
+@RestController
+public class OTPreAuthorizationLoginController {
+
+	private ILoginService loginService;
+	private IMessageService iMessageService;
+
+	@Autowired
+<span class="fc" id="L39">	public OTPreAuthorizationLoginController(ILoginService iUserLoginService, IMessageService iMessageService) {</span>
+<span class="fc" id="L40">		this.loginService = iUserLoginService;</span>
+<span class="fc" id="L41">		this.iMessageService = iMessageService;</span>
+<span class="fc" id="L42">	}</span>
+
+	@PostMapping(path = &quot;/OTPreAuthorizationLogin&quot;, consumes = &quot;application/json&quot;, produces = &quot;application/json&quot;)
+	ResponseEntity&lt;CommonResponseDTO&gt; getOTPreAuthorizationLogin(
+			@RequestBody OTPreAuthorizationLoginRequest loginRequest) {
+
+<span class="fc" id="L48">		iMessageService.getMessage(Constant.OTPA_REF);</span>
+
+<span class="fc" id="L50">		CommonResponseDTO response = loginService.otpreauthorizationLogin(loginRequest);</span>
+
+<span class="fc" id="L52">		return new ResponseEntity&lt;CommonResponseDTO&gt;(response, HttpStatus.OK);</span>
+
+	}
+
+	@PostMapping(path = &quot;/GetOTPreAuthorizationUserDetails&quot;, consumes = &quot;application/json&quot;, produces = &quot;application/json&quot;)
+	public ResponseEntity&lt;UsrNameResponse&gt; getOTPreAuthorizationUserDetails(@RequestBody UserLoginRequest usrRequest) {
+
+<span class="nc" id="L59">		iMessageService.getMessage(Constant.OTPA_REF);</span>
+
+<span class="nc" id="L61">		UsrNameResponse response = loginService.userDetailsName(usrRequest);</span>
+
+<span class="nc" id="L63">		return new ResponseEntity&lt;UsrNameResponse&gt;(response, HttpStatus.OK);</span>
+
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

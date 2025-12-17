@@ -1,0 +1,201 @@
+package com.jcboe.otpreauthorization.repo;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentMatchers;
+import org.mockito.InjectMocks;
+import org.mockito.Mockito;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.dao.DataAccessException;
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+
+import com.jcboe.otpreauthorization.model.response.EmployeeIdAndName;
+import com.jcboe.otpreauthorization.model.response.OTEmployeeBasicDetails;
+import com.jcboe.otpreauthorization.model.response.OTPreAuthorizationResponseData;
+import com.jcboe.otpreauthorization.model.response.PreAuthorizationOTUpdateResponse;
+import com.jcboe.otpreauthorization.model.response.Location;
+import com.jcboe.otpreauthorization.model.response.LookUpDetails;
+
+@SpringBootTest
+class OTPreAuthorizationDataRepoTest {
+
+    @MockBean
+    private NamedParameterJdbcTemplate jdbcTemplate;
+
+    @InjectMocks
+    private OTPreAuthorizationDataRepo repo;
+
+    @SuppressWarnings("unchecked")
+    @Test
+    void testGetEmployeeDetails() throws SQLException {
+        Mockito.when(jdbcTemplate.query(Mockito.anyString(), Mockito.any(Map.class),
+                ArgumentMatchers.<RowMapper<EmployeeIdAndName>>any())).thenAnswer(invocation -> {
+                    RowMapper<EmployeeIdAndName> rowMapper = (RowMapper<EmployeeIdAndName>) invocation.getArgument(2);
+                    ResultSet rs = Mockito.mock(ResultSet.class);
+                    Mockito.when(rs.getLong(ArgumentMatchers.eq("EmployeeID"))).thenReturn(1001L);
+                    Mockito.when(rs.getString(ArgumentMatchers.eq("employeeName"))).thenReturn("John Doe");
+                    Mockito.when(rs.getString(ArgumentMatchers.eq("locationid"))).thenReturn("LOC1");
+                    Mockito.when(rs.getString(ArgumentMatchers.eq("location_val"))).thenReturn("Location 1");
+                    List<EmployeeIdAndName> list = new ArrayList<>();
+                    list.add(rowMapper.mapRow(rs, 0));
+                    return list;
+                });
+
+        repo.getEmployeeDetails(true);
+    }
+
+    @SuppressWarnings("unchecked")
+    @Test
+    void testGetEmployeeDetailsDBExcp() throws SQLException {
+        when(jdbcTemplate.query(any(String.class), any(Map.class), any(RowMapper.class)))
+                .thenThrow(new DataAccessException("Mocked DataAccessException") {
+                    private static final long serialVersionUID = 1L;
+                });
+
+        repo.getEmployeeDetails(true);
+    }
+
+    @SuppressWarnings("unchecked")
+    @Test
+    void testGetOTPreAuthorizationData() throws SQLException {
+        Mockito.when(jdbcTemplate.query(Mockito.anyString(), Mockito.any(Map.class),
+                ArgumentMatchers.<RowMapper<OTPreAuthorizationResponseData>>any())).thenAnswer(invocation -> {
+                    RowMapper<OTPreAuthorizationResponseData> rowMapper = (RowMapper<OTPreAuthorizationResponseData>) invocation.getArgument(2);
+                    ResultSet rs = Mockito.mock(ResultSet.class);
+                    Mockito.when(rs.getString("EmployeeID")).thenReturn("1001");
+                    Mockito.when(rs.getString("WorkDate")).thenReturn("2025-11-14");
+                    Mockito.when(rs.getString("WorkTime")).thenReturn("08:00-12:00");
+                    Mockito.when(rs.getString("Location")).thenReturn("Location 1");
+                    Mockito.when(rs.getString("LocationID")).thenReturn("LOC1");
+                    Mockito.when(rs.getString("Comments")).thenReturn("Worked extra");
+                    Mockito.when(rs.getString("WorkOrder")).thenReturn("WO123");
+                    Mockito.when(rs.getString("WorkOrderType")).thenReturn("TypeA");
+                    Mockito.when(rs.getLong("OTRequestSubmitID")).thenReturn(101L);
+                    Mockito.when(rs.getString("SubmittedByName")).thenReturn("Alice");
+                    Mockito.when(rs.getString("SubmittedDate")).thenReturn("2025-11-14");
+                    Mockito.when(rs.getString("Approvedby")).thenReturn("Bob");
+                    Mockito.when(rs.getString("ApprovedByName")).thenReturn("Bob");
+                    Mockito.when(rs.getString("Approvedon")).thenReturn("2025-11-14");
+                    Mockito.when(rs.getString("SubmittedBy")).thenReturn("Alice");
+                    Mockito.when(rs.getString("Status")).thenReturn("Approved");
+                    Mockito.when(rs.getString("StatusValue")).thenReturn("A");
+
+                    List<OTPreAuthorizationResponseData> list = new ArrayList<>();
+                    list.add(rowMapper.mapRow(rs, 0));
+                    return list;
+                });
+
+        repo.getOTPreAuthorizationData("encID", "encLoggedInID", "Approved", "LOC1");
+    }
+
+    @SuppressWarnings("unchecked")
+    @Test
+    void testUpdateOverPreAuthorizationData() {
+        Mockito.when(jdbcTemplate.query(Mockito.anyString(), Mockito.any(Map.class),
+                ArgumentMatchers.<RowMapper<PreAuthorizationOTUpdateResponse>>any())).thenAnswer(invocation -> {
+                    RowMapper<PreAuthorizationOTUpdateResponse> rowMapper = (RowMapper<PreAuthorizationOTUpdateResponse>) invocation.getArgument(2);
+                    ResultSet rs = Mockito.mock(ResultSet.class);
+                    Mockito.when(rs.getLong("OTReqSubmitID")).thenReturn(1L);
+                    Mockito.when(rs.getLong("OTAuthorisationID")).thenReturn(101L);
+                    Mockito.when(rs.getString("Status")).thenReturn("Approved");
+                    List<PreAuthorizationOTUpdateResponse> list = new ArrayList<>();
+                    list.add(rowMapper.mapRow(rs, 0));
+                    return list;
+                });
+
+        repo.updateOverPreAuthorizationData("<xml></xml>");
+    }
+
+    @SuppressWarnings("unchecked")
+    @Test
+    void testUpdateOverPreAuthorizationDataDBExcp() {
+        when(jdbcTemplate.query(any(String.class), any(Map.class), any(RowMapper.class)))
+                .thenThrow(new DataAccessException("Mocked DataAccessException") {
+                    private static final long serialVersionUID = 1L;
+                });
+
+        repo.updateOverPreAuthorizationData("<xml></xml>");
+    }
+
+    @SuppressWarnings("unchecked")
+    @Test
+    void testGetEmployeeBasicDetails() throws SQLException {
+        Mockito.when(jdbcTemplate.query(Mockito.anyString(), Mockito.any(Map.class),
+                ArgumentMatchers.<RowMapper<OTEmployeeBasicDetails>>any())).thenAnswer(invocation -> {
+                    RowMapper<OTEmployeeBasicDetails> rowMapper = (RowMapper<OTEmployeeBasicDetails>) invocation.getArgument(2);
+                    ResultSet rs = Mockito.mock(ResultSet.class);
+                    Mockito.when(rs.getString("firstName")).thenReturn("John");
+                    Mockito.when(rs.getString("LastName")).thenReturn("Doe");
+                    Mockito.when(rs.getString("location")).thenReturn("LOC1");
+                    List<OTEmployeeBasicDetails> list = new ArrayList<>();
+                    list.add(rowMapper.mapRow(rs, 0));
+                    return list;
+                });
+
+        repo.getEmployeeBasicDetails("encEmpId", "encLoggedInID");
+    }
+
+    @SuppressWarnings("unchecked")
+    @Test
+    void testGetEmployeeBasicDetailsDBExcp() throws SQLException {
+        when(jdbcTemplate.query(any(String.class), any(Map.class), any(RowMapper.class)))
+                .thenThrow(new DataAccessException("Mocked DataAccessException") {
+                    private static final long serialVersionUID = 1L;
+                });
+
+        repo.getEmployeeBasicDetails("encEmpId", "encLoggedInID");
+    }
+
+    @SuppressWarnings("unchecked")
+    @Test
+    void testGetLocationListDetails() throws SQLException {
+        Mockito.when(jdbcTemplate.query(Mockito.anyString(), Mockito.any(Map.class),
+                ArgumentMatchers.<RowMapper<Location>>any())).thenAnswer(invocation -> {
+                    RowMapper<Location> rowMapper = (RowMapper<Location>) invocation.getArgument(2);
+                    ResultSet rs = Mockito.mock(ResultSet.class);
+                    Mockito.when(rs.getString("LocationID")).thenReturn("LOC1");
+                    Mockito.when(rs.getString("Location")).thenReturn("Location 1");
+                    Mockito.when(rs.getBoolean("Active")).thenReturn(true);
+                    Mockito.when(rs.getString("LocationType")).thenReturn("TypeA");
+                    Mockito.when(rs.getLong("UpdatedBy")).thenReturn(100L);
+                    Mockito.when(rs.getString("UpdatedOn")).thenReturn("2025-11-14");
+
+                    List<Location> list = new ArrayList<>();
+                    list.add(rowMapper.mapRow(rs, 0));
+                    return list;
+                });
+
+        repo.getLocationListDetails("encLoggedInID");
+    }
+
+    @SuppressWarnings("unchecked")
+    @Test
+    void testGetStatuswiseDataRepoCall() throws SQLException {
+        Mockito.when(jdbcTemplate.query(Mockito.anyString(), Mockito.any(Map.class),
+                ArgumentMatchers.<RowMapper<LookUpDetails>>any())).thenAnswer(invocation -> {
+                    RowMapper<LookUpDetails> rowMapper = (RowMapper<LookUpDetails>) invocation.getArgument(2);
+                    ResultSet rs = Mockito.mock(ResultSet.class);
+                    Mockito.when(rs.getString("lookuptype")).thenReturn("TypeA");
+                    Mockito.when(rs.getInt("lookupvalueid")).thenReturn(101);
+                    Mockito.when(rs.getString("lookupvalue")).thenReturn("ValueA");
+                    Mockito.when(rs.getString("lookupabbreviation")).thenReturn("Abbr");
+                    Mockito.when(rs.getString("lookupdescription")).thenReturn("Desc");
+
+                    List<LookUpDetails> list = new ArrayList<>();
+                    list.add(rowMapper.mapRow(rs, 0));
+                    return list;
+                });
+
+        repo.getStatuswiseDataRepoCall("TypeA", "Abbr");
+    }
+}

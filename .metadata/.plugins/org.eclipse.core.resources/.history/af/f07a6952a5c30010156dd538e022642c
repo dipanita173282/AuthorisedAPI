@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PreAuthorizationRequest.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.model.request</a> &gt; <span class="el_source">PreAuthorizationRequest.java</span></div><h1>PreAuthorizationRequest.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.model.request;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+
+public class PreAuthorizationRequest {
+	
+	private String loggedinEmpId;
+	private String empId;
+	private String locationId;
+	private boolean isGetEmplist;
+	private boolean isGetLocationlist;
+	@JsonProperty(&quot;islookupList&quot;)
+	private boolean lookupList;
+	@JsonProperty(&quot;isPageLoad&quot;)
+	private boolean pageLoad;
+	private String status;
+	private String templateName;
+
+<span class="fc" id="L24">	public PreAuthorizationRequest() {</span>
+
+<span class="fc" id="L26">	}</span>
+
+	public PreAuthorizationRequest(String loggedinEmpId, String empId, String locationId, boolean isGetEmplist,
+<span class="nc" id="L29">			boolean isGetLocationlist, boolean lookupList,boolean pageLoad,String status,String templateName) {</span>
+
+<span class="nc" id="L31">		this.loggedinEmpId = loggedinEmpId;</span>
+<span class="nc" id="L32">		this.empId = empId;</span>
+<span class="nc" id="L33">		this.locationId = locationId;</span>
+<span class="nc" id="L34">		this.isGetEmplist = isGetEmplist;</span>
+<span class="nc" id="L35">		this.isGetLocationlist = isGetLocationlist;</span>
+<span class="nc" id="L36">		this.lookupList = lookupList;</span>
+<span class="nc" id="L37">		this.pageLoad = pageLoad;</span>
+<span class="nc" id="L38">		this.status = status;</span>
+<span class="nc" id="L39">		this.templateName = templateName;</span>
+		
+<span class="nc" id="L41">	}</span>
+
+	public String getLoggedinEmpId() {
+<span class="fc" id="L44">		return loggedinEmpId;</span>
+	}
+
+	public void setLoggedinEmpId(String loggedinEmpId) {
+<span class="fc" id="L48">		this.loggedinEmpId = loggedinEmpId;</span>
+<span class="fc" id="L49">	}</span>
+
+	public String getEmpId() {
+<span class="fc" id="L52">		return empId;</span>
+	}
+
+	public void setEmpId(String empId) {
+<span class="fc" id="L56">		this.empId = empId;</span>
+<span class="fc" id="L57">	}</span>
+
+	public String getLocationId() {
+<span class="fc" id="L60">		return locationId;</span>
+	}
+
+	public void setLocationId(String locationId) {
+<span class="fc" id="L64">		this.locationId = locationId;</span>
+<span class="fc" id="L65">	}</span>
+
+	public boolean isGetEmplist() {
+<span class="fc" id="L68">		return isGetEmplist;</span>
+	}
+
+	public void setGetEmplist(boolean isGetEmplist) {
+<span class="fc" id="L72">		this.isGetEmplist = isGetEmplist;</span>
+<span class="fc" id="L73">	}</span>
+
+	public boolean isGetLocationlist() {
+<span class="fc" id="L76">		return isGetLocationlist;</span>
+	}
+
+	public void setGetLocationlist(boolean isGetLocationlist) {
+<span class="fc" id="L80">		this.isGetLocationlist = isGetLocationlist;</span>
+<span class="fc" id="L81">	}</span>
+
+	public boolean isLookupList() {
+<span class="nc" id="L84">		return lookupList;</span>
+	}
+
+	public void setLookupList(boolean lookupList) {
+<span class="nc" id="L88">		this.lookupList = lookupList;</span>
+<span class="nc" id="L89">	}</span>
+	
+	public boolean isPageLoad() {
+<span class="nc" id="L92">		return pageLoad;</span>
+	}
+
+	public void setPageLoad(boolean pageLoad) {
+<span class="nc" id="L96">		this.pageLoad = pageLoad;</span>
+<span class="nc" id="L97">	}</span>
+	
+	public String getStatus() {
+<span class="nc" id="L100">		return status;</span>
+	}
+
+	public void setStatus(String status) {
+<span class="nc" id="L104">		this.status = status;</span>
+<span class="nc" id="L105">	}</span>
+	
+	public String getTemplateName() {
+<span class="nc" id="L108">		return templateName;</span>
+	}
+
+	public void setTemplateName(String templateName) {
+<span class="nc" id="L112">		this.templateName = templateName;</span>
+<span class="nc" id="L113">	}</span>
+
+
+
+	@Override
+	public String toString() {
+<span class="fc" id="L119">		return &quot;PreAuthorizationRequest [loggedinEmpId=&quot; + loggedinEmpId + &quot;, empId=&quot; + empId + &quot;, locationId=&quot;</span>
+				+ locationId + &quot;, isGetEmplist=&quot; + isGetEmplist + &quot;, isGetLocationlist=&quot; + isGetLocationlist
+				+ &quot;, lookupList=&quot; + lookupList + &quot;, pageLoad=&quot; + pageLoad + &quot;, status=&quot; + status + &quot;, templateName=&quot;
+				+ templateName + &quot;]&quot;;
+	}
+
+	
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

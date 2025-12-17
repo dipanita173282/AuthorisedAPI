@@ -1,0 +1,71 @@
+package com.jcboe.otpreauthorization.repo;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentMatchers;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.springframework.dao.DataAccessException;
+import org.springframework.jdbc.core.RowMapper;
+
+import com.jcboe.otpreauthorization.model.response.Message;
+
+class MessageRepoTest {
+
+	@Mock
+	private org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate jdbcTemplate;
+
+	@InjectMocks
+	private MessageRepo messageRepo;
+
+	@BeforeEach
+	void setUp() {
+		messageRepo = new MessageRepo(jdbcTemplate);
+	}
+
+	@SuppressWarnings("unchecked")
+	@Test
+	void testGetMessages() throws SQLException {
+		String apiRef = "TEST_API";
+
+		when(jdbcTemplate.query(Mockito.anyString(), Mockito.any(Map.class),
+				ArgumentMatchers.<RowMapper<Message>>any())).thenAnswer(invocation -> {
+
+					RowMapper<Message> rowMapper = (RowMapper<Message>) invocation.getArgument(2);
+					ResultSet rs = Mockito.mock(ResultSet.class);
+
+					List<Message> messages = new ArrayList<>();
+					messages.add(rowMapper.mapRow(rs, 0));
+					return messages;
+				});
+
+		messageRepo.getMessages(apiRef);
+	}
+
+	@SuppressWarnings("unchecked")
+	@Test
+	void testGetMessages_Exception() throws SQLException {
+		String apiRef = "TEST_API";
+
+		when(jdbcTemplate.query(any(String.class), any(Map.class), any(RowMapper.class)))
+				.thenThrow(new DataAccessException("Mocked DataAccessException") {
+					private static final long serialVersionUID = 1L;
+				});
+
+		try {
+			messageRepo.getMessages(apiRef);
+		} catch (SQLException e) {
+			// Exception is expected, test passes
+		}
+	}
+}

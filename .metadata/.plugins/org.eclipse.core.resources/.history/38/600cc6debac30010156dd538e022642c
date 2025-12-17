@@ -1,0 +1,55 @@
+package com.jcboe.otpreauthorization.model.response;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+class OTPreAuthorizationResponseDataTest {
+
+    @Test
+    void testAllArgsConstructorAndGettersSetters() {
+        OTPreAuthorizationResponseData data = new OTPreAuthorizationResponseData(
+                1L, 101L, "EMP123", "2025-11-14", "08:00-17:00",
+                "Location A", "LOC01", "Worked on project", "WO123",
+                "Type1", 201L, "Manager", "2025-11-13", "Approver1", 
+                "Approver Name", "2025-11-14", "Submitter", "Approved", "A"
+        );
+
+        // Validate initial values via getters
+        assertEquals(1L, data.getId());
+        assertEquals(101L, data.getOtPreAuthID());
+        assertEquals("EMP123", data.getEmployeeID());
+        assertEquals("2025-11-14", data.getWorkDate());
+        assertEquals("08:00-17:00", data.getTime());
+        assertEquals("Location A", data.getLocation());
+        assertEquals("LOC01", data.getLocationId());
+        assertEquals("Worked on project", data.getComments());
+        assertEquals("WO123", data.getWorkOrder());
+        assertEquals("Type1", data.getWoType());
+        assertEquals(201L, data.getAuthorisationId());
+        assertEquals("Manager", data.getSubmittedByName());
+        assertEquals("2025-11-13", data.getSubmittedDate());
+        assertEquals("Approver1", data.getApprovedBy());
+        assertEquals("Approver Name", data.getApprovedByName());
+        assertEquals("2025-11-14", data.getApprovedOn());
+        assertEquals("Submitter", data.getSubmittedBy());
+        assertEquals("Approved", data.getStatus());
+        assertEquals("A", data.getStatusValue());
+
+        // Change values using setters
+        data.setEmployeeID("EMP999");
+        data.setLocation("Location B");
+        data.setStatus("Pending");
+
+        assertEquals("EMP999", data.getEmployeeID());
+        assertEquals("Location B", data.getLocation());
+        assertEquals("Pending", data.getStatus());
+
+        // Test toString
+        String toStringValue = data.toString();
+        assertNotNull(toStringValue);
+        assertTrue(toStringValue.contains("EMP999"));
+        assertTrue(toStringValue.contains("Location B"));
+        assertTrue(toStringValue.contains("Pending"));
+    }
+}

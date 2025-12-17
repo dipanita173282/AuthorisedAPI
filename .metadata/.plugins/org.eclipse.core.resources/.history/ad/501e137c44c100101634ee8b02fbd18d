@@ -1,0 +1,76 @@
+package com.jcboe.otpreauthorization.repo;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentMatchers;
+import org.mockito.InjectMocks;
+import org.mockito.Mockito;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.dao.DataAccessException;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+
+import com.jcboe.otpreauthorization.model.response.Message;
+
+@SpringBootTest
+class MessageRepoTest {
+
+	@MockBean
+	private NamedParameterJdbcTemplate jdbcTemplate;
+
+	@InjectMocks
+	private MessageRepo messageRepo;
+
+	@SuppressWarnings("unchecked")
+	@Test
+	void testGetMessages() throws SQLException {
+		String apiRef = "TEST_API";
+
+		messageRepo = new MessageRepo(jdbcTemplate);
+
+		Mockito.when(jdbcTemplate.query(Mockito.anyString(), Mockito.any(Map.class),
+				ArgumentMatchers.<org.springframework.jdbc.core.RowMapper<Message>>any())).thenAnswer(invocation -> {
+					ResultSet rs = Mockito.mock(ResultSet.class);
+
+					Mockito.when(rs.getInt("messageid")).thenReturn(101);
+					Mockito.when(rs.getString("apiref")).thenReturn(apiRef);
+					Mockito.when(rs.getString("messageref")).thenReturn("MSG_REF");
+					Mockito.when(rs.getString("messagetext")).thenReturn("This is a test message");
+					Mockito.when(rs.getString("messagetype")).thenReturn("INFO");
+
+					List<Message> list = new ArrayList<>();
+					list.add(new Message(rs.getInt("messageid"), rs.getString("apiref"), rs.getString("messageref"),
+							rs.getString("messagetext"), rs.getString("messagetype")));
+					return list;
+				});
+
+		messageRepo.getMessages(apiRef);
+	}
+
+	@SuppressWarnings("unchecked")
+	@Test
+	void testGetMessagesDBExcp() throws SQLException {
+		String apiRef = "TEST_API";
+
+		messageRepo = new MessageRepo(jdbcTemplate);
+
+		when(jdbcTemplate.query(any(String.class), any(Map.class), any(org.springframework.jdbc.core.RowMapper.class)))
+				.thenThrow(new DataAccessException("Mocked DataAccessException") {
+					private static final long serialVersionUID = 1L;
+				});
+
+		try {
+			messageRepo.getMessages(apiRef);
+		} catch (SQLException e) {
+			// Expected exception
+		}
+	}
+}

@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ConstantTimeSheetEntry.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.utilities</a> &gt; <span class="el_source">ConstantTimeSheetEntry.java</span></div><h1>ConstantTimeSheetEntry.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.utilities;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/*
+ * 
+ * Date: 26-May-2023
+ * Class: Constant.java
+ * Purpose: Constant class use for any constant value set.
+ *
+ */
+
+public class ConstantTimeSheetEntry {
+	private ConstantTimeSheetEntry() {
+
+	}
+
+	private static String senderMail;
+
+	public static String getSenderMail() {
+<span class="nc" id="L27">		return senderMail;</span>
+	}
+
+	public static void setSenderMail(String senderMail) {
+<span class="nc" id="L31">		ConstantTimeSheetEntry.senderMail = senderMail;</span>
+<span class="nc" id="L32">	}</span>
+
+	public static final String SALT_AES = &quot;WhsyhWoVw3nVNx3G&quot;;
+
+<span class="nc" id="L36">	private static Map&lt;String, String&gt; MESSAGE_MAP = new LinkedHashMap&lt;String, String&gt;();// NOSONAR</span>
+
+	public static Map&lt;String, String&gt; getMessageMap() {
+<span class="nc" id="L39">		return MESSAGE_MAP;</span>
+	}
+
+	public static void setMessageMap(Map&lt;String, String&gt; messageMap) {
+<span class="nc" id="L43">		MESSAGE_MAP = messageMap;</span>
+<span class="nc" id="L44">	}</span>
+
+	public static final String DATE_PATTERN = &quot;MM/dd/yyyy&quot;;
+	public static final String DATE_TIME_PATTERN = &quot;MM/dd/yyyy HH:mm:ss&quot;;
+
+	public static final String DATABASE_ERROR_CODE = &quot;Database Error&quot;;
+	public static final String DATABASE_ERROR_MSG = &quot;Oops. It seems that the Server is Down&quot;;
+	public static final String DATA_NOT_FOUND_MSG = &quot;We could not locate relevant data&quot;;
+	public static final String INTERNAL_ERROR_CODE = &quot;Internal Server Error&quot;;
+	public static final String INTERNAL_ERROR_MSG = &quot;An unanticipated error occurred.&quot;;
+
+	public static final String AUTHENTICATION_REQUIRED = &quot;TIMEMGMTAuthentication&quot;;
+	public static final String EMAIL_HOST = &quot;TIMEMGMTEmailHost&quot;;
+	public static final String EMAIL_PORT = &quot;TIMEMGMTEmailPort&quot;;
+	public static final String SENDER_MAIL = &quot;TIMEMGMTSenderMail&quot;;
+	public static final String SENDER_MAIL_PASSWORD = &quot;TIMEMGMTSenderMailPassword&quot;;
+
+	public static final String MAIL_TEMPLATE_PATH = &quot;TIMEMGMTMailTemplatePath&quot;;
+
+	public static final String EMPLOYEE_USER_EMAIL_TEMPLATE = &quot;TMSELoginTemplate&quot;;
+	public static final String EMPLOYEE_USER_EMAIL_SUBJECT = &quot;TMSELoginSubject&quot;;
+
+	public static final String UREG_URL_SUFFIX = &quot;TMSELoginSUFFIX&quot;;
+
+	public static final String UREG_LOGIN_USERLINK = &quot;LoginUserLink&quot;;
+	public static final String UREG_TIMEMGMT_LOGIN_USERLINK = &quot;TIMEMGMTLoginUserLink&quot;;
+
+	public static final String UREG_TIMEMGMT_URL_SUFFIX = &quot;TIMEMGMTLoginSUFFIX&quot;;
+
+	public static final String TLA_API_REF = &quot;TLA&quot;;
+
+	public static final String TLA_UTE = &quot;UTE&quot;;
+	public static final String TLA_NMF = &quot;NMF&quot;;
+	public static final String TLA_NSF = &quot;NSF&quot;;
+	public static final String TLA_MSS = &quot;MSS&quot;;
+	public static final String TLA_MNS = &quot;MNS&quot;;
+	public static final String TLA_ENE = &quot;ENE&quot;;
+	public static final String TLA_ENR = &quot;ENR&quot;;
+	public static final String TLA_DNF = &quot;DNF&quot;;
+	public static final String TLA_FNM = &quot;FNM&quot;;
+	public static final String TLA_LNM = &quot;LNM&quot;;
+	public static final String TLA_ANE = &quot;ANE&quot;;
+	public static final String TLA_LLE = &quot;LLE&quot;;
+	public static final String TLA_DNE = &quot;DNE&quot;;
+	public static final String TLA_DIS = &quot;DIS&quot;;
+	public static final String TLA_DUS = &quot;DUS&quot;;
+	public static final String TLA_DDS = &quot;DDS&quot;;
+	public static final String TLA_UIM = &quot;UIM&quot;;
+	public static final String TLA_DGM = &quot;DGM&quot;;
+	public static final String TLA_VAS = &quot;VAS&quot;;
+	public static final String TLA_VAF = &quot;VAF&quot;;
+	public static final String TLA_LEX = &quot;LEX&quot;;
+	public static final String TLA_LGS = &quot;LGS&quot;;
+	public static final String TLA_UPM = &quot;UPM&quot;;
+	public static final String TLA_ICP = &quot;ICP&quot;;
+	public static final String TLA_UDM = &quot;UDM&quot;;
+	public static final String TLA_OPM = &quot;OPM&quot;;
+	public static final String TLA_NPM = &quot;NPM&quot;;
+	public static final String TLA_CPM = &quot;CPM&quot;;
+	public static final String TLA_PPS = &quot;PPS&quot;;
+	public static final String TLA_ONW = &quot;ONW&quot;;
+	public static final String TLA_NCW = &quot;NCW&quot;;
+	public static final String TLA_OPI = &quot;OPI&quot;;
+	public static final String TLA_AIM = &quot;AIM&quot;;
+	public static final String TLA_TSI = &quot;TSI&quot;;
+	public static final String TLA_DTM = &quot;DTM&quot;;
+	public static final String TLA_EIM = &quot;EIM&quot;;
+	public static final String TLA_RFS = &quot;RFS&quot;;
+	public static final String TLA_RNF = &quot;RNF&quot;;
+	public static final String TLA_ETM = &quot;ETM&quot;;
+	public static final String TLA_STM = &quot;STM&quot;;
+	public static final String TLA_BTG = &quot;BTG&quot;;
+	public static final String TLA_ADM = &quot;ADM&quot;;
+	public static final String TLA_ENF = &quot;ENF&quot;;
+	public static final String TLA_ILN = &quot;ILN&quot;;
+	public static final String TLA_ILP = &quot;ILP&quot;;
+	public static final String TLA_HLD = &quot;HLD&quot;;
+	public static final String TLA_NAE = &quot;NAE&quot;;
+
+	public static final String LINE_BEARK = &quot;&lt;br/&gt;&quot;;
+
+	public static final String OTC_API_REF = &quot;OTC&quot;;
+	public static final String OTC_IUT = &quot;IUT&quot;;
+	public static final String OTC_JEM = &quot;JEM&quot;;
+	public static final String OTC_UTS = &quot;UTS&quot;;
+	public static final String OTC_OCS = &quot;OCS&quot;;
+	public static final String OTC_ISTI = &quot;ISTI&quot;;
+	public static final String OTC_IEI = &quot;IEI&quot;;
+	public static final String OTC_IFN = &quot;IFN&quot;;
+	public static final String OTC_ILN = &quot;ILN&quot;;
+	public static final String OTC_IDB = &quot;IDB&quot;;
+	public static final String OTC_IVF = &quot;IVF&quot;;
+	public static final String OTC_FNL = &quot;FNL&quot;;
+	public static final String OTC_FND = &quot;FND&quot;;
+	public static final String OTC_LND = &quot;LND&quot;;
+	public static final String OTC_FNLD = &quot;FNLD&quot;;
+	public static final String OTC_EVP = &quot;EVP&quot;;
+	public static final String OTC_EAR = &quot;EAR&quot;;
+	public static final String OTC_EDM = &quot;EDM&quot;;
+	public static final String OTC_EMT = &quot;EMT&quot;;
+	public static final String OTC_LDM = &quot;LDM&quot;;
+	public static final String OTC_IRP = &quot;IRP&quot;;
+	public static final String OTC_UTSR = &quot;UTSR&quot;;
+	public static final String OTC_EIM = &quot;EIM&quot;;
+
+	public static final String OTC_AID = &quot;AID&quot;;
+	public static final String OTC_UIM = &quot;UIM&quot;;
+	public static final String OTC_UTM = &quot;UTM&quot;;
+	public static final String OTC_ENR = &quot;ENR&quot;;
+	public static final String OTC_ERI = &quot;ERI&quot;;
+	public static final String OTC_RPS = &quot;RPS&quot;;
+	public static final String OTC_RPA = &quot;RPA&quot;;
+	public static final String OTC_CSM = &quot;CSM&quot;;
+	public static final String OTC_PAC = &quot;PAC&quot;;
+	public static final String OTC_PRS = &quot;PRS&quot;;
+	public static final String OTC_RFS = &quot;RFS&quot;;
+
+	public static final String DUMMY_OTP_MAIL_KEY = &quot;DummyOTPMail&quot;;
+	public static final String EMP_OTP_VALIDITY = &quot;EmployeeOTPValidity&quot;;
+	public static final String EMPLOYEE_MAIL_SUBJECT = &quot;UREGEmployeeMailSubject&quot;;
+	public static final String EMPLOYEE_MAIL_TEMPLATE = &quot;UREGEmployeeMailTemplate&quot;;
+
+	public static final String UREG_API_REF = &quot;UREG&quot;;
+
+	public static final String UREG_IUT = &quot;IUT&quot;;
+	public static final String UREG_SINV = &quot;SINV&quot;;
+	public static final String UREG_EINV = &quot;EINV&quot;;
+	public static final String UREG_SNF = &quot;SNF&quot;;
+	public static final String UREG_ENF = &quot;ENF&quot;;
+	public static final String UREG_PRN = &quot;PRN&quot;;
+	public static final String UREG_EAR = &quot;EAR&quot;;
+	public static final String UREG_EAV = &quot;EAV&quot;;
+	public static final String UREG_EAVV = &quot;EAVV&quot;;
+	public static final String UREG_OTCIN = &quot;OTCIN&quot;;
+	public static final String UREG_OTCI = &quot;OTCI&quot;;
+	public static final String UREG_EMT = &quot;EMT&quot;;
+	public static final String UREG_DDM = &quot;DDM&quot;;
+	public static final String UREG_LDM = &quot;LDM&quot;;
+	public static final String UREG_SAR = &quot;SAR&quot;;
+	public static final String UREG_REGS = &quot;REGS&quot;;
+	public static final String UREG_REGU = &quot;REGU&quot;;
+
+	public static final String FORGOT_PSW_USER_EMAIL_TEMPLATE_EMPLOYEE = &quot;ForgotPswEmpMailTemplate&quot;;
+	public static final String FORGOT_PSW_USER_EMAIL_TEMPLATE_EMPLOYEE_APP = &quot;ForgotPswEmpMailTemplateApp&quot;;
+	public static final String FORGOT_PSW_USER_EMAIL_SUBJECT_EMPLOYEE = &quot;ForgotPswEmpMailSubject&quot;;
+
+	public static final String LINE_BREAK = &quot;&lt;br/&gt;&quot;;
+	public static final String TLA_ABD = &quot;ABD&quot;;
+	public static final String TLA_THA = &quot;THA&quot;;
+	public static final String TLA_EOW = &quot;EOW&quot;;
+	public static final String TLA_LNV = &quot;LNV&quot;;
+	public static final String TLA_FNV = &quot;FNV&quot;;
+
+	public static final String TSE_API_REF = &quot;TSE&quot;;
+
+	public static final String TSE_EIM = &quot;EIM&quot;;
+	public static final String TSE_DTM = &quot;DTM&quot;;
+	public static final String TSE_TSI = &quot;TSI&quot;;
+	public static final String TSE_RCF = &quot;RCF&quot;;
+	public static final String TSE_NRF = &quot;NRF&quot;;
+
+	public static final String TLA_SBM = &quot;SBM&quot;;
+
+	public static final String TLA_RCN = &quot;RCN&quot;;
+
+	public static final String LOC_EMP_ACT_API_REF = &quot;LEA&quot;;
+	public static final String LEA_RCF = &quot;RCF&quot;;
+	public static final String LEA_NRF = &quot;NRF&quot;;
+	public static final String LEA_EIM = &quot;EIM&quot;;
+	public static final String LEA_AIM = &quot;AIM&quot;;
+
+	public static final String IUS_API_REF = &quot;IUS&quot;;
+
+	public static final String IUS_EIM = &quot;EIM&quot;;
+	public static final String IUS_RUS = &quot;RUS&quot;;
+	public static final String IUS_UPR = &quot;UPR&quot;;
+
+	public static final String SOD_API_REF = &quot;SOD&quot;;
+	public static final String SOD_RFS = &quot;RFS&quot;;
+	public static final String SOD_ENF = &quot;ENF&quot;;
+	public static final String TLA_NAS = &quot;NAS&quot;;
+
+	public static final String TLA_ETE = &quot;ETE&quot;;
+	public static final String TLA_UKDN = &quot;UKDN&quot;;
+	
+	public static final String TLA_NPR = &quot;NPR&quot;;
+	
+	public static final String TLA_UKND = &quot;UKND&quot;;
+	public static final String TLA_UKSN = &quot;UKSN&quot;;
+	public static final String TLA_UKSE = &quot;UKSE&quot;;
+	public static final String TLA_UKDI = &quot;UKDI&quot;;
+	
+	
+	
+	
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

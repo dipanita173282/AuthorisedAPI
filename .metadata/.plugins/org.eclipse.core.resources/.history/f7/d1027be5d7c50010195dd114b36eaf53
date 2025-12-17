@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Message.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.model.response</a> &gt; <span class="el_source">Message.java</span></div><h1>Message.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.model.response;
+
+import java.io.Serializable;
+
+/**
+ * 
+ * 
+ * Date: 09-Dec-2022 Class: Message.java Purpose: model class use for various
+ * purpose
+ *
+ */
+public class Message implements Serializable {
+
+	private static final long serialVersionUID = 5618046657693662393L;
+
+	private int messageId;
+	private String apiRef;
+	private String messageRef;
+	private String messageText;
+	private String messageType;
+
+<span class="fc" id="L27">	public Message() {</span>
+<span class="fc" id="L28">	}</span>
+
+<span class="fc" id="L30">	public Message(int messageId, String apiRef, String messageRef, String messageText, String messageType) {</span>
+<span class="fc" id="L31">		this.messageId = messageId;</span>
+<span class="fc" id="L32">		this.apiRef = apiRef;</span>
+<span class="fc" id="L33">		this.messageRef = messageRef;</span>
+<span class="fc" id="L34">		this.messageText = messageText;</span>
+<span class="fc" id="L35">		this.messageType = messageType;</span>
+<span class="fc" id="L36">	}</span>
+
+	public int getMessageId() {
+<span class="fc" id="L39">		return messageId;</span>
+	}
+
+	public void setMessageId(int messageId) {
+<span class="fc" id="L43">		this.messageId = messageId;</span>
+<span class="fc" id="L44">	}</span>
+
+	public String getApiRef() {
+<span class="fc" id="L47">		return apiRef;</span>
+	}
+
+	public void setApiRef(String apiRef) {
+<span class="fc" id="L51">		this.apiRef = apiRef;</span>
+<span class="fc" id="L52">	}</span>
+
+	public String getMessageRef() {
+<span class="fc" id="L55">		return messageRef;</span>
+	}
+
+	public void setMessageRef(String messageRef) {
+<span class="fc" id="L59">		this.messageRef = messageRef;</span>
+<span class="fc" id="L60">	}</span>
+
+	public String getMessageText() {
+<span class="fc" id="L63">		return messageText;</span>
+	}
+
+	public void setMessageText(String messageText) {
+<span class="fc" id="L67">		this.messageText = messageText;</span>
+<span class="fc" id="L68">	}</span>
+
+	public String getMessageType() {
+<span class="fc" id="L71">		return messageType;</span>
+	}
+
+	public void setMessageType(String messageType) {
+<span class="fc" id="L75">		this.messageType = messageType;</span>
+<span class="fc" id="L76">	}</span>
+
+	@Override
+	public String toString() {
+<span class="fc" id="L80">		return &quot;Message [messageId=&quot; + messageId + &quot;, apiRef=&quot; + apiRef + &quot;, messageRef=&quot; + messageRef</span>
+				+ &quot;, messageText=&quot; + messageText + &quot;, messageType=&quot; + messageType + &quot;]&quot;;
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

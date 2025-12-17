@@ -1,0 +1,61 @@
+SonarQube plugins:
+  - Python Code Quality and Security 3.15.1.9817 (python)
+  - Go Code Quality and Security 1.10.0.3710 (go)
+  - JaCoCo 1.1.1.1157 (jacoco)
+  - Kotlin Code Quality and Security 2.10.0.1456 (kotlin)
+  - IaC Code Quality and Security 1.9.2.2279 (iac)
+  - JavaScript/TypeScript/CSS Code Quality and Security 9.6.0.18814 (javascript)
+  - Ruby Code Quality and Security 1.10.0.3710 (ruby)
+  - Scala Code Quality and Security 1.10.0.3710 (sonarscala)
+  - C# Code Quality and Security 8.43.0.51858 (csharp)
+  - Java Code Quality and Security 7.13.0.29990 (java)
+  - SonarQube CNES Report 4.1.0 (cnesreport)
+  - HTML Code Quality and Security 3.6.0.3106 (web)
+  - Flex Code Quality and Security 2.7.0.2865 (flex)
+  - XML Code Quality and Security 2.5.0.3376 (xml)
+  - PHP Code Quality and Security 3.24.0.8949 (php)
+  - Text file Code Quality and Security 1.1.0.282 (text)
+  - VB.NET Code Quality and Security 8.43.0.51858 (vbnet)
+  - Configuration detection fot Code Quality and Security 1.2.0.267 (config)
+Global server settings:
+  - sonar.core.id=5F951E79-AYPGNKqOPmX0ZdkcXcKS
+  - sonar.core.startTime=2025-11-17T11:09:36+0530
+  - sonar.cs.roslyn.ignoreIssues=true
+  - sonar.forceAuthentication=true
+  - sonar.plugins.risk.consent=ACCEPTED
+  - sonar.scm.disabled=true
+  - sonar.test.exclusions=**/src/test/**
+  - sonar.vbnet.roslyn.ignoreIssues=true
+Project server settings:
+Project scanner properties:
+  - sonar.binaries=D:\ADA071\ADA071-Dipanita_Das\Dipanita Das\Project\JCBOE\Workspace\JCBOEOTPreAuthorizationAPI\branches\WorkingBranch\jcboe-ot-preauthorization-api\target\classes
+  - sonar.groovy.binaries=D:\ADA071\ADA071-Dipanita_Das\Dipanita Das\Project\JCBOE\Workspace\JCBOEOTPreAuthorizationAPI\branches\WorkingBranch\jcboe-ot-preauthorization-api\target\classes
+  - sonar.host.url=http://192.168.10.9:9000
+  - sonar.java.binaries=D:\ADA071\ADA071-Dipanita_Das\Dipanita Das\Project\JCBOE\Workspace\JCBOEOTPreAuthorizationAPI\branches\WorkingBranch\jcboe-ot-preauthorization-api\target\classes
+  - sonar.java.libraries=C:\Users\dipanita.das\.m2\repository\org\springframework\boot\spring-boot-starter-web\2.3.2.RELEASE\spring-boot-starter-web-2.3.2.RELEASE.jar,C:\Users\dipanita.das\.m2\repository\org\springframework\boot\spring-boot-starter\2.3.2.RELEASE\spring-boot-starter-2.3.2.RELEASE.jar,C:\Users\dipanita.das\.m2\repository\org\springframework\boot\spring-boot\2.3.2.RELEASE\spring-boot-2.3.2.RELEASE.jar,C:\Users\dipanita.das\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\2.3.2.RELEASE\spring-boot-autoconfigure-2.3.2.RELEASE.jar,C:\Users\dipanita.das\.m2\repository\org\yaml\snakeyaml\1.26\snakeyaml-1.26.jar,C:\Users\dipanita.das\.m2\repository\org\springframework\boot\spring-boot-starter-json\2.3.2.RELEASE\spring-boot-starter-json-2.3.2.RELEASE.jar,C:\Users\dipanita.das\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.11.1\jackson-datatype-jdk8-2.11.1.jar,C:\Users\dipanita.das\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.11.1\jack...
+  - sonar.java.source=1.8
+  - sonar.java.target=1.8
+  - sonar.java.test.binaries=D:\ADA071\ADA071-Dipanita_Das\Dipanita Das\Project\JCBOE\Workspace\JCBOEOTPreAuthorizationAPI\branches\WorkingBranch\jcboe-ot-preauthorization-api\target\test-classes
+  - sonar.java.test.libraries=D:\ADA071\ADA071-Dipanita_Das\Dipanita Das\Project\JCBOE\Workspace\JCBOEOTPreAuthorizationAPI\branches\WorkingBranch\jcboe-ot-preauthorization-api\target\classes,C:\Users\dipanita.das\.m2\repository\org\springframework\boot\spring-boot-starter-web\2.3.2.RELEASE\spring-boot-starter-web-2.3.2.RELEASE.jar,C:\Users\dipanita.das\.m2\repository\org\springframework\boot\spring-boot-starter\2.3.2.RELEASE\spring-boot-starter-2.3.2.RELEASE.jar,C:\Users\dipanita.das\.m2\repository\org\springframework\boot\spring-boot\2.3.2.RELEASE\spring-boot-2.3.2.RELEASE.jar,C:\Users\dipanita.das\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\2.3.2.RELEASE\spring-boot-autoconfigure-2.3.2.RELEASE.jar,C:\Users\dipanita.das\.m2\repository\org\yaml\snakeyaml\1.26\snakeyaml-1.26.jar,C:\Users\dipanita.das\.m2\repository\org\springframework\boot\spring-boot-starter-json\2.3.2.RELEASE\spring-boot-starter-json-2.3.2.RELEASE.jar,C:\Users\dipanita.das\.m2\repository\com\fasterxml\jackson\datatype\jac...
+  - sonar.junit.reportPaths=D:\ADA071\ADA071-Dipanita_Das\Dipanita Das\Project\JCBOE\Workspace\JCBOEOTPreAuthorizationAPI\branches\WorkingBranch\jcboe-ot-preauthorization-api\target\surefire-reports
+  - sonar.junit.reportsPath=D:\ADA071\ADA071-Dipanita_Das\Dipanita Das\Project\JCBOE\Workspace\JCBOEOTPreAuthorizationAPI\branches\WorkingBranch\jcboe-ot-preauthorization-api\target\surefire-reports
+  - sonar.libraries=C:\Users\dipanita.das\.m2\repository\org\springframework\boot\spring-boot-starter-web\2.3.2.RELEASE\spring-boot-starter-web-2.3.2.RELEASE.jar,C:\Users\dipanita.das\.m2\repository\org\springframework\boot\spring-boot-starter\2.3.2.RELEASE\spring-boot-starter-2.3.2.RELEASE.jar,C:\Users\dipanita.das\.m2\repository\org\springframework\boot\spring-boot\2.3.2.RELEASE\spring-boot-2.3.2.RELEASE.jar,C:\Users\dipanita.das\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\2.3.2.RELEASE\spring-boot-autoconfigure-2.3.2.RELEASE.jar,C:\Users\dipanita.das\.m2\repository\org\yaml\snakeyaml\1.26\snakeyaml-1.26.jar,C:\Users\dipanita.das\.m2\repository\org\springframework\boot\spring-boot-starter-json\2.3.2.RELEASE\spring-boot-starter-json-2.3.2.RELEASE.jar,C:\Users\dipanita.das\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.11.1\jackson-datatype-jdk8-2.11.1.jar,C:\Users\dipanita.das\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.11.1\jack...
+  - sonar.links.ci=
+  - sonar.links.homepage=https://spring.io/projects/spring-boot/jcboe-ot-preauthorization-api
+  - sonar.links.issue=
+  - sonar.links.scm=https://github.com/spring-projects/spring-boot/jcboe-ot-preauthorization-api
+  - sonar.links.scm_dev=
+  - sonar.login=******
+  - sonar.moduleKey=com.jcboe:jcboe-ot-preauthorization-api
+  - sonar.projectBaseDir=D:\ADA071\ADA071-Dipanita_Das\Dipanita Das\Project\JCBOE\Workspace\JCBOEOTPreAuthorizationAPI\branches\WorkingBranch\jcboe-ot-preauthorization-api
+  - sonar.projectBuildDir=D:\ADA071\ADA071-Dipanita_Das\Dipanita Das\Project\JCBOE\Workspace\JCBOEOTPreAuthorizationAPI\branches\WorkingBranch\jcboe-ot-preauthorization-api\target
+  - sonar.projectDescription=Jcboe OT PreAuthorization Application
+  - sonar.projectKey=com.jcboe:jcboe-ot-preauthorization-api
+  - sonar.projectName=OTPreAuthorizationapi
+  - sonar.projectVersion=0.0.1-SNAPSHOT
+  - sonar.scanner.app=ScannerMaven
+  - sonar.scanner.appVersion=3.4.0.905/3.9.9
+  - sonar.sourceEncoding=UTF-8
+  - sonar.sources=D:\ADA071\ADA071-Dipanita_Das\Dipanita Das\Project\JCBOE\Workspace\JCBOEOTPreAuthorizationAPI\branches\WorkingBranch\jcboe-ot-preauthorization-api\src\main\webapp,D:\ADA071\ADA071-Dipanita_Das\Dipanita Das\Project\JCBOE\Workspace\JCBOEOTPreAuthorizationAPI\branches\WorkingBranch\jcboe-ot-preauthorization-api\pom.xml,D:\ADA071\ADA071-Dipanita_Das\Dipanita Das\Project\JCBOE\Workspace\JCBOEOTPreAuthorizationAPI\branches\WorkingBranch\jcboe-ot-preauthorization-api\src\main\java
+  - sonar.tests=D:\ADA071\ADA071-Dipanita_Das\Dipanita Das\Project\JCBOE\Workspace\JCBOEOTPreAuthorizationAPI\branches\WorkingBranch\jcboe-ot-preauthorization-api\src\test\java
+  - sonar.working.directory=D:\ADA071\ADA071-Dipanita_Das\Dipanita Das\Project\JCBOE\Workspace\JCBOEOTPreAuthorizationAPI\branches\WorkingBranch\jcboe-ot-preauthorization-api\target\sonar

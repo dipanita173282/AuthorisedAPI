@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ExportDataOverTimePreAuth.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">OTPreAuthorizationapi</a> &gt; <a href="index.source.html" class="el_package">com.jcboe.otpreauthorization.model.response</a> &gt; <span class="el_source">ExportDataOverTimePreAuth.java</span></div><h1>ExportDataOverTimePreAuth.java</h1><pre class="source lang-java linenums">/*
+ * Copyright (C) YYYY-YYYY XXXXXXXXXXXXX
+ * mailto:AAAA@DDDD.COM
+ *
+ */
+package com.jcboe.otpreauthorization.model.response;
+
+/**
+ * Date: 09-Nov-2025
+ * Class: ExportPostedDataLocEmpWise.java
+ * Purpose: Model class for OT Pre-Authorization report download
+ */
+public class ExportDataOverTimePreAuth {
+
+	private long employeeId;
+	private String employeeName;
+	private String locationId;
+	private String location;
+	private String workDate;
+	private String workTime;
+	private String workOrder;
+	private String workOrderType;
+	private String comments;
+	private String status;
+	private String statusValue;
+	private String submittedByName;
+	private String submittedDate;
+	private String approvedByName;
+	private String approvedOn;
+	private double empTotalWork;
+	private double locTotalWork;
+	private double allTotalWork;
+	private long locationCounter;
+	private long empTotalCounter;
+
+<span class="fc" id="L36">	public ExportDataOverTimePreAuth() {</span>
+<span class="fc" id="L37">	}</span>
+
+	public ExportDataOverTimePreAuth(long employeeId, String employeeName, String locationId, String location,
+			String workDate, String workTime, String workOrder, String workOrderType, String comments, String status,
+			String statusValue, String submittedByName, String submittedDate, String approvedByName, String approvedOn,
+<span class="fc" id="L42">			double empTotalWork, double locTotalWork, double allTotalWork, long locationCounter, long empTotalCounter) {</span>
+<span class="fc" id="L43">		this.employeeId = employeeId;</span>
+<span class="fc" id="L44">		this.employeeName = employeeName;</span>
+<span class="fc" id="L45">		this.locationId = locationId;</span>
+<span class="fc" id="L46">		this.location = location;</span>
+<span class="fc" id="L47">		this.workDate = workDate;</span>
+<span class="fc" id="L48">		this.workTime = workTime;</span>
+<span class="fc" id="L49">		this.workOrder = workOrder;</span>
+<span class="fc" id="L50">		this.workOrderType = workOrderType;</span>
+<span class="fc" id="L51">		this.comments = comments;</span>
+<span class="fc" id="L52">		this.status = status;</span>
+<span class="fc" id="L53">		this.statusValue = statusValue;</span>
+<span class="fc" id="L54">		this.submittedByName = submittedByName;</span>
+<span class="fc" id="L55">		this.submittedDate = submittedDate;</span>
+<span class="fc" id="L56">		this.approvedByName = approvedByName;</span>
+<span class="fc" id="L57">		this.approvedOn = approvedOn;</span>
+<span class="fc" id="L58">		this.empTotalWork = empTotalWork;</span>
+<span class="fc" id="L59">		this.locTotalWork = locTotalWork;</span>
+<span class="fc" id="L60">		this.allTotalWork = allTotalWork;</span>
+<span class="fc" id="L61">		this.locationCounter = locationCounter;</span>
+<span class="fc" id="L62">		this.empTotalCounter = empTotalCounter;</span>
+<span class="fc" id="L63">	}</span>
+
+	// Getters and Setters
+
+	public long getEmployeeId() {
+<span class="fc" id="L68">		return employeeId;</span>
+	}
+
+	public void setEmployeeId(long employeeId) {
+<span class="fc" id="L72">		this.employeeId = employeeId;</span>
+<span class="fc" id="L73">	}</span>
+
+	public String getEmployeeName() {
+<span class="fc" id="L76">		return employeeName;</span>
+	}
+
+	public void setEmployeeName(String employeeName) {
+<span class="fc" id="L80">		this.employeeName = employeeName;</span>
+<span class="fc" id="L81">	}</span>
+
+	public String getLocationId() {
+<span class="fc" id="L84">		return locationId;</span>
+	}
+
+	public void setLocationId(String locationId) {
+<span class="fc" id="L88">		this.locationId = locationId;</span>
+<span class="fc" id="L89">	}</span>
+
+	public String getLocation() {
+<span class="fc" id="L92">		return location;</span>
+	}
+
+	public void setLocation(String location) {
+<span class="fc" id="L96">		this.location = location;</span>
+<span class="fc" id="L97">	}</span>
+
+	public String getWorkDate() {
+<span class="fc" id="L100">		return workDate;</span>
+	}
+
+	public void setWorkDate(String workDate) {
+<span class="fc" id="L104">		this.workDate = workDate;</span>
+<span class="fc" id="L105">	}</span>
+
+	public String getWorkTime() {
+<span class="fc" id="L108">		return workTime;</span>
+	}
+
+	public void setWorkTime(String workTime) {
+<span class="fc" id="L112">		this.workTime = workTime;</span>
+<span class="fc" id="L113">	}</span>
+
+	public String getWorkOrder() {
+<span class="fc" id="L116">		return workOrder;</span>
+	}
+
+	public void setWorkOrder(String workOrder) {
+<span class="fc" id="L120">		this.workOrder = workOrder;</span>
+<span class="fc" id="L121">	}</span>
+
+	public String getWorkOrderType() {
+<span class="fc" id="L124">		return workOrderType;</span>
+	}
+
+	public void setWorkOrderType(String workOrderType) {
+<span class="fc" id="L128">		this.workOrderType = workOrderType;</span>
+<span class="fc" id="L129">	}</span>
+
+	public String getComments() {
+<span class="fc" id="L132">		return comments;</span>
+	}
+
+	public void setComments(String comments) {
+<span class="fc" id="L136">		this.comments = comments;</span>
+<span class="fc" id="L137">	}</span>
+
+	public String getStatus() {
+<span class="fc" id="L140">		return status;</span>
+	}
+
+	public void setStatus(String status) {
+<span class="fc" id="L144">		this.status = status;</span>
+<span class="fc" id="L145">	}</span>
+
+	public String getStatusValue() {
+<span class="fc" id="L148">		return statusValue;</span>
+	}
+
+	public void setStatusValue(String statusValue) {
+<span class="fc" id="L152">		this.statusValue = statusValue;</span>
+<span class="fc" id="L153">	}</span>
+
+	public String getSubmittedByName() {
+<span class="fc" id="L156">		return submittedByName;</span>
+	}
+
+	public void setSubmittedByName(String submittedByName) {
+<span class="fc" id="L160">		this.submittedByName = submittedByName;</span>
+<span class="fc" id="L161">	}</span>
+
+	public String getSubmittedDate() {
+<span class="fc" id="L164">		return submittedDate;</span>
+	}
+
+	public void setSubmittedDate(String submittedDate) {
+<span class="fc" id="L168">		this.submittedDate = submittedDate;</span>
+<span class="fc" id="L169">	}</span>
+
+	public String getApprovedByName() {
+<span class="fc" id="L172">		return approvedByName;</span>
+	}
+
+	public void setApprovedByName(String approvedByName) {
+<span class="fc" id="L176">		this.approvedByName = approvedByName;</span>
+<span class="fc" id="L177">	}</span>
+
+	public String getApprovedOn() {
+<span class="fc" id="L180">		return approvedOn;</span>
+	}
+
+	public void setApprovedOn(String approvedOn) {
+<span class="fc" id="L184">		this.approvedOn = approvedOn;</span>
+<span class="fc" id="L185">	}</span>
+
+	public double getEmpTotalWork() {
+<span class="fc" id="L188">		return empTotalWork;</span>
+	}
+
+	public void setEmpTotalWork(double empTotalWork) {
+<span class="fc" id="L192">		this.empTotalWork = empTotalWork;</span>
+<span class="fc" id="L193">	}</span>
+
+	public double getLocTotalWork() {
+<span class="fc" id="L196">		return locTotalWork;</span>
+	}
+
+	public void setLocTotalWork(double locTotalWork) {
+<span class="fc" id="L200">		this.locTotalWork = locTotalWork;</span>
+<span class="fc" id="L201">	}</span>
+
+	public double getAllTotalWork() {
+<span class="fc" id="L204">		return allTotalWork;</span>
+	}
+
+	public void setAllTotalWork(double allTotalWork) {
+<span class="fc" id="L208">		this.allTotalWork = allTotalWork;</span>
+<span class="fc" id="L209">	}</span>
+
+	public long getLocationCounter() {
+<span class="fc" id="L212">		return locationCounter;</span>
+	}
+
+	public void setLocationCounter(long locationCounter) {
+<span class="fc" id="L216">		this.locationCounter = locationCounter;</span>
+<span class="fc" id="L217">	}</span>
+
+	public long getEmpTotalCounter() {
+<span class="fc" id="L220">		return empTotalCounter;</span>
+	}
+
+	public void setEmpTotalCounter(long empTotalCounter) {
+<span class="fc" id="L224">		this.empTotalCounter = empTotalCounter;</span>
+<span class="fc" id="L225">	}</span>
+
+	@Override
+	public String toString() {
+<span class="fc" id="L229">		return &quot;ExportPostedDataLocEmpWise [employeeId=&quot; + employeeId + &quot;, employeeName=&quot; + employeeName</span>
+				+ &quot;, locationId=&quot; + locationId + &quot;, location=&quot; + location + &quot;, workDate=&quot; + workDate + &quot;, workTime=&quot;
+				+ workTime + &quot;, workOrder=&quot; + workOrder + &quot;, workOrderType=&quot; + workOrderType + &quot;, comments=&quot; + comments
+				+ &quot;, status=&quot; + status + &quot;, statusValue=&quot; + statusValue + &quot;, submittedByName=&quot; + submittedByName
+				+ &quot;, submittedDate=&quot; + submittedDate + &quot;, approvedByName=&quot; + approvedByName + &quot;, approvedOn=&quot;
+				+ approvedOn + &quot;, empTotalWork=&quot; + empTotalWork + &quot;, locTotalWork=&quot; + locTotalWork + &quot;, allTotalWork=&quot;
+				+ allTotalWork + &quot;, locationCounter=&quot; + locationCounter + &quot;, empTotalCounter=&quot; + empTotalCounter + &quot;]&quot;;
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.3.201901230119</span></div></body></html>

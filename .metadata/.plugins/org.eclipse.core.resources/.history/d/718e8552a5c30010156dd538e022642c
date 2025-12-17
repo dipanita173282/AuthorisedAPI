@@ -1,0 +1,8 @@
+-------------------------------------------------------------------------------
+Test set: com.jcboe.otpreauthorization.service.OTPreAuthorizationLoginControllerTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.087 s <<< FAILURE! - in com.jcboe.otpreauthorization.service.OTPreAuthorizationLoginControllerTest
+testUpdateOTPreAuthorizationData_failure  Time elapsed: 0.004 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "com.jcboe.otpreauthorization.model.response.CommonResponseDTO.getMessage()" because "response" is null
+	at com.jcboe.otpreauthorization.service.OTPreAuthorizationLoginControllerTest.testUpdateOTPreAuthorizationData_failure(OTPreAuthorizationDataServiceImplTest.java:87)
+

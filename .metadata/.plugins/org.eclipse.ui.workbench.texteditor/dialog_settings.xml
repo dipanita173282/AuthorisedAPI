@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<item key="hasShownOverlayPopupBefore" value="true"/>
+	<section name="java.lang.Class">
+		<item key="replaceBarOpen" value="false"/>
+		<list key="findhistory">
+			<item value="OTPA_EFX"/>
+			<item value="OTPA_NRF"/>
+			<item value="pageBreakContent"/>
+			<item value="NRF"/>
+			<item value="selectedStatusType"/>
+			<item value="OTPreAuthTemplatePath"/>
+			<item value="GetEmpNameNEmailV2"/>
+			<item value="getMgmtConfigValuesByKey"/>
+			<item value="EmpNameNEmailResp"/>
+			<item value="responseDate"/>
+			<item value="System.out.println("/>
+			<item value="replacePlaceHolder"/>
+			<item value="getLinesFromFile"/>
+			<item value="allLookUpDetails"/>
+			<item value="OVERTIME_MSG_MAP"/>
+		</list>
+	</section>
+</section>

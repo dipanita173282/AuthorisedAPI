@@ -1,0 +1,14 @@
+-------------------------------------------------------------------------------
+Test set: com.jcboe.otpreauthorization.repo.LoginRepoTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 2.851 s <<< FAILURE! - in com.jcboe.otpreauthorization.repo.LoginRepoTest
+testGetOtimepreauthorizatioLoginDBCall  Time elapsed: 0.184 s  <<< ERROR!
+java.lang.NumberFormatException: Cannot parse null string
+	at com.jcboe.otpreauthorization.repo.LoginRepoTest.testGetOtimepreauthorizatioLoginDBCall(LoginRepoTest.java:59)
+
+testGetUserNameDbCall  Time elapsed: 0.009 s  <<< ERROR!
+java.sql.SQLException: java.lang.NumberFormatException: Cannot parse null string
+	at com.jcboe.otpreauthorization.repo.LoginRepoTest.testGetUserNameDbCall(LoginRepoTest.java:117)
+Caused by: java.lang.NumberFormatException: Cannot parse null string
+	at com.jcboe.otpreauthorization.repo.LoginRepoTest.testGetUserNameDbCall(LoginRepoTest.java:117)
+

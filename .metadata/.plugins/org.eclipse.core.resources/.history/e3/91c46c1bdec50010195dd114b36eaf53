@@ -1,0 +1,17 @@
+date=Work Date
+employeeId=Employee ID
+employeeName=Employee Name
+acitivityName=Activity Name
+code =Activity Code
+beginTime=Begin Time
+endTime=End Time
+workLocation=Work Location Name
+locationId=Work Location Code
+unit=Unit
+ammount=Amount
+status=Status
+comment=Comment
+createdBy=Created By
+createdOn=Created On
+finalApproverName=Final Approver
+finalApprovedOn=Approved On
